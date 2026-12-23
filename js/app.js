@@ -61,16 +61,16 @@ const flat = a => [a].flat(4).filter(Boolean);
 function plan() {
   const w = wk(), d = dayIdx(), we = weekend(), even = d % 2 === 0, les = LESSONS.find(l => l.w <= w && !P.lessons[l.id]), dr = DRILLS.filter(x => x.w <= w);
   if (week() === 3 && d === 6) return [rev(10), { id: "timed", min: 20, t: tr("Reading cronometrado"), s: tr("Un solo reloj para todo el bloque"), go: () => set("timed", [...pick("fibd", 4), ...pick("fibw", 4)], true) }, B2("speak", 25, "Speaking", [["di", 3]], dr[d % dr.length]), B2("listen", 20, tr("Listening y dictado"), [["wfd", 10], ["hiw", 2]])];
-  if (week() === 4 && d === 5) return [rev(10), { id: "mock", min: 55, t: tr("Simulacro corto"), s: tr("Las 9 tareas en modo examen. Mejor en el computador."), go: () => set("mock", mock(), true) }, B2("listen", 15, tr("Listening y dictado"), [["wfd", 8], ["hiw", 1]])];
+  if (week() === 4 && d === 5) return [rev(10), { id: "mock", min: 55, t: tr("Simulacro corto"), s: tr("Las 10 tareas en modo examen. Mejor en el computador."), go: () => set("mock", mock(), true) }, B2("listen", 15, tr("Listening y dictado"), [["wfd", 8], ["hiw", 1]])];
   const read = we ? [["swt", 1], ["fibd", 2], ["fibw", 2]] : even ? [["swt", 1], ["fibd", 1]] : [["fibd", 2], ["fibw", 2]];
-  const speak = w >= 4 ? (we ? [["di", 1], ["sgd", 1], ["rl", 1]] : even ? [["sgd", 1]] : [["rl", 2]]) : we ? [["di", 2], ["ra", 2]] : even ? [["di", 2]] : [["di", 1], ["ra", 2]];
+  const speak = w >= 4 ? (we ? [["di", 1], ["sgd", 1], ["rl", 1]] : even ? [["sgd", 1]] : [["rl", 2]]) : we ? [["di", 2], ["ra", 2], ["rs", 6]] : even ? [["di", 1], ["rs", 6]] : [["di", 1], ["ra", 2]];
   const out = [rev(10)];
   if (week() === 1 && d === 0 && !P.hist.typing) out.push({ id: "base", min: 10, t: tr("Prueba inicial"), s: tr("Velocidad de escritura y Reading con y sin tiempo"), go: baseline });
   if (les) out.push({ id: "les-" + les.id, min: les.min, t: tr`Lección: ${les.title}`, s: tr("Estrategia, en español"), go: () => { location.hash = "#leccion/" + les.id; }, ok: !!P.lessons[les.id] });
   return [...out, B2("read", (we ? 35 : 25) - (les ? les.min : 0), tr("Reading y resumen"), read), B2("speak", we ? 25 : 15, "Speaking", speak, (!we && w >= 4 && even) ? null : dr[d % dr.length]), B2("listen", we ? 20 : 10, tr("Listening y dictado"), w >= 3 ? [["wfd", we ? 8 : 5], ["hiw", we ? 2 : 1]] : [["wfd", we ? 10 : 6]])];
 }
 const rev = min => ({ id: "rev", min, t: tr("Repaso"), s: tr`${queue().length} tarjetas para hoy`, go: () => { location.hash = "#repaso"; } });
-const mock = () => [["swt", 1], ["ra", 3], ["di", 3], ["rl", 2], ["sgd", 1], ["fibd", 3], ["fibw", 3], ["hiw", 2], ["wfd", 3]].flatMap(([t, n]) => pick(t, n));
+const mock = () => [["swt", 1], ["ra", 3], ["rs", 4], ["di", 3], ["rl", 2], ["sgd", 1], ["fibd", 3], ["fibw", 3], ["hiw", 2], ["wfd", 3]].flatMap(([t, n]) => pick(t, n));
 const mark = id => { const k = todayKey(); (P.done[k] || (P.done[k] = {}))[id] = 1; save(); };
 const set = (id, list, exam) => runSet(list, { title: tr("Sesión de hoy"), exam, onEnd: () => mark(id) });
 function B2(id, min, t, mix, dr) {
@@ -118,11 +118,11 @@ function viewTareas() {
     el("h2", null, tr("Lecciones")), [1, 2, 3, 4].map(w => [el("h3", null, tr`Semana ${w}`), el("ul", { class: "list" }, LESSONS.filter(l => l.w === w).map(l => el("li", null, el("a", { href: "#leccion/" + l.id }, (P.lessons[l.id] ? "✓ " : "") + l.title), el("span", { class: "muted small" }, tr`${l.min} min`))))]));
 }
 function viewTarea(k) {
-  if (!TYPES[k]) return viewTareas(); const gen = ["fibd", "fibw", "hiw", "wfd"].includes(k), back = "#tarea/" + k, w = P.start && P.start <= todayKey() ? wk() : LAST;
+  if (!TYPES[k]) return viewTareas(); const gen = ["fibd", "fibw", "hiw", "wfd"].includes(k), back = "#tarea/" + k, w = LAST;
   const g = B(tr("Crear una nueva con IA"), async () => { g.disabled = true; g.textContent = tr("Creando…"); try { const it = await generate(k, all(k).map(x => x.title || x.t)); P.gen[k] = [...(P.gen[k] || []), it].slice(-30); save(); runSet([{ type: k, item: it }], { title: tr("Práctica extra"), back }); } catch (e) { toast(tr`No se pudo crear: ${e.message}`); g.disabled = false; g.textContent = tr("Crear una nueva con IA"); } });
   show(el("p", null, el("a", { href: "#tareas" }, tr("← Tareas"))), el("h1", null, TYPES[k].name), el("p", null, TYPES[k].how), el("p", { class: "muted" }, TYPES[k].sk), el("div", { class: "row" }, B(tr("Practicar 3"), () => runSet(pick(k, 3, w), { title: TYPES[k].name, back }), "primary"), B(tr("Practicar 1"), () => runSet(pick(k, 1, w), { title: TYPES[k].name, back })), gen && hasCoach() ? g : null), examToggle(),
     LESSONS.filter(l => l.type === k).map(l => el("p", null, tr("Lección: "), el("a", { href: "#leccion/" + l.id }, l.title))),
-    el("ul", { class: "list" }, [...T[k], ...(P.gen[k] || [])].map((x, i) => { const h = tries(k, x.id), l = h[h.length - 1]; return el("li", null, el("button", { type: "button", class: "lk", onclick: () => runSet([{ type: k, item: x }], { title: TYPES[k].name, back }) }, k === "wfd" ? tr`Oración ${i + 1}` : x.title), el("span", { class: "muted small" }, x.gen ? tr("IA") : tr`semana ${x.w}`, l ? " · " + h.length + (h.length === 1 ? tr(" intento, ") : tr(" intentos, ")) + l.pct + "%" : "")); })));
+    el("ul", { class: "list" }, [...T[k], ...(P.gen[k] || [])].map((x, i) => { const h = tries(k, x.id), l = h[h.length - 1]; return el("li", null, el("button", { type: "button", class: "lk", onclick: () => runSet([{ type: k, item: x }], { title: TYPES[k].name, back }) }, k === "wfd" || k === "rs" ? tr`Oración ${i + 1}` : x.title), el("span", { class: "muted small" }, x.gen ? tr("IA") : tr`semana ${x.w}`, l ? " · " + h.length + (h.length === 1 ? tr(" intento, ") : tr(" intentos, ")) + l.pct + "%" : "")); })));
 }
 function viewLeccion(id) { const l = LESSONS.find(x => x.id === id); if (!l) return viewTareas(); show(el("p", null, el("a", { href: "#tareas" }, tr("← Tareas"))), el("article", { class: "lesson" }, el("h1", null, l.title), lessonBody(l.body)), el("div", { class: "row" }, B(tr("Entendido"), () => { P.lessons[l.id] = { at: Date.now() }; save(); location.hash = "#hoy"; }, "primary"), all(l.type).length ? B(tr("Practicar una"), () => { P.lessons[l.id] = { at: Date.now() }; save(); runSet(pick(l.type, 1), { title: l.title }); }) : null)); }
 
@@ -186,7 +186,7 @@ const dot = () => { const d = $("#sync"); d.className = "dot " + sync.state; d.t
 function route() {
   if (fresh) return location.reload();
   const [h, a] = (location.hash || "#hoy").slice(1).split("/");
-  const V = { hoy: viewHoy, tareas: viewTareas, repaso: viewRepaso, avance: viewAvance, ajustes: viewAjustes, tarea: () => viewTarea(a), leccion: () => viewLeccion(a), sonido: () => go("#lab/" + a), rapido: () => boost(a, { BOOST, show, challenge, go }), lab: () => lab(a, { DRILLS, LAB, show, drill, go }) };
+  const V = { hoy: viewHoy, tareas: viewTareas, repaso: viewRepaso, avance: viewAvance, ajustes: viewAjustes, tarea: () => viewTarea(a), leccion: () => viewLeccion(a), sonido: () => go("#lab/" + a), rapido: () => boost(a, { T, BOOST, show, challenge, go }), lab: () => lab(a, { DRILLS, LAB, show, drill, go }) };
   (V[h] || viewHoy)(); const tab = { tarea: "tareas", leccion: "tareas", sonido: "lab" }[h] || h;
   document.querySelectorAll("nav a, .gear").forEach(n => { n.getAttribute("href") === "#" + tab ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"); });
 }

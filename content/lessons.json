@@ -105,6 +105,26 @@
   ]
  },
  {
+  "id": "l-rs",
+  "w": 1,
+  "type": "rs",
+  "title": "Repeat Sentence: repite sin frenarte",
+  "min": 5,
+  "body": [
+   "Suma a Listening y a Speaking. La oyes una sola vez.",
+   "#Mientras escuchas",
+   "*Mira cuánto dura. Hasta 5 segundos, intenta repetirla completa.",
+   "*Si dura más, asegura la primera mitad palabra por palabra.",
+   "*Agrupa: sujeto, acción, lugar o momento.",
+   "#Al repetir",
+   "*Empieza apenas se abra el micrófono.",
+   "*Copia el ritmo de la voz.",
+   "*Si se te va una palabra, sigue. No vuelvas atrás.",
+   "#Cómo se califica",
+   "Contenido vale 3: todas en orden dan 3, al menos la mitad da 2 y menos de la mitad da 1. Fluidez vale 5 y pronunciación 5."
+  ]
+ },
+ {
   "id": "l-fib",
   "w": 2,
   "type": "fibd",

@@ -9,7 +9,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), adir = join(RO
 const get = f => JSON.parse(readFileSync(join(ROOT, "content", f), "utf8"));
 const lines = new Map(), add = (t, v = "au") => lines.set(audioId(t, v), { t: plain(t), v });
 const T = get("tasks.json");
-T.wfd.forEach(x => add(x.t, x.v)); T.rl.forEach(x => add(x.t, x.v)); T.hiw.forEach(x => add(parseHIW(x.text).spoken, x.v));
+[...T.wfd, ...T.rs].forEach(x => add(x.t, x.v)); T.di.filter(x => x.guide).forEach(x => { add(x.guide.lines[0]); add(x.guide.lines.join(" ")); }); T.rl.forEach(x => add(x.t, x.v)); T.hiw.forEach(x => add(parseHIW(x.text).spoken, x.v));
 T.sgd.forEach(x => x.turns.forEach(u => add(u.t, u.v)));
 get("cards.json").forEach(c => add(c.ex.replace(/[\[\]]/g, "")));
 get("drills.json").forEach(d => { d.pairs.forEach(p => p.forEach(w => add(w))); d.lines.forEach(l => add(l)); });

@@ -176,6 +176,22 @@
     "#What skipping costs",
     "Each word you leave out, change or add is one content error. So skipping only pays when the alternative is to stop. Two per text at most."
    ]
+  },
+  "l-rs": {
+   "title": "Repeat Sentence: repeat without stopping",
+   "body": [
+    "It counts for Listening and Speaking. You hear it only once.",
+    "#While you listen",
+    "*Look at how long it is. Up to 5 seconds, try to repeat it all.",
+    "*If it is longer, secure the first half word by word.",
+    "*Group it: subject, action, place or time.",
+    "#When you repeat",
+    "*Start as soon as the microphone opens.",
+    "*Copy the rhythm of the voice.",
+    "*If you lose a word, go on. Do not go back.",
+    "#How it is scored",
+    "Content is worth 3: all words in order give 3, at least half give 2, and less than half give 1. Fluency is worth 5 and pronunciation 5."
+   ]
   }
  },
  "drills": {

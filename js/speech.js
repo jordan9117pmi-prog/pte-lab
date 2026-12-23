@@ -36,7 +36,7 @@ let turn = 0;
 export function stop() { turn++; try { player.pause(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} if (ended) { ended(); ended = null; } }
 function deviceVoice(v) { const vs = speechSynthesis.getVoices(), l = voiceName(v).slice(0, 5); return vs.find(x => x.lang.replace("_", "-") === l) || vs.find(x => /^en/i.test(x.lang)); }
 // Plays one or more segments [{v, t}] in order. Resolves true when it reached the end, false if it was stopped.
-export async function play(segs, { rate = 1 } = {}) {
+export async function play(segs, { rate = 1, onLength } = {}) {
   stop(); const me = turn; segs = Array.isArray(segs) ? segs : [segs];
   for (const s of segs) {
     if (me !== turn) return false;
@@ -45,7 +45,7 @@ export async function play(segs, { rate = 1 } = {}) {
     else if (hasAzure()) { try { src = await liveTTS(s.t, s.v); } catch (e) { console.warn(e); } }
     if (me !== turn) return false;
     let ok = false;
-    if (src) ok = await new Promise(res => { ended = () => res(true); player.src = src; player.playbackRate = rate; player.onended = () => { ended = null; res(true); }; player.onerror = () => { ended = null; res(false); }; player.play().catch(() => { ended = null; res(false); }); });
+    if (src) ok = await new Promise(res => { ended = () => res(true); player.src = src; player.playbackRate = rate; player.onloadedmetadata = () => onLength && onLength(player.duration); player.onended = () => { ended = null; res(true); }; player.onerror = () => { ended = null; res(false); }; player.play().catch(() => { ended = null; res(false); }); });
     if (me !== turn) return false;
     if (!ok) {
       if (!("speechSynthesis" in window)) throw new Error(tr("no hay audio disponible"));
@@ -67,8 +67,8 @@ let current = null;
 export const cancelRecording = () => { if (current) current.abort(); };
 
 // Records up to `max` seconds. With an Azure key it is also transcribed and assessed.
-// ref: text the learner reads (drills). Without ref the answer is free speech.
-export async function record({ max, ref = "", onTick }) {
+// ref: text the learner reads (drills). Without ref the answer is free speech; against: a sentence to compare it with afterwards.
+export async function record({ max, ref = "", against = "", onTick }) {
   cancelRecording(); stop();
   if (!navigator.mediaDevices?.getUserMedia) throw new Error(tr("este navegador no permite grabar"));
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
@@ -101,7 +101,7 @@ export async function record({ max, ref = "", onTick }) {
     stream.getTracks().forEach(t => t.stop());
     if (aborted) return resolve(null);
     const url = chunks.length ? URL.createObjectURL(new Blob(chunks, { type: chunks[0].type })) : null;
-    resolve({ secs, url, problem, ...read(segs, ref), cloud: !!rec && segs.length > 0 });
+    resolve({ secs, url, problem, ...read(segs, ref || against), cloud: !!rec && segs.length > 0 });
   }
   current = { abort: () => finish(true) };
   return { stop: () => finish(false), done };

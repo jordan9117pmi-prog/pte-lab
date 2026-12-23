@@ -73,4 +73,9 @@ export function flow(toks, line, extra = []) {
   }
   return { errors, omitted, stalls, extra: extra.reduce((a, b) => a + (b || 0), 0) };
 }
+const COMMON = new Set("about after again also although because been before being could every from have having here into just like many more most much only other over same should some such than that their them then there these they thing things this those through today very want were what when where which while will with would your".split(" "));
+// Content words of a talk, without repeats.
+export const keyWords = t => [...new Set(norm(t).filter(w => w.length > 3 && !COMMON.has(w) && !w.includes("'")))];
+// Repeat Sentence content, following the public rubric: 3 all words in order, 2 at least half, 1 less than half, 0 almost nothing.
+export function repeatContent(right, total, extra) { return !total || right < 2 && total > 3 ? 0 : right === total && !extra ? 3 : right / total >= .5 ? 2 : 1; }
 export const pct = (a, b) => b ? Math.round(a / b * 100) : 0;

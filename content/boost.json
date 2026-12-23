@@ -81,22 +81,6 @@
    ]
   },
   {
-   "id": "difacts",
-   "type": "di",
-   "t": [
-    "Di cuatro datos reales de la imagen",
-    "Say four real facts from the image"
-   ],
-   "do": [
-    "Tema, valor más alto, valor más bajo y una comparación. Con eso ya hay contenido.",
-    "Topic, highest value, lowest value and one comparison. That already gives you content."
-   ],
-   "why": [
-    "Si el contenido vale 0, no se califican fluidez ni pronunciación.",
-    "If content is 0, fluency and pronunciation are not scored."
-   ]
-  },
-  {
    "id": "hiwsure",
    "type": "hiw",
    "t": [
@@ -241,6 +225,70 @@
    "why": [
     "Omitir consonantes baja la pronunciación, y vale 5 puntos en cada tarea hablada.",
     "Dropping consonants lowers pronunciation, worth 5 points in every spoken task."
+   ]
+  },
+  {
+   "id": "rshalf",
+   "type": "rs",
+   "t": [
+    "En las largas, asegura la primera mitad",
+    "In long ones, secure the first half"
+   ],
+   "do": [
+    "Mira cuánto dura el audio. Si pasa de 5 segundos, concéntrate en la primera mitad completa y repítela de corrido.",
+    "Look at how long the audio is. If it is over 5 seconds, focus on the complete first half and repeat it smoothly."
+   ],
+   "why": [
+    "Con al menos la mitad de las palabras en orden, el contenido vale 2 de 3. Pearson no mide cuál mitad, solo que estén en orden.",
+    "With at least half of the words in order, content is worth 2 of 3. Pearson does not look at which half, only at the order."
+   ]
+  },
+  {
+   "id": "rsflow",
+   "type": "rs",
+   "t": [
+    "Arranca ya y no te frenes",
+    "Start at once and do not stop"
+   ],
+   "do": [
+    "Habla apenas se abra el micrófono. Si se te va una palabra, sigue con la próxima que recuerdes.",
+    "Speak as soon as the microphone opens. If you lose a word, go on with the next one you remember."
+   ],
+   "why": [
+    "La fluidez vale 5 y el contenido 3.",
+    "Fluency is worth 5 and content 3."
+   ]
+  },
+  {
+   "id": "ditpl",
+   "type": "di",
+   "t": [
+    "Los mismos seis pasos siempre",
+    "The same six steps every time"
+   ],
+   "do": [
+    "Tipo y título, ejes, valor alto, valor bajo con in contrast, un detalle y overall.",
+    "Type and title, axes, high value, low value with in contrast, one detail and overall."
+   ],
+   "why": [
+    "Saber qué viene después evita las pausas. Los datos tienen que salir de la imagen.",
+    "Knowing what comes next avoids pauses. The facts must come from the image."
+   ]
+  },
+  {
+   "id": "rlwords",
+   "type": "rl",
+   "t": [
+    "Anota palabras, no oraciones",
+    "Write words, not sentences"
+   ],
+   "do": [
+    "Llena la hoja de palabras sueltas y, al hablar, mete cada una en una frase: The speaker also mentioned…",
+    "Fill the page with single words and, when you speak, put each one in a sentence: The speaker also mentioned…"
+   ],
+   "why": [
+    "Una lista de palabras aisladas vale 1 de 6 en contenido. Dentro de frases, las mismas palabras cuentan como ideas.",
+    "A list of single words is worth 1 of 6 for content. Inside sentences, the same words count as ideas."
    ]
   }
  ],

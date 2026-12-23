@@ -138,7 +138,21 @@
     "City B is much more stable, between 25 and 30 thousand",
     "In winter City B overtakes City A"
    ],
-   "model": "This bar chart compares bicycle trips in two cities across the four seasons. In City A, the figure peaks in summer at forty-two thousand and drops to only eighteen thousand in winter. City B, on the other hand, stays quite stable, between twenty-five and thirty thousand. Interestingly, winter is the only season when City B is ahead. Overall, cycling in City A seems to depend much more on the season."
+   "model": "This bar chart compares bicycle trips in two cities across the four seasons. In City A, the figure peaks in summer at forty-two thousand and drops to only eighteen thousand in winter. City B, on the other hand, stays quite stable, between twenty-five and thirty thousand. Interestingly, winter is the only season when City B is ahead. Overall, cycling in City A seems to depend much more on the season.",
+   "guide": {
+    "type": "bar chart",
+    "lines": [
+     "The image shown is a bar chart about bicycle trips by season.",
+     "The horizontal axis shows the four seasons and the vertical axis shows trips in thousands.",
+     "The highest value is City A in summer, with about forty-two thousand.",
+     "In contrast, the lowest is City A in winter, with about eighteen thousand.",
+     "It is also clear that City B is more stable than City A.",
+     "Overall, cycling in City A depends more on the season."
+    ],
+    "wrong": [
+     "The lowest value is City A in summer, with about forty-two thousand."
+    ]
+   }
   },
   {
    "id": "di2",
@@ -183,7 +197,21 @@
     "Online visits rose steadily from 12 to 64 thousand",
     "By 2024 online is slightly higher"
    ],
-   "model": "This line graph shows library visitors from two thousand and sixteen to twenty twenty-four. Visits in person started at eighty thousand, fell sharply to thirty thousand in twenty twenty, and then recovered to sixty thousand. Meanwhile, online visitors rose from just twelve to sixty-four thousand. As a result, the two lines crossed, and online use is now slightly higher. In short, readers have not disappeared, but they have changed how they use the library."
+   "model": "This line graph shows library visitors from two thousand and sixteen to twenty twenty-four. Visits in person started at eighty thousand, fell sharply to thirty thousand in twenty twenty, and then recovered to sixty thousand. Meanwhile, online visitors rose from just twelve to sixty-four thousand. As a result, the two lines crossed, and online use is now slightly higher. In short, readers have not disappeared, but they have changed how they use the library.",
+   "guide": {
+    "type": "line graph",
+    "lines": [
+     "The image shown is a line graph about library visitors.",
+     "The horizontal axis shows the years and the vertical axis shows visitors in thousands.",
+     "The highest value is visitors in person in 2016, with about eighty thousand.",
+     "In contrast, the lowest is online visitors in 2016, with about twelve thousand.",
+     "It is also clear that online visitors are higher than visitors in person after 2020.",
+     "Overall, more people now use the library online."
+    ],
+    "wrong": [
+     "The highest value is online visitors in 2016, with about eighty thousand."
+    ]
+   }
   },
   {
    "id": "di3",
@@ -220,7 +248,21 @@
     "Kitchen is only 8%",
     "Shower and garden together are more than half"
    ],
-   "model": "This pie chart illustrates how water is used in a household. The shower takes the largest share, at thirty-two percent, followed by the garden at twenty-four percent. Together, these two areas account for more than half of the total. By contrast, the kitchen uses only eight percent. Therefore, shorter showers and a dry-climate garden would probably save the most water."
+   "model": "This pie chart illustrates how water is used in a household. The shower takes the largest share, at thirty-two percent, followed by the garden at twenty-four percent. Together, these two areas account for more than half of the total. By contrast, the kitchen uses only eight percent. Therefore, shorter showers and a dry-climate garden would probably save the most water.",
+   "guide": {
+    "type": "pie chart",
+    "lines": [
+     "The image shown is a pie chart about household water use.",
+     "It has six parts, and the numbers are percentages.",
+     "The highest value is the shower, with about a third of the total.",
+     "In contrast, the kitchen is much lower, with about eight percent.",
+     "It is also clear that the garden is higher than the toilet.",
+     "Overall, most of the water is used in the shower and the garden."
+    ],
+    "wrong": [
+     "The highest value is the kitchen, with about a third."
+    ]
+   }
   },
   {
    "id": "di4",
@@ -243,7 +285,21 @@
     "Paper is mixed with water, then ink is removed",
     "Ends with pressing, drying and rolling new paper"
    ],
-   "model": "This diagram shows the six stages of recycling paper. First, used paper is collected and sorted by quality. After that, it is mixed with water to make pulp, and the ink is removed. Next, the clean pulp is pressed and dried. Finally, it is rolled into new paper. Overall, the process turns waste into a useful product, and it could be repeated."
+   "model": "This diagram shows the six stages of recycling paper. First, used paper is collected and sorted by quality. After that, it is mixed with water to make pulp, and the ink is removed. Next, the clean pulp is pressed and dried. Finally, it is rolled into new paper. Overall, the process turns waste into a useful product, and it could be repeated.",
+   "guide": {
+    "type": "process diagram",
+    "lines": [
+     "The image shown is a process diagram about how paper is recycled.",
+     "It has six steps.",
+     "It starts with collecting used paper and sorting it by quality.",
+     "In contrast, it ends with rolling new paper.",
+     "It is also clear that the ink is removed after mixing with water.",
+     "Overall, old paper becomes a useful product again."
+    ],
+    "wrong": [
+     "It starts with rolling new paper."
+    ]
+   }
   },
   {
    "id": "di5",
@@ -285,7 +341,21 @@
     "Shared house is cheapest at 220 with 25 minutes of travel",
     "Campus room is closest, 5 minutes"
    ],
-   "model": "This table compares four types of student housing by weekly rent and travel time. The studio flat is the most expensive, at four hundred and twenty dollars, while a shared house is the cheapest, at two hundred and twenty. In terms of location, the campus room is clearly the closest, only five minutes away, whereas a family stay is thirty-five minutes away. To sum up, the campus room offers a good balance between price and distance."
+   "model": "This table compares four types of student housing by weekly rent and travel time. The studio flat is the most expensive, at four hundred and twenty dollars, while a shared house is the cheapest, at two hundred and twenty. In terms of location, the campus room is clearly the closest, only five minutes away, whereas a family stay is thirty-five minutes away. To sum up, the campus room offers a good balance between price and distance.",
+   "guide": {
+    "type": "table",
+    "lines": [
+     "The image shown is a table about student housing costs.",
+     "The columns show the weekly rent and the travel time.",
+     "The highest rent is the studio flat, with about four hundred and twenty dollars.",
+     "In contrast, the lowest is the shared house, with about two hundred and twenty dollars.",
+     "It is also clear that the campus room is the closest, at five minutes.",
+     "Overall, a cheaper home usually means more travel."
+    ],
+    "wrong": [
+     "The highest rent is the shared house, with about two hundred and twenty dollars."
+    ]
+   }
   },
   {
    "id": "di6",
@@ -553,6 +623,240 @@
     "The total stays about the same, near 14 million"
    ],
    "model": "This line graph shows two sources of income for a museum over five years. Money from tickets increased from five to nine million dollars, while government support fell from nine to five million. The lines cross between year three and year four. Interestingly, the total has hardly changed; it is still about fourteen million. This means that the museum now relies on its visitors more than on public money."
+  },
+  {
+   "id": "di13",
+   "w": 1,
+   "title": "Plan of a small campus",
+   "chart": {
+    "type": "map",
+    "areas": [
+     [
+      40,
+      60,
+      190,
+      70,
+      "Library",
+      0
+     ],
+     [
+      250,
+      60,
+      150,
+      70,
+      "Laboratory",
+      4
+     ],
+     [
+      40,
+      150,
+      120,
+      90,
+      "Student|housing",
+      3
+     ],
+     [
+      180,
+      150,
+      220,
+      90,
+      "Central garden",
+      2
+     ],
+     [
+      420,
+      90,
+      130,
+      150,
+      "Sports hall",
+      1
+     ],
+     [
+      40,
+      262,
+      510,
+      46,
+      "Car park",
+      5
+     ]
+    ]
+   },
+   "points": [
+    "Shows the plan of a small campus with six areas",
+    "The central garden is in the middle",
+    "The library is in the north-west and the sports hall on the east side",
+    "The car park runs along the south and is the longest area"
+   ],
+   "model": "This map shows the plan of a small campus with six main areas. The central garden is in the middle, and the other buildings are around it. The library is in the north-west, next to the laboratory, while the sports hall is on the east side. In the south, there is a long car park. Overall, students can reach every building easily from the garden.",
+   "guide": {
+    "type": "map",
+    "lines": [
+     "The image shown is a map about a small campus.",
+     "It has six areas.",
+     "The longest area is the car park, in the south.",
+     "In contrast, the student housing is a small area on the west side.",
+     "It is also clear that the central garden is in the middle.",
+     "Overall, every building is close to the garden."
+    ],
+    "wrong": [
+     "The sports hall is in the middle of the campus."
+    ]
+   }
+  },
+  {
+   "id": "di14",
+   "w": 1,
+   "title": "The water cycle",
+   "chart": {
+    "type": "cycle",
+    "labels": [
+     "Evaporation",
+     "Clouds form",
+     "Rain falls",
+     "Rivers flow",
+     "Sea fills"
+    ]
+   },
+   "points": [
+    "Shows the water cycle in five stages",
+    "Water evaporates and clouds form",
+    "Rain falls and rivers carry it",
+    "The water returns to the sea and the cycle starts again"
+   ],
+   "model": "This diagram shows the water cycle, which has five stages. It starts with evaporation, when water rises into the air. After that, clouds form and rain falls on the land. Then rivers carry the water back, and the sea fills again. In contrast with a simple line, this process never ends. Overall, the same water is used again and again.",
+   "guide": {
+    "type": "cycle diagram",
+    "lines": [
+     "The image shown is a cycle diagram about water.",
+     "It has five stages.",
+     "It starts with evaporation, and then clouds form.",
+     "After the rain, rivers flow and the sea fills.",
+     "It is also clear that the cycle starts again.",
+     "Overall, the same water is used many times."
+    ],
+    "wrong": [
+     "It has nine stages."
+    ]
+   }
+  },
+  {
+   "id": "di15",
+   "w": 2,
+   "title": "Layers of a road",
+   "chart": {
+    "type": "layers",
+    "layers": [
+     [
+      "Asphalt surface",
+      1
+     ],
+     [
+      "Crushed stone",
+      2
+     ],
+     [
+      "Gravel base",
+      3
+     ],
+     [
+      "Natural soil",
+      4
+     ]
+    ]
+   },
+   "points": [
+    "Shows four layers of a road",
+    "Asphalt is at the top and is the thinnest layer",
+    "Crushed stone and gravel are in the middle",
+    "Natural soil is at the bottom and is the thickest layer"
+   ],
+   "model": "This diagram shows the four layers of a road. At the top, there is an asphalt surface, which is the thinnest layer. Under it, there is crushed stone and then a thicker gravel base. At the bottom, we can see the natural soil, which is the thickest part. Overall, the layers become thicker as we go down, so the road is strong.",
+   "guide": {
+    "type": "diagram of layers",
+    "lines": [
+     "The image shown is a diagram of layers about a road.",
+     "It has four layers.",
+     "The thickest layer is the natural soil, at the bottom.",
+     "In contrast, the thinnest is the asphalt surface, at the top.",
+     "It is also clear that the gravel base is thicker than the crushed stone.",
+     "Overall, the layers become thicker as we go down."
+    ],
+    "wrong": [
+     "The thickest layer is the asphalt surface."
+    ]
+   }
+  },
+  {
+   "id": "di16",
+   "w": 3,
+   "title": "Hotel guests in one region",
+   "chart": {
+    "type": "combo",
+    "parts": [
+     {
+      "type": "bar",
+      "title": "Guests by season",
+      "unit": "thousands",
+      "labels": [
+       "Summer",
+       "Autumn",
+       "Winter",
+       "Spring"
+      ],
+      "series": [
+       {
+        "n": "Guests",
+        "d": [
+         60,
+         35,
+         20,
+         45
+        ]
+       }
+      ]
+     },
+     {
+      "type": "pie",
+      "title": "Where guests come from",
+      "labels": [
+       "Local",
+       "Other states",
+       "Overseas"
+      ],
+      "series": [
+       {
+        "n": "Share",
+        "d": [
+         50,
+         30,
+         20
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "points": [
+    "Two charts about hotel guests: seasons and origin",
+    "Summer is highest with 60 thousand, winter lowest with 20 thousand",
+    "Half of the guests are local",
+    "Overseas guests are the smallest group, 20 percent"
+   ],
+   "model": "These two charts give information about hotel guests in one region. In the bar chart, summer is the busiest season, with sixty thousand guests, while winter is the quietest, with only twenty thousand. The pie chart shows that half of the guests are local, thirty percent come from other states and twenty percent from overseas. Overall, the hotels depend on local people and warm weather.",
+   "guide": {
+    "type": "combination of two charts",
+    "lines": [
+     "The image shown is a combination of two charts about hotel guests.",
+     "The bar chart shows the seasons and the pie chart shows where guests come from.",
+     "The highest value is summer, with sixty thousand guests.",
+     "In contrast, the lowest is winter, with twenty thousand.",
+     "It is also clear that half of the guests are local.",
+     "Overall, the hotels depend on local people and warm weather."
+    ],
+    "wrong": [
+     "Winter is the busiest season, with sixty thousand guests."
+    ]
+   }
   }
  ],
  "fibd": [
@@ -1575,6 +1879,152 @@
    "hard": {
     "bureaucratic": "byoor-o-CRAT-ic"
    }
+  }
+ ],
+ "rs": [
+  {
+   "v": "au",
+   "w": 1,
+   "t": "The library closes early on Fridays.",
+   "id": "rs1"
+  },
+  {
+   "v": "uk",
+   "w": 1,
+   "t": "Please submit your essay by Monday.",
+   "id": "rs2"
+  },
+  {
+   "v": "au",
+   "w": 1,
+   "t": "The results were better than expected.",
+   "id": "rs3"
+  },
+  {
+   "v": "ukf",
+   "w": 1,
+   "t": "You need a ticket to enter.",
+   "id": "rs4"
+  },
+  {
+   "v": "us",
+   "w": 1,
+   "t": "Lunch is served until two o'clock.",
+   "id": "rs5"
+  },
+  {
+   "v": "au",
+   "w": 1,
+   "t": "The bus stops outside the main gate.",
+   "id": "rs6"
+  },
+  {
+   "v": "uk",
+   "w": 1,
+   "t": "Students can print in the computer room.",
+   "id": "rs7"
+  },
+  {
+   "v": "usf",
+   "w": 1,
+   "t": "Our next class is in the new building.",
+   "id": "rs8"
+  },
+  {
+   "v": "au",
+   "w": 1,
+   "t": "The professor will answer questions after the lecture.",
+   "id": "rs9"
+  },
+  {
+   "v": "ukf",
+   "w": 1,
+   "t": "Most of the data was collected last summer.",
+   "id": "rs10"
+  },
+  {
+   "v": "au",
+   "w": 2,
+   "t": "You can find the reading list on the course website.",
+   "id": "rs11"
+  },
+  {
+   "v": "uk",
+   "w": 2,
+   "t": "The museum offers free entry to students on Tuesdays.",
+   "id": "rs12"
+  },
+  {
+   "v": "us",
+   "w": 2,
+   "t": "Please switch off your phones before the exam begins.",
+   "id": "rs13"
+  },
+  {
+   "v": "au",
+   "w": 2,
+   "t": "The city plans to build three new bridges.",
+   "id": "rs14"
+  },
+  {
+   "v": "usf",
+   "w": 2,
+   "t": "Climate change affects how farmers choose their crops.",
+   "id": "rs15"
+  },
+  {
+   "v": "ukf",
+   "w": 2,
+   "t": "The second chapter explains how the experiment was designed.",
+   "id": "rs16"
+  },
+  {
+   "v": "au",
+   "w": 2,
+   "t": "If you miss the deadline, you must contact your tutor immediately.",
+   "id": "rs17"
+  },
+  {
+   "v": "uk",
+   "w": 2,
+   "t": "The research team will present its findings at the conference in June.",
+   "id": "rs18"
+  },
+  {
+   "v": "au",
+   "w": 3,
+   "t": "Many small businesses closed because they could not pay the higher rent.",
+   "id": "rs19"
+  },
+  {
+   "v": "us",
+   "w": 3,
+   "t": "Before you begin the experiment, make sure that all the equipment is clean.",
+   "id": "rs20"
+  },
+  {
+   "v": "ukf",
+   "w": 3,
+   "t": "The university has decided to extend the library opening hours during the exam period.",
+   "id": "rs21"
+  },
+  {
+   "v": "au",
+   "w": 3,
+   "t": "Although the first study was small, its results changed the way doctors treat patients.",
+   "id": "rs22"
+  },
+  {
+   "v": "uk",
+   "w": 3,
+   "t": "Students who work part time often find it difficult to attend every morning lecture.",
+   "id": "rs23"
+  },
+  {
+   "v": "usf",
+   "w": 3,
+   "t": "The government will invest more money in public transport over the next five years.",
+   "id": "rs24"
   }
  ]
 }
