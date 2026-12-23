@@ -710,7 +710,7 @@ export default {
   "25 en contrarreloj": "25 in Beat the clock",
   "Simulacro completo": "Full practice test",
   "Lograda": "Earned",
-  "Compartir por WhatsApp": "Share on WhatsApp",
+  "Compartir mi progreso por WhatsApp": "Share my progress on WhatsApp", "Mensaje: \"{}\"": "Message: \"{}\"",
   "Nuevo récord: {}": "New record: {}",
   "{} aciertos": "{} correct",
   "Tu récord es {}.": "Your record is {}.",
@@ -719,6 +719,6 @@ export default {
   "Voy en la semana {} de mi curso de PTE: {}% completado.": "I am in week {} of my PTE course: {}% completed.",
   "Llevo {} días seguidos.": "{} days in a row.",
   "Mi récord en el contrarreloj es {}.": "My record in Beat the clock is {}.",
-  "60 segundos": "60 seconds", "Récord: {}": "Record: {}", "Copia el ritmo": "Copy the rhythm", "Compartir": "Share",
+  "60 segundos": "60 seconds", "Récord: {}": "Record: {}", "Copia el ritmo": "Copy the rhythm",
   "Estoy preparando mi PTE: {}% del curso completado.": "I am preparing for my PTE: {}% of the course completed."
 };
