@@ -11,6 +11,7 @@ import { sprint, medalGrid, medalName, shareLink, record as best } from "./play.
 import { courseItems, course, estimate, medals } from "./progress.js";
 import { buddy, buddyCard, low, mood, size } from "./buddy.js";
 import { scene, prBar } from "./scene.js";
+import { tabHead, tabNames } from "./tabs.js";
 import { lab } from "./lab.js";
 import { boost, ranked, lastScore } from "./boost.js";
 import { tr, lang, setLang, localize } from "./i18n.js";
@@ -20,7 +21,10 @@ const B = (label, fn, cls = "") => el("button", { type: "button", class: "btn " 
 const show = (...n) => { leave(); awake(false); app.replaceChildren(...n.flat(3).filter(Boolean)); if (T) company(); scrollTo(0, 0); };
 // The same companion, in the same state, on every page: inside the banner, or beside the title.
 function company() {
-  if (app.querySelector(".buddybox, .mini, .scene")) return;
+  if (app.querySelector(".buddybox, .mini, .scene, .tabart")) return;
+  // The five tabs have their own animated heading; the pages inside them keep the simple one.
+  const [tab, sub] = location.hash.slice(1).split("/"), h1 = app.querySelector("h1");
+  if (!sub && tabNames[tab] && (tab === "repaso" ? !app.querySelector(".sethead") : h1?.textContent === tabNames[tab]())) { h1?.remove(); const c = prog(); return app.prepend(tabHead(tab, h1?.textContent || tabNames[tab](), share(), tab === "tareas" ? c.kinds.task.done / c.kinds.task.total : c.pct / 100)); }
   const pal = buddyCard(share()), hero = app.querySelector(".hero"); if (hero) return hero.firstElementChild.after(pal);
   const text = el("div"), kids = [...app.children], h = kids.findIndex(x => x.tagName === "H1"), plain = x => x?.tagName === "P" && !x.matches(".passage, .box");
   let end = h < 0 ? 1 : h + 1; while (end < kids.length && plain(kids[end])) end++;
