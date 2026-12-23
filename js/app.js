@@ -14,7 +14,15 @@ import { tr, lang, setLang, localize } from "./i18n.js";
 const app = $("#app"); let T, CARDS, DRILLS, LESSONS, LAB, BOOST, fresh = false;
 const LAST = 4; // weeks with content in this version
 const B = (label, fn, cls = "") => el("button", { type: "button", class: "btn " + cls, onclick: fn }, label);
-const show = (...n) => { leave(); app.replaceChildren(...n.flat(3).filter(Boolean)); scrollTo(0, 0); };
+const show = (...n) => { leave(); app.replaceChildren(...n.flat(3).filter(Boolean)); if (T) company(); scrollTo(0, 0); };
+// The same companion, in the same state, on every page: inside the banner, or beside the title.
+function company() {
+  if (app.querySelector(".buddybox, .mini")) return;
+  const pal = buddyCard(share()), hero = app.querySelector(".hero"); if (hero) return hero.firstElementChild.after(pal);
+  const text = el("div"), kids = [...app.children], h = kids.findIndex(x => x.tagName === "H1"), plain = x => x?.tagName === "P" && !x.matches(".passage, .box");
+  let end = h < 0 ? 1 : h + 1; while (end < kids.length && plain(kids[end])) end++;
+  text.append(...kids.slice(0, end)); app.prepend(el("div", { class: "withpal" }, text, pal));
+}
 const wk = () => Math.min(LAST, Math.max(1, week()));
 const dayIdx = () => P.start ? ((daysBetween(P.start, todayKey()) % 7) + 7) % 7 : 0;
 const weekend = () => [0, 6].includes(new Date().getDay());
@@ -37,7 +45,7 @@ function runSet(list, { title, exam = S.exam, back = "#hoy", onEnd, then } = {})
     if (i >= list.length) return finish();
     const q = list[i], stage = el("section", { class: "stage" }), after = el("div", { class: "after", "aria-live": "polite" });
     if (exam && READ[q.type] && !until) until = Date.now() + 1000 * list.slice(i).reduce((a, x) => a + (READ[x.type] || 0), 0); // Reading shares one clock, like the exam
-    show(el("div", { class: "row between sethead" }, B(tr("← Salir"), () => { location.hash === back ? route() : location.hash = back; }), el("span", { class: "muted" }, tr`${title} · ${i + 1} de ${list.length}${exam ? tr(" · modo examen") : ""}`), onEnd ? el("span", { class: "mini" }, buddy(size(dayShare(i / list.length)))) : null), stage, after);
+    show(el("div", { class: "row between sethead" }, B(tr("← Salir"), () => { location.hash === back ? route() : location.hash = back; }), el("span", { class: "muted" }, tr`${title} · ${i + 1} de ${list.length}${exam ? tr(" · modo examen") : ""}`), el("span", { class: "mini" }, buddy(size(onEnd ? dayShare(i / list.length) : share())))), stage, after);
     runTask(q.type, q.item, stage, { exam, until }, r => {
       touch(); i++; res.push([q, r]); if (r.pct != null) log(q)(r.pct, { src: "rules", secs: r.secs });
       if (exam) return next();
@@ -81,15 +89,17 @@ function B2(id, min, t, mix, dr) {
 const hello = () => el("h1", null, "Welcome Negro!");
 // Share of today's session: finished blocks (plus the part done of the current one) or minutes, whichever is higher.
 function dayShare(extra = 0) { if (!P.start || P.start > todayKey()) return 0; const p = plan(), dn = P.done[todayKey()] || {}, n = p.filter(b => dn[b.id]).length; return Math.min(1, Math.max((n + (n < p.length ? extra : 0)) / p.length, secOn(todayKey()) / 60 / (weekend() ? 90 : 60))); }
+// What the companion shows today. Before the course starts it is only a preview.
+function share() { if (!P.start) return .5; if (P.start > todayKey()) return .3; const dn = P.done[todayKey()] || {}; return plan().some(b => !dn[b.id] && !b.ok) ? Math.min(.98, dayShare()) : 1; }
 function weekDots() { const d = (new Date().getDay() + 6) % 7, mon = addDays(todayKey(), -d); return el("div", { class: "dots", role: "img", "aria-label": tr("Días practicados esta semana") }, [0, 1, 2, 3, 4, 5, 6].map(i => el("span", { class: (secOn(addDays(mon, i)) >= 600 ? "on" : "") + (i === d ? " now" : "") }, (lang === "en" ? "MTWTFSS" : "LMMJVSD")[i]))); }
 function viewHoy() {
   if (!P.start) {
     const mon = addDays(todayKey(), (8 - new Date().getDay()) % 7 || 7), inp = el("input", { type: "date", value: mon, "aria-label": tr("Fecha de inicio") });
-    return show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr("Tu curso de PTE"))), buddyCard(.5)), el("p", null, tr("Una hora de lunes a viernes y hora y media sábado y domingo. Esta versión trae las semanas 1 a 4.")), el("div", { class: "box" }, el("h3", null, tr("¿Cuándo empiezas?")), el("p", { class: "muted" }, tr("Conviene un lunes.")), el("div", { class: "row" }, inp, B(tr("Empezar ese día"), () => { if (inp.value) { startCourse(inp.value); route(); } }), B(tr("Empezar hoy"), () => { startCourse(todayKey()); route(); }, "primary"))), setupNote());
+    return show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr("Tu curso de PTE"))), buddyCard(share())), el("p", null, tr("Una hora de lunes a viernes y hora y media sábado y domingo. Esta versión trae las semanas 1 a 4.")), el("div", { class: "box" }, el("h3", null, tr("¿Cuándo empiezas?")), el("p", { class: "muted" }, tr("Conviene un lunes.")), el("div", { class: "row" }, inp, B(tr("Empezar ese día"), () => { if (inp.value) { startCourse(inp.value); route(); } }), B(tr("Empezar hoy"), () => { startCourse(todayKey()); route(); }, "primary"))), setupNote());
   }
-  if (P.start > todayKey()) return show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr`Empiezas el ${fecha(P.start)}`)), buddyCard(.3)), el("p", null, tr("Mientras tanto, deja listos los ajustes y prueba el micrófono.")), setupNote(), el("div", { class: "row" }, B(tr("Empezar hoy"), () => { startCourse(todayKey()); route(); }), B(tr("Explorar las tareas"), () => { location.hash = "#tareas"; }, "primary")));
-  const dn = P.done[todayKey()] || {}, p = plan(), min = Math.round(secOn(todayKey()) / 60), goal = weekend() ? 90 : 60, isOk = b => dn[b.id] || b.ok, nxt = p.find(b => !isOk(b)), st = streak(), share = nxt ? Math.min(.98, dayShare()) : 1;
-  show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr`Semana ${week()}${week() > LAST ? tr(" · repaso") : ""} · día ${dayIdx() + 1}`), nxt ? B(tr`Empezar: ${nxt.t}`, nxt.go, "sun") : el("p", { class: "big" }, tr("Terminaste la sesión de hoy.")), el("p", { class: "bmood" }, mood(share))), buddyCard(share)),
+  if (P.start > todayKey()) return show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr`Empiezas el ${fecha(P.start)}`)), buddyCard(share())), el("p", null, tr("Mientras tanto, deja listos los ajustes y prueba el micrófono.")), setupNote(), el("div", { class: "row" }, B(tr("Empezar hoy"), () => { startCourse(todayKey()); route(); }), B(tr("Explorar las tareas"), () => { location.hash = "#tareas"; }, "primary")));
+  const dn = P.done[todayKey()] || {}, p = plan(), min = Math.round(secOn(todayKey()) / 60), goal = weekend() ? 90 : 60, isOk = b => dn[b.id] || b.ok, nxt = p.find(b => !isOk(b)), st = streak(), today = share();
+  show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr`Semana ${week()}${week() > LAST ? tr(" · repaso") : ""} · día ${dayIdx() + 1}`), nxt ? B(tr`Empezar: ${nxt.t}`, nxt.go, "sun") : el("p", { class: "big" }, tr("Terminaste la sesión de hoy.")), el("p", { class: "bmood" }, mood(today))), buddyCard(today)),
     el("div", { class: "stats" }, el("div", { class: "stat" }, el("b", null, min), el("span", null, tr` / ${goal} min`), el("div", { class: "bar" }, el("i", { style: "width:" + Math.min(100, min / goal * 100) + "%" }))), el("div", { class: "stat streak" }, icon("fire"), el("b", null, st), el("span", null, st === 1 ? tr("día seguido") : tr("días seguidos"))), el("div", { class: "stat" }, weekDots())),
     week() > LAST ? el("p", { class: "box" }, tr("Ya terminaste el contenido nuevo de esta versión. La app sigue escogiendo lo que más te cuesta.")) : null,
     el("h2", null, tr("Sesión de hoy")), el("ol", { class: "plan" }, p.map(b => { const ok = isOk(b); return el("li", { class: (ok ? "ok" : "") + (b === nxt ? " next" : "") }, el("button", { type: "button", onclick: b.go }, el("span", { class: "tick", "aria-hidden": "true" }, ok ? "✓" : ""), el("span", { class: "pt" }, el("b", null, b.t), el("span", { class: "muted small" }, b.s)), el("span", { class: "pm" }, tr`${b.min} min`), ok ? el("span", { class: "sr" }, tr("hecho")) : null)); })),

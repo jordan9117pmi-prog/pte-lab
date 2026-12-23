@@ -75,3 +75,5 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 .sethead{flex-wrap:nowrap}.sethead>.muted{flex:1;text-align:right}.mini{flex:none}
 .react.acid{background:#B6F23C;color:#16203A}.react.acid b{font-size:2.5rem}
 .react b.long{font-size:1.4rem}
+.withpal{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px}.withpal>div{flex:1}.withpal .buddybox{width:clamp(84px,18vw,130px)}.hero.small .buddybox{width:clamp(96px,20vw,150px)}
+@media(max-width:560px){.hero.small{display:grid;grid-template-columns:1fr auto;align-items:center}.hero.small .btn{grid-column:1/-1}}
