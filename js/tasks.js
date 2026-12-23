@@ -136,6 +136,14 @@ async function recorder(body, max, ok, done, skip, ref = "", against = "") {
   h.done.then(r => { if (sent) return; sent = true; if (!r || !ok()) return; body.replaceChildren(); done(r); });
 }
 
+// One overall mark for a spoken answer: content, fluency and pronunciation added up as in the public rubric. Content 0 cancels the rest.
+const five = x => Math.max(0, Math.min(5, Math.round((x || 0) / 20)));
+const trio = parts => el("div", { class: "trio" }, parts.map(([l, v, m]) => el("div", { class: "stat" }, el("b", null, v ?? "…"), el("span", null, " / " + m), el("div", { class: "small" }, l), el("div", { class: "bar" }, el("i", { style: "width:" + (v || 0) / m * 100 + "%" })))));
+function overall(content, max, flu, pro) {
+  const top = max + 10, sum = content ? content + flu + pro : 0;
+  return { pct: pct(sum, top), node: el("div", { class: "global" }, el("p", { class: "gl" }, tr("Nota global")), content == null ? el("p", { class: "muted" }, tr("Falta calificar el contenido.")) : el("p", { class: "gn" }, el("b", null, sum), tr` de ${top}`), trio([[tr("Contenido"), content, max], [tr("Fluidez"), flu, 5], [tr("Pronunciación"), pro, 5]]), content === 0 ? el("p", { class: "badt small" }, tr("Con contenido 0 no cuentan ni la fluidez ni la pronunciación. Habla de lo que ves u oyes.")) : null) };
+}
+
 async function speak(type, stage, it, { exam }, end) {
   const T = TYPES[type], ok = alive(), body = el("div");
   top(stage, type, null, exam && type !== "di" ? "" : it.title);
@@ -159,13 +167,16 @@ async function speak(type, stage, it, { exam }, end) {
     const min = type === "sgd" ? 60 : 25, out = [];
     if (r.cloud) { P.voice.push({ at: Date.now(), id: it.id, type, acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses, low: lowOf(r.words) }); P.voice = P.voice.slice(-200); save(); }
     const low = [...new Set(r.words.filter(w => w.acc < 65 && w.w.length > 2).map(w => w.w))].slice(0, 8);
+    // The overall mark appears when the coach, or the learner's own check, gives the content.
+    const graded = r.cloud && !!r.text, sum = el("div", { class: "box", "aria-live": "polite" }), total = c => { const o = overall(c, 6, five(r.flu), five(r.acc)); sum.replaceChildren(o.node, el("p", { class: "muted small" }, tr("Suma de la rúbrica pública de Pearson: contenido 6, fluidez 5 y pronunciación 5. Es una guía de práctica, no un puntaje PTE."))); return o.pct; };
+    if (graded) { total(null); out.push(sum); }
     out.push(el("div", { class: "box" }, r.url ? el("audio", { controls: true, src: r.url }) : null, r.problem ? el("p", { class: "badt" }, r.problem) : null,
       chips([[tr("segundos"), Math.round(r.secs), r.secs < min ? "bad" : "good"], r.cloud && [tr("pronunciación*"), r.acc], r.cloud && [tr("fluidez*"), r.flu], r.cloud && [tr("palabras por minuto"), r.wpm], r.cloud && [tr("pausas largas"), r.pauses, r.pauses > 2 ? "bad" : ""]]),
       r.secs < min ? el("p", { class: "small" }, tr("Hablaste poco. Intenta usar casi todo el tiempo.")) : null,
       r.cloud ? [el("p", { class: "en" }, r.text), el("p", { class: "muted small" }, tr("*Guía de Azure de 0 a 100. No es un puntaje PTE."))] : el("p", { class: "muted small" }, hasAzure() ? tr("No se detectó voz para analizar.") : tr("Con la clave de Azure en Ajustes verás también transcripción y pronunciación.")),
       low.length ? el("div", null, el("b", null, tr("Practica estas palabras: ")), el("div", { class: "row" }, low.map(w => btn("▶ " + w, () => play({ v: "au", t: w }))))) : null));
-    const self = () => selfCheck(it.points, sv);
-    out.push(hasCoach() && r.text ? coachBox(() => reviewSpoken(type, { ...it, source: it.chart ? it.title + ". " + JSON.stringify(it.chart) : "" }, r.text), self, x => { sv(pct(x.content, 6), { src: "ai" }); return [el("h3", null, tr`Contenido, guía del coach: ${x.content} de 6`), fixes(x)]; }) : self());
+    const self = () => selfCheck(it.points, (p, x) => sv(graded ? total(Math.round(p / 100 * 6)) : p, x));
+    out.push(hasCoach() && r.text ? coachBox(() => reviewSpoken(type, { ...it, source: it.chart ? it.title + ". " + JSON.stringify(it.chart) : "" }, r.text), self, x => { sv(graded ? total(x.content) : pct(x.content, 6), { src: "ai" }); return [el("h3", null, tr`Contenido, guía del coach: ${x.content} de 6`), fixes(x)]; }) : self());
     out.push(model(it.model));
     if (type === "sgd") out.push(el("details", { class: "box" }, el("summary", null, tr("Ver cómo podría quedar tu hoja")), sheet(it)));
     if (type === "rl" || type === "sgd") out.push(el("details", { class: "box" }, el("summary", null, tr("Ver el texto del audio")), el("div", { class: "en" }, it.turns ? it.turns.map(u => el("p", null, el("b", null, u.name + ": "), u.t)) : el("p", null, it.t)), btn(tr("▶ Oír otra vez"), () => play(segs))));
@@ -189,11 +200,11 @@ function rs(stage, it, { exam }, end) {
   const rev = r => sv => {
     const long = secs > 5 || (!secs && n > 10), head = [r.url ? el("audio", { controls: true, src: r.url }) : null, r.problem ? el("p", { class: "badt" }, r.problem) : null], model = el("div", { class: "row" }, btn(tr("▶ Oír otra vez"), () => play({ v: it.v, t: it.t })));
     if (!r.cloud) return [el("div", { class: "box" }, head, el("p", { class: "en big2" }, it.t), model), selfCheck([tr("Empecé enseguida"), tr("Hablé de corrido, sin repetir ni corregirme"), tr("Dije al menos la primera mitad en orden")], sv)];
-    const f = flow(toks, r.line, r.extra), right = r.line.filter(w => w.acc != null).length, first = r.line.slice(0, half).filter(w => w.acc != null).length, c = repeatContent(right, n, f.extra), flu = Math.round(r.flu / 20), pro = Math.round(r.acc / 20);
+    const f = flow(toks, r.line, r.extra), right = r.line.filter(w => w.acc != null).length, first = r.line.slice(0, half).filter(w => w.acc != null).length, c = repeatContent(right, n, f.extra), flu = five(r.flu), pro = five(r.acc);
     P.voice.push({ at: Date.now(), id: it.id, type: "rs", acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses, low: lowOf(r.words) }); P.voice = P.voice.slice(-200); save();
     const mark = Math.min(c ? 100 : 20, Math.round((f.stalls.length ? Math.min(r.flu, 65) : r.flu) * .5 + (c / 3 * 100) * .35 + r.acc * .15)), late = (r.words[0]?.start || 0) > 1.5; sv(c >= 2 && !f.stalls.length && r.flu >= 70 ? Math.max(mark, 90) : mark, { src: "voice" });
     const goals = [[right / n >= .5, tr`Dijiste ${right} de ${n} palabras en orden`, tr("Con la mitad en orden, el contenido ya sube a 2 de 3.")], [!f.stalls.length, f.stalls.length ? tr`Te frenaste ${f.stalls.length} veces` : tr("No te frenaste"), tr("Si se te va una palabra, sigue con la siguiente que recuerdes.")], [!late, late ? tr("Tardaste en empezar") : tr("Empezaste enseguida"), tr("Arranca apenas se abra el micrófono, antes de que se te olvide.")], long && [first === half, tr`Primera mitad: ${first} de ${half}`, tr("En las largas, esa es la parte que hay que asegurar.")], f.extra ? [false, tr`${f.extra} palabras que no estaban`, tr("Rellenar suma errores. Úsalo solo para no quedarte callado.")] : null].filter(Boolean);
-    return [el("div", { class: "box" }, head, el("div", { class: "trio" }, [[tr("Contenido"), c, 3], [tr("Fluidez"), flu, 5], [tr("Pronunciación"), pro, 5]].map(([l, v, m]) => el("div", { class: "stat" }, el("b", null, v), el("span", null, " / " + m), el("div", { class: "small" }, l), el("div", { class: "bar" }, el("i", { style: "width:" + v / m * 100 + "%" }))))),
+    return [el("div", { class: "box" }, head, overall(c, 3, flu, pro).node,
       el("ul", { class: "tips" }, goals.map(([g, t, w]) => el("li", { class: g ? "good" : "bad" }, el("b", null, t), g ? null : el("div", { class: "small" }, w)))),
       el("p", { class: "en diff" }, r.line.map((w, i) => el("span", { class: w.acc == null ? "bad" : "good" }, toks[i].w + " "))), el("p", { class: "muted small" }, tr`Oímos: ${r.text || "—"}`), model,
       el("p", { class: "muted small" }, tr("El contenido sigue la regla pública de Pearson. Fluidez y pronunciación son la guía de Azure llevada a 5. No es un puntaje PTE.")))];

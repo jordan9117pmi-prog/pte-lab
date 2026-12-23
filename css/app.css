@@ -77,3 +77,4 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 .react b.long{font-size:1.4rem}
 .withpal{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px}.withpal>div{flex:1}.withpal .buddybox{width:clamp(84px,18vw,130px)}.hero.small .buddybox{width:clamp(96px,20vw,150px)}
 @media(max-width:560px){.hero.small{display:grid;grid-template-columns:1fr auto;align-items:center}.hero.small .btn{grid-column:1/-1}}
+.global .gl{margin:0;font-weight:700}.global .gn{margin:0;color:var(--mut);font-size:1.2rem;font-weight:600}.global .gn b{font-family:Fredoka,system-ui,sans-serif;font-size:3rem;line-height:1.1;color:var(--pri)}
