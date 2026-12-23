@@ -1,4 +1,5 @@
 // Scoring that follows the public PTE Academic Score Guide rules. Pure functions, covered by tools/test.mjs.
+import { tr } from "./i18n.js";
 export const words = s => String(s || "").trim().split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w));
 export const wordCount = s => words(s).length;
 export const norm = s => String(s || "").toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9'\s-]/g, " ").split(/\s+/).map(w => w.replace(/^['-]+|['-]+$/g, "")).filter(Boolean);
@@ -26,9 +27,9 @@ export function sentences(s) {
 // Summarize Written Text form: one complete sentence, 5 to 75 words, not in capitals.
 export function formSWT(s) {
   const n = wordCount(s), k = sentences(s), caps = /[A-Z]/.test(s) && !/[a-z]/.test(s), issues = [];
-  if (n < 5) issues.push("Menos de 5 palabras."); if (n > 75) issues.push("Más de 75 palabras.");
-  if (k > 1) issues.push("Hay más de una oración."); if (caps) issues.push("Está todo en mayúsculas.");
-  if (!/[.!?]["')]*\s*$/.test(String(s))) issues.push("Falta el punto final (no anula la forma, pero corrígelo).");
+  if (n < 5) issues.push(tr("Menos de 5 palabras.")); if (n > 75) issues.push(tr("Más de 75 palabras."));
+  if (k > 1) issues.push(tr("Hay más de una oración.")); if (caps) issues.push(tr("Está todo en mayúsculas."));
+  if (!/[.!?]["')]*\s*$/.test(String(s))) issues.push(tr("Falta el punto final (no anula la forma, pero corrígelo)."));
   return { ok: n >= 5 && n <= 75 && k === 1 && !caps, n, k, issues };
 }
 // Highlight Incorrect Words: +1 right, -1 wrong, never below 0.

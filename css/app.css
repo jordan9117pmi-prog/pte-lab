@@ -9,8 +9,9 @@ a{color:var(--pri)}:focus-visible{outline:3px solid var(--acc);outline-offset:2p
 .muted{color:var(--mut)}.small{font-size:.88rem}.en{font-family:Georgia,"Times New Roman",serif}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 header{position:sticky;top:0;z-index:5;background:#1F3D36;color:#fff;display:flex;align-items:center;gap:18px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px}
 .brand{color:#fff;font-weight:800;text-decoration:none;font-size:1.1rem}nav{display:flex;gap:4px;margin-left:auto}nav a{color:#D5E3DD;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}nav a[aria-current]{background:#fff;color:#1F3D36}
+.lang{display:flex;border:1px solid #6F8A81;border-radius:8px;overflow:hidden}.lang button{border:0;background:none;color:#D5E3DD;font-size:.85rem;font-weight:700;min-width:44px;min-height:40px}.lang button[aria-pressed=true]{background:#fff;color:#1F3D36}
 .dot{width:10px;height:10px;border-radius:50%;background:#6F8A81}.dot.ok{background:#6FD19C}.dot.busy{background:#F0B95B}.dot.err{background:#FF8272}
-@media(max-width:640px){nav{position:fixed;inset:auto 0 0 0;background:#1F3D36;margin:0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px}nav a{padding:10px 8px;font-size:.88rem}header .dot{margin-left:auto}}
+@media(max-width:640px){nav{position:fixed;inset:auto 0 0 0;background:#1F3D36;margin:0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px}nav a{padding:10px 8px;font-size:.88rem}.lang{margin-left:auto}}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.6}
 .btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}.btn.primary{background:var(--pri);color:var(--prit);border-color:var(--pri)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.between{justify-content:space-between}.end{justify-content:flex-end}

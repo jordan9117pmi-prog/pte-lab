@@ -1,0 +1,348 @@
+{
+ "lessons": {
+  "l-forma": {
+   "title": "Rules that cancel an answer",
+   "body": [
+    "Before you improve your English, avoid zeros. If content or form is worth 0, the whole answer is worth 0.",
+    "#Written summary",
+    "*One complete sentence only.",
+    "*Between 5 and 75 words.",
+    "*Never all in capital letters.",
+    "#Memorised answers",
+    "You can use a structure, but the content must be about the topic. A generic answer learned by heart can get 0.",
+    "#Where you lose points",
+    "Only three question types take points away for mistakes: the two multiple choice types with several answers, and Highlight Incorrect Words. In everything else, always answer."
+   ]
+  },
+  "l-wfd": {
+   "title": "Write from Dictation",
+   "body": [
+    "It counts for Listening and Writing. Each word spelled correctly is worth 1 point.",
+    "#Steps",
+    "*Listen to the whole sentence and think about the meaning.",
+    "*Write straight away. If you are not sure, write the first letter and go on.",
+    "*Fill the gaps with grammar: is an article, an -s or an -ed missing?",
+    "*Check your spelling.",
+    "#Common mistake",
+    "Forgetting the plural s. If you hear “many”, “several” or “two”, a plural almost always follows."
+   ]
+  },
+  "l-swt": {
+   "title": "Summarize Written Text",
+   "body": [
+    "It counts for Reading and Writing. You have 10 minutes for each text.",
+    "#Steps",
+    "*Minutes 1 to 3: read, and note the idea of each paragraph in 3 or 4 words.",
+    "*Minutes 4 to 8: join the ideas in one sentence.",
+    "*Minutes 9 and 10: check the verb, the commas and the full stop.",
+    "#Ways to join ideas",
+    "*[Topic] + verb + idea 1, **although** + problem.",
+    "***Because** + cause, + result, **so** + consequence.",
+    "*Idea 1, **which** + detail, **but** + idea 2.",
+    "Aim for 25–45 words: the ideas fit and the grammar is easier to control."
+   ]
+  },
+  "l-art": {
+   "title": "Articles and plurals",
+   "body": [
+    "In Spanish you say “la vida es corta”, with an article. In English, when you speak in general, do not use the: Life is short.",
+    "*Singular countable: always takes a, an, the or my. “I need **a** report”, never “I need report”.",
+    "*Plural in general: no article. “**Students** need sleep”.",
+    "*Uncountable: information, advice, research, equipment, evidence. No -s and no a.",
+    "*Something already mentioned, or the only one: the. “**The** report was late”."
+   ]
+  },
+  "l-di": {
+   "title": "Describe Image",
+   "body": [
+    "This task has the most weight in Speaking. You have 25 seconds to look and 40 to speak.",
+    "#Steps",
+    "*What it is and what it is about.",
+    "*The highest and the lowest value, with numbers.",
+    "*One relationship: a difference, a change or a crossing point.",
+    "*A short conclusion.",
+    "#How to gain points",
+    "Speak for about 30–38 seconds without stopping to correct yourself. Four facts said fluently are better than eight with pauses.",
+    "Change your sentences to suit the image. Do not always use the same text."
+   ]
+  },
+  "l-fib": {
+   "title": "Fill in the Blanks: how to decide",
+   "body": [
+    "The two types together are 45% of the weight of Reading.",
+    "#Order for deciding",
+    "*Read the whole sentence, not only the gap.",
+    "*Grammar: does it need a verb, a noun or an adjective? Remove what does not fit.",
+    "*Combination: which preposition or word comes next? depend **on**, rich **in**.",
+    "*Meaning: read it again with your choice in place.",
+    "Allow about 2 minutes for each text. If you are not sure, choose and go on: you do not lose points here."
+   ]
+  },
+  "l-prep": {
+   "title": "Prepositions and word forms",
+   "body": [
+    "*After a preposition, the verb takes -ing: “without **checking**”.",
+    "*After a modal verb, use the base form: “can **improve**”.",
+    "*Before a noun, an adjective; next to a verb, an adverb: “a **rapid** change”, “changed **rapidly**”.",
+    "#Endings that help",
+    "*Noun: -tion, -ment, -ness, -ity.",
+    "*Adjective: -al, -ive, -ous, -ful.",
+    "*Adverb: -ly."
+   ]
+  },
+  "l-hiw": {
+   "title": "Highlight Incorrect Words",
+   "body": [
+    "It counts for Listening and Reading. You read a text while you hear a version with some different words.",
+    "#Steps",
+    "*Put the cursor on the first word before the audio starts.",
+    "*Move it word by word at the speed of the voice.",
+    "*Click only when you are sure.",
+    "Each mistake takes away 1 point. If you lose your place, select nothing and start again at the next sentence."
+   ]
+  },
+  "l-fibw": {
+   "title": "Fill in the Blanks with a word bank",
+   "body": [
+    "#Steps",
+    "*Look at the bank and sort the words: verb, noun, adjective.",
+    "*Fill the gaps you are sure of first.",
+    "*Test the meaning with the words that are left.",
+    "There are extra words: this is normal. Allow about 75 seconds and do not leave any gap empty."
+   ]
+  },
+  "l-rel": {
+   "title": "Complex sentences without losing control",
+   "body": [
+    "To summarise in one sentence you need to join ideas. Practise with four tools:",
+    "***which** to add information: “Trees give shade, **which** cools the street”.",
+    "***although** to show contrast: “**Although** it is cheap, it needs care”.",
+    "***because / so** for cause and consequence, only one at a time.",
+    "***-ing** for the result: “The plan failed, **leaving** the town without water”.",
+    "Check that each subject has its verb and that they agree: “The number of trees **is**”."
+   ]
+  },
+  "l-notas": {
+   "title": "Taking useful notes",
+   "body": [
+    "Do not write sentences. Note key words and arrows.",
+    "#Lecture",
+    "*One line for the topic.",
+    "*Two or three lines for ideas, with ↑ ↓ → and ≠.",
+    "*One line for the ending. It often starts with “so” or “that's why”.",
+    "#Discussion",
+    "*Divide the page into three columns, one for each person.",
+    "*Write + if they are for it, − if they are against it, and the reason.",
+    "*Leave space at the bottom for the final agreement."
+   ]
+  },
+  "l-rl": {
+   "title": "Retell Lecture",
+   "body": [
+    "You have 10 seconds to prepare and 40 to speak. It counts for Listening and Speaking.",
+    "#Structure",
+    "*What it was about.",
+    "*Two or three ideas, linked with because, however or as a result.",
+    "*The speaker's conclusion.",
+    "Do not repeat single words from your notes: turn them into short sentences."
+   ]
+  },
+  "l-sgd": {
+   "title": "Summarize Group Discussion",
+   "body": [
+    "This task has the most weight in Listening and the second most in Speaking. You have 10 seconds to prepare and up to 2 minutes to speak.",
+    "#Structure",
+    "*The topic of the discussion.",
+    "*Each person's position, with their reason.",
+    "*What they agree or disagree on.",
+    "*How it ends.",
+    "#To compare",
+    "*supported / was against / was somewhere in the middle",
+    "*pointed out / suggested / was willing to accept",
+    "Do not list every turn. Group people by position."
+   ]
+  }
+ },
+ "drills": {
+  "ishee": {
+   "title": "ship / sheep",
+   "tip": "“sheep” is long, with the lips stretched. “ship” is short and relaxed, between the Spanish i and e."
+  },
+  "es": {
+   "title": "Words that start with s",
+   "tip": "Start directly with the air of the s: sssschool. If you hear “eschool”, make the s longer before you go on."
+  },
+  "ed": {
+   "title": "The -ed ending",
+   "tip": "It sounds like /t/ after voiceless sounds (worked), /d/ after voiced sounds (planned) and /id/ only after t or d (started)."
+  },
+  "s": {
+   "title": "The -s ending",
+   "tip": "Always say the final s, even softly. After s, sh, ch or x it adds a syllable: houses, boxes."
+  },
+  "bv": {
+   "title": "b / v",
+   "tip": "For v, your top teeth touch your bottom lip and the air vibrates. For b, your lips close."
+  },
+  "stress": {
+   "title": "Stress and rhythm",
+   "tip": "Make the important words longer and go quickly over the small ones (of, the, to, and). Think of the strong words as if they were in capital letters."
+  }
+ },
+ "cards": {
+  "c1": "to choose what to do",
+  "c2": "to study a subject in detail",
+  "c3": "to be part of what makes something happen",
+  "c4": "to consider something when you judge or decide",
+  "c5": "to affect",
+  "c6": "because of what was just said",
+  "c7": "to change according to something else",
+  "c8": "to have the duty of looking after something",
+  "c9": "many different types of",
+  "c10": "to make more people know about an issue",
+  "c11": "to finish something on time",
+  "c12": "to find the answer to a difficulty",
+  "c13": "used to show how two things differ",
+  "c14": "to cause something to happen",
+  "c15": "to collect information",
+  "c16": "to have a good chance of happening",
+  "c17": "used to say which aspect you mean",
+  "c18": "to listen or look carefully",
+  "c19": "to decide something that both sides accept",
+  "c20": "to form an opinion from the facts",
+  "c21": "to do or complete a task",
+  "c22": "to do a scientific test",
+  "c23": "to give facts that support an idea",
+  "c24": "a very important cause or influence",
+  "c25": "to go up suddenly and by a lot",
+  "c26": "to stay at the same level",
+  "c27": "to make up a part of a total",
+  "c28": "to know that something exists",
+  "c29": "to learn by doing something",
+  "c30": "to move forward or improve",
+  "c31": "to use a good opportunity",
+  "c32": "as well as",
+  "c33": "more and more",
+  "c34": "to have something difficult to deal with",
+  "c35": "to use something as its starting point",
+  "c36": "to be able to use or enter something",
+  "c37": "to make a danger smaller",
+  "c38": "almost all of",
+  "c39": "to end with a particular outcome",
+  "c40": "to help to cause something",
+  "c41": "used to give the opposite point of view",
+  "c42": "to have no protection from something",
+  "c43": "to deal with a difficult matter",
+  "c44": "to make people ask or doubt something",
+  "c45": "to move or learn as fast as something else",
+  "c46": "believed to be true by most people",
+  "c47": "strongly connected",
+  "c48": "causing harm or loss to something else",
+  "c49": "to slowly learn to live with something sad or difficult",
+  "c50": "to make a situation harder or more stressful for someone",
+  "c51": "after a long period of time",
+  "c52": "to have the ability to do something",
+  "c53": "to try hard",
+  "c54": "not having enough of something",
+  "c55": "instead of",
+  "c56": "to be affected by something that may happen",
+  "c57": "very well trained",
+  "c58": "to decide what you want to achieve",
+  "c59": "to take part with energy",
+  "c60": "partly, but not completely",
+  "c61": "to make a difference between two things smaller",
+  "c62": "to be a possible danger to",
+  "c63": "to be more important than the bad points",
+  "c64": "to support an idea",
+  "c65": "to say that you are worried",
+  "c66": "to think of an idea",
+  "c67": "to get to the highest level",
+  "c68": "a small rise",
+  "c69": "the general direction of change",
+  "c70": "double the number",
+  "c71": "as someone says or something shows",
+  "c72": "to tell people a fact they may not have noticed",
+  "c73": "to be happy or ready to do something",
+  "c74": "to agree on something in the middle",
+  "c75": "to share the same feature",
+  "c76": "to have the name",
+  "c77": "in a stressful situation",
+  "c78": "until something else happens",
+  "c79": "to make people notice",
+  "c80": "for now, but perhaps not later"
+ },
+ "why": {
+  "fibd1": [
+   "concentrate on + activity",
+   "as a result = because of this",
+   "last = continue for a time",
+   "which refers to the whole idea before it"
+  ],
+  "fibd2": [
+   "Passive voice: were + past participle",
+   "become + adjective",
+   "lead to = cause",
+   "navigators is plural: their"
+  ],
+  "fibd3": [
+   "depend on",
+   "much + comparative",
+   "observe + object + -ing",
+   "reduce takes a direct object; decline and fall do not"
+  ],
+  "fibd4": [
+   "play a role",
+   "be forced to",
+   "improve + object",
+   "an advantage = something that helps"
+  ],
+  "fibd5": [
+   "notice = become aware of",
+   "rise takes no object; raise does",
+   "known as",
+   "push against"
+  ],
+  "fibd6": [
+   "there is nothing",
+   "carry out a task",
+   "more ... than",
+   "come at a cost = have a negative side"
+  ],
+  "fibd7": [
+   "given = considering",
+   "rich in",
+   "outweigh the risk",
+   "especially = more than others"
+  ],
+  "fibd8": [
+   "grow + adverb",
+   "be motivated by",
+   "make it easier to",
+   "undermine = make weaker"
+  ],
+  "fibd9": [
+   "around the world",
+   "a wide range of",
+   "warn that = tell people about a danger",
+   "food is uncountable: less"
+  ],
+  "fibd10": [
+   "texts (that are) read = past participle",
+   "difference is singular: little",
+   "have an edge = have an advantage",
+   "overestimate = think it is more than it is"
+  ],
+  "fibd11": [
+   "Past tense with before",
+   "release + adverb",
+   "sunlight is uncountable: amount",
+   "take a fresh look at"
+  ],
+  "fibd12": [
+   "Adverb: depend solely on",
+   "be open about",
+   "can + verb: strengthen",
+   "do damage"
+  ]
+ }
+}

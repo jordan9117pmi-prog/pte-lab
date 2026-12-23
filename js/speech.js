@@ -1,4 +1,5 @@
 // Audio out (saved MP3, live Azure voice, device voice) and audio in (recording + Azure speech assessment).
+import { tr } from "./i18n.js";
 import { S, addUse, micLeft } from "./store.js";
 import { voiceName, plain, audioId, toast } from "./util.js";
 import { norm, delivery } from "./score.js";
@@ -24,7 +25,7 @@ async function liveTTS(text, v) {
   try { const hit = await (await caches.open("ptelab-tts")).match(key); if (hit) { const u = URL.createObjectURL(await hit.blob()); live.set(id, u); return u; } } catch (e) {}
   const esc = plain(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"), vn = voiceName(v);
   const r = await fetch("https://" + host() + ".tts.speech.microsoft.com/cognitiveservices/v1", { method: "POST", headers: { "Ocp-Apim-Subscription-Key": S.azureKey.trim(), "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3" }, body: `<speak version='1.0' xml:lang='${vn.slice(0, 5)}'><voice name='${vn}'>${esc}</voice></speak>` });
-  if (!r.ok) throw new Error(r.status === 401 ? "la clave no es válida" : "Azure respondió " + r.status);
+  if (!r.ok) throw new Error(r.status === 401 ? tr("la clave no es válida") : tr`Azure respondió ${r.status}`);
   const blob = await r.blob(); addUse("tts", esc.length);
   try { await (await caches.open("ptelab-tts")).put(key, new Response(blob, { headers: { "Content-Type": "audio/mpeg" } })); } catch (e) {}
   const u = URL.createObjectURL(blob); live.set(id, u); return u;
@@ -47,7 +48,7 @@ export async function play(segs, { rate = 1 } = {}) {
     if (src) ok = await new Promise(res => { ended = () => res(true); player.src = src; player.playbackRate = rate; player.onended = () => { ended = null; res(true); }; player.onerror = () => { ended = null; res(false); }; player.play().catch(() => { ended = null; res(false); }); });
     if (me !== turn) return false;
     if (!ok) {
-      if (!("speechSynthesis" in window)) throw new Error("no hay audio disponible");
+      if (!("speechSynthesis" in window)) throw new Error(tr("no hay audio disponible"));
       await new Promise(res => { ended = res; const u = new SpeechSynthesisUtterance(plain(s.t)), dv = deviceVoice(s.v); if (dv) u.voice = dv; u.lang = voiceName(s.v).slice(0, 5); u.rate = 0.95 * rate; u.onend = u.onerror = () => { ended = null; res(); }; speechSynthesis.speak(u); });
     }
     if (me !== turn) return false;
@@ -60,7 +61,7 @@ export function beep() { try { const c = beep.c || (beep.c = new (window.AudioCo
 let sdkP = null;
 export function loadSDK() {
   if (window.SpeechSDK) return Promise.resolve(window.SpeechSDK);
-  return sdkP || (sdkP = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "vendor/speech-sdk.js"; s.onload = () => res(window.SpeechSDK); s.onerror = () => { sdkP = null; rej(new Error("no cargó el módulo de voz")); }; document.head.append(s); }));
+  return sdkP || (sdkP = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "vendor/speech-sdk.js"; s.onload = () => res(window.SpeechSDK); s.onerror = () => { sdkP = null; rej(new Error(tr("no cargó el módulo de voz"))); }; document.head.append(s); }));
 }
 let current = null;
 export const cancelRecording = () => { if (current) current.abort(); };
@@ -69,13 +70,13 @@ export const cancelRecording = () => { if (current) current.abort(); };
 // ref: text the learner reads (drills). Without ref the answer is free speech.
 export async function record({ max, ref = "", onTick }) {
   cancelRecording(); stop();
-  if (!navigator.mediaDevices?.getUserMedia) throw new Error("este navegador no permite grabar");
+  if (!navigator.mediaDevices?.getUserMedia) throw new Error(tr("este navegador no permite grabar"));
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
   const chunks = []; let mr = null;
   if (window.MediaRecorder) { try { mr = new MediaRecorder(stream); mr.ondataavailable = e => e.data.size && chunks.push(e.data); mr.start(1000); } catch (e) { mr = null; } }
   const segs = []; let rec = null, problem = "", over = false;
   const cloud = hasAzure() && micLeft() > max;
-  if (hasAzure() && !cloud) problem = "Llegaste al límite mensual de voz que tiene la app: queda la grabación, sin análisis.";
+  if (hasAzure() && !cloud) problem = tr("Llegaste al límite mensual de voz que tiene la app: queda la grabación, sin análisis.");
   if (cloud) {
     try {
       const sdk = await loadSDK(), sc = sdk.SpeechConfig.fromSubscription(S.azureKey.trim(), host());
@@ -83,9 +84,9 @@ export async function record({ max, ref = "", onTick }) {
       rec = new sdk.SpeechRecognizer(sc, sdk.AudioConfig.fromStreamInput(stream));
       new sdk.PronunciationAssessmentConfig(ref, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, false).applyTo(rec);
       rec.recognized = (_, e) => { if (e.result.reason === sdk.ResultReason.RecognizedSpeech) try { segs.push(JSON.parse(e.result.properties.getProperty(sdk.PropertyId.SpeechServiceResponse_JsonResult))); } catch (x) {} };
-      rec.canceled = (_, e) => { if (e.errorDetails) problem = /401|auth/i.test(e.errorDetails) ? "Azure rechazó la clave." : "Azure interrumpió el análisis."; };
+      rec.canceled = (_, e) => { if (e.errorDetails) problem = /401|auth/i.test(e.errorDetails) ? tr("Azure rechazó la clave.") : tr("Azure interrumpió el análisis."); };
       await new Promise((ok, no) => rec.startContinuousRecognitionAsync(ok, x => no(new Error(String(x)))));
-    } catch (e) { problem = "No pude conectar con Azure: queda solo la grabación."; try { rec && rec.close(); } catch (x) {} rec = null; }
+    } catch (e) { problem = tr("No pude conectar con Azure: queda solo la grabación."); try { rec && rec.close(); } catch (x) {} rec = null; }
   }
   const t0 = performance.now(); let resolve; const done = new Promise(r => resolve = r);
   const iv = setInterval(() => { const s = (performance.now() - t0) / 1000; onTick && onTick(s); if (s >= max) finish(); }, 200);

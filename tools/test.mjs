@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as Q from "../js/score.js";
 import { valid } from "../js/coach.js";
+import EN from "../js/en.js";
 const J = f => JSON.parse(readFileSync(new URL("../content/" + f + ".json", import.meta.url), "utf8")), T = J("tasks"), C = J("cards"), D = J("drills"), L = J("lessons");
 const eq = assert.deepEqual;
 eq(Q.scoreDictation("The results were published.", "the result were published").pts, 3); eq(Q.scoreDictation("The results were published.", "").pts, 0); eq(Q.scoreDictation("Don't stop.", "don’t stop").pts, 2);
@@ -26,4 +27,10 @@ const { merge } = await import("../js/store.js");
 const a = { v: 1, updated: 2, hist: { di: [{ at: 1, id: "x", pct: 50 }] }, time: { d: { A: 30 } }, srs: { c1: { box: 2, at: 5 } }, use: { m: { A: 10 } } }, b = { v: 1, updated: 1, hist: { di: [{ at: 1, id: "x", pct: 50 }, { at: 2, id: "y", pct: 70 }] }, time: { d: { B: 60 } }, srs: { c1: { box: 1, at: 9 } }, use: { m: { B: 5 } } }, m = merge(a, b);
 eq(m.hist.di.length, 2); eq(m.time.d, { A: 30, B: 60 }); eq(m.srs.c1.box, 1); eq(m.use.m, { A: 10, B: 5 }); eq(merge(m, m).hist.di.length, 2);
 const z = merge(a, { v: 1, epoch: 9, use: { m: { C: 1 } }, official: {} }); eq([z.epoch, z.hist, z.srs, z.time], [9, {}, {}, {}]); eq(z.use.m, { A: 10, C: 1 }); eq(merge({ v: 1, epoch: 9, hist: {} }, a).hist, {}); eq(merge(z, z).epoch, 9);
+// English: every tr("...") in the code has a translation, and every lesson, sound, card and reason too
+const E = J("en"), keys = new Set();
+for (const f of ["app", "tasks", "speech", "coach", "sync", "score"]) { const s = readFileSync(new URL("../js/" + f + ".js", import.meta.url), "utf8"); for (const m of s.matchAll(/\btr\("([^"]+)"\)/g)) keys.add(m[1]); }
+keys.forEach(k => assert(k in EN, "sin inglés: " + k)); for (const [k, v] of Object.entries(EN)) { eq(v.split("{}").length, k.split("{}").length, k); assert(!/[áéíóúñ¿¡]/.test(v), v); }
+L.forEach(l => { const e = E.lessons[l.id]; assert(e?.title, l.id); eq(e.body.map(x => /^[#*]?/.exec(x)[0]), l.body.map(x => /^[#*]?/.exec(x)[0]), l.id); }); D.forEach(d => assert(E.drills[d.id]?.tip && E.drills[d.id].title, d.id)); T.fibd.forEach(x => eq(E.why[x.id]?.length, x.why.length, x.id));
+C.forEach(c => assert(E.cards[c.id] && !E.cards[c.id].includes(c.t), c.id)); eq(new Set(C.map(c => E.cards[c.id])).size, C.length);
 console.log("Pruebas correctas:", Object.entries(T).map(([k, v]) => k + " " + v.length).join(", ") + `, tarjetas ${C.length}, sonidos ${D.length}, lecciones ${L.length}`);
