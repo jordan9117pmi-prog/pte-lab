@@ -35,7 +35,9 @@ export function confetti(n = 36) {
 }
 
 // Phrases of the house. They stay the same in both languages.
-const GOOD = ["Perfect!", "¡Obvio!", "¡Eso sí es verdad!", "¡Monstruo!"], MISS = ["Brutico", "¡Jaaaaa!", "¡Pero para tomar, llámenlo!", "¡Lo llaman pa' bobo y está ocupado!", "¡Mucho chucho!"];
+const GOOD = ["Perfect!", "¡Obvio!", "¡Eso sí es verdad!", "¡Monstruo!", "¡Una máquina!", "¡Eche, qué nivel!", "¡Ese es mi gallo!", "¡Se creció el hombre!", "¡Hasta el examinador aplaudió!"];
+const MISS = ["Brutico", "¡Jaaaaa!", "¡Pero para tomar, llámenlo!", "¡Lo llaman pa' bobo y está ocupado!", "¡Mucho chucho!", "¡Mucho troglodita!", "¡Eche, no joda!", "¡Ajá, ¿y entonces?!", "¡Se le fue la paloma!", "¡Ni el martillo pega tan mal!", "¡Midió mal y cortó peor!", "¡El cerebro salió a almorzar!"];
+const MISS3 = ["¡Mucha pedepla!", "¡Apague y vámonos!", "¡Suelte eso y tómese un tinto!"];
 let combo = 0, misses = 0, last = null, said = "";
 const say = list => said = shuffle(list.filter(x => x !== said))[0];
 export const comboNow = () => combo;
@@ -43,7 +45,7 @@ export const comboNow = () => combo;
 export function react(pct) {
   if (S.fun === false || pct == null) return;
   const lvl = pct >= 90 ? "happy" : pct >= 60 ? "calm" : "oops"; combo = lvl === "happy" ? combo + 1 : lvl === "oops" ? 0 : combo; misses = lvl === "oops" ? misses + 1 : 0;
-  const three = lvl === "happy" && combo % 3 === 0, head = three ? "¡Ácido!" : lvl === "happy" ? say(GOOD) : lvl === "calm" ? tr("¡Casi!") : misses && misses % 3 === 0 ? "¡Mucha pedepla!" : say(MISS);
+  const three = lvl === "happy" && combo % 3 === 0, head = three ? "¡Ácido!" : lvl === "happy" ? say(GOOD) : lvl === "calm" ? tr("¡Casi!") : misses && misses % 3 === 0 ? say(MISS3) : say(MISS);
   const sub = lvl === "happy" ? (combo > 1 ? tr`${combo} seguidas` : tr("Así se hace.")) : shuffle(lvl === "calm" ? [tr("Te faltó un detalle."), tr("Ya casi la tienes.")] : [tr("Mira la corrección y la recuperas."), tr("Tranquilo, para eso es la práctica."), tr("Esa no se te vuelve a pasar.")])[0];
   last && last.remove(); const n = last = el("div", { class: "react " + lvl + (three ? " acid" : ""), role: "status" }, toucan(lvl), el("div", null, el("b", { class: head.length > 12 ? "long" : "" }, head), el("span", null, sub)));
   document.body.append(n); setTimeout(() => n.remove(), 2300);
