@@ -2,6 +2,7 @@
 import { el, shuffle } from "./util.js";
 import { play, stop } from "./speech.js";
 import { norm, pct, parseBank, scoreChoice, heardAnswer } from "./score.js";
+import { voiceBox } from "./voice.js";
 import { tr } from "./i18n.js";
 
 const again = (kit, seg) => kit.btn(tr("▶ Oír otra vez"), () => play(seg));
@@ -51,9 +52,9 @@ export function shortAnswer(stage, it, o, end, kit) {
   const hear = async () => {
     body.replaceChildren(el("p", { class: "big" }, tr("Escuchando…"))); try { await play(seg); } catch (e) { body.replaceChildren(tr("No hay audio disponible.")); return; }
     if (ok()) kit.recorder(body, 10, ok, r => { const good = heardAnswer(r.text, it.a), head = r.url ? el("audio", { controls: true, src: r.url }) : null;
-      if (r.cloud) return end({ pct: good ? 100 : 0, ans: r.text, secs: Math.round(r.secs), review: () => shown([head, el("p", { class: good ? "goodt" : "badt" }, good ? tr("Correcto. ") : "", tr`Oímos: ${r.text || "—"}`)]) });
-      end({ pct: null, ans: "", secs: Math.round(r.secs), review: sv => { const row = el("div", { class: "row" }, [[tr("Sí, la dije"), 100], [tr("No la dije"), 0]].map(([l, p]) => kit.btn(l, () => { sv(p, { src: "self" }); row.replaceChildren(tr("Guardado")); }))); return [...shown([head, r.problem ? el("p", { class: "badt" }, r.problem) : null]), row]; } });
-    }, () => end({ pct: null, skip: true, review: () => shown(null) }));
+      if (r.cloud) return end({ pct: good ? 100 : 0, ans: r.text, secs: Math.round(r.secs), onset: r.onset, review: () => shown([head, voiceBox(r), el("p", { class: good ? "goodt" : "badt" }, good ? tr("Correcto. ") : "", tr`Oímos: ${r.text || "—"}`)]) });
+      end({ pct: null, ans: "", secs: Math.round(r.secs), onset: r.onset, review: sv => { const row = el("div", { class: "row" }, [[tr("Sí, la dije"), 100], [tr("No la dije"), 0]].map(([l, p]) => kit.btn(l, () => { sv(p, { src: "self" }); row.replaceChildren(tr("Guardado")); }))); return [...shown([head, voiceBox(r), r.problem ? el("p", { class: "badt" }, r.problem) : null]), row]; } });
+    }, x => x?.empty ? end({ ...kit.nothing(x), review: () => [kit.nothing(x).review(), shown(null)] }) : end({ pct: null, skip: true, review: () => shown(null) }), "", "", { exam: o.exam, tone: false });
   };
   if (o.exam) hear(); else body.append(kit.btn(tr("▶ Escuchar"), hear, "primary"));
 }

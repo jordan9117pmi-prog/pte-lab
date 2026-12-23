@@ -18,7 +18,7 @@ export default {
   "Empiezas el {}": "You start on {}", "Mientras tanto, deja listos los ajustes y prueba el micrófono.": "In the meantime, get your settings ready and test the microphone.", "Explorar las tareas": "Explore the tasks",
   "Semana {}{} · día {}": "Week {}{} · day {}", " · repaso": " · review", " / {} min": " / {} min", "{} min": "{} min", "hecho": "done",
   "Ya terminaste el contenido nuevo de esta versión. La app sigue escogiendo lo que más te cuesta.": "You have finished the new content in this version. The app keeps choosing what you find hardest.",
-  "Modo examen": "Exam mode", "El audio suena una vez, el tiempo se acaba solo y las respuestas se revisan al final.": "Audio plays once, time runs out by itself, and answers are reviewed at the end.",
+  "Modo examen": "Exam mode", 
   "Falta la clave de voz de Azure: puedes practicar, pero sin transcripción ni guía de pronunciación. ": "The Azure speech key is missing: you can practise, but without a transcript or pronunciation guide. ",
   "Falta el coach: los resúmenes se revisan con una lista. ": "The coach is not set up: summaries are reviewed with a checklist. ", "Ir a Ajustes": "Go to Settings",
   // typing check
@@ -643,5 +643,28 @@ export default {
   "Se oyeron tus finales en -s y -ed: {} palabras.": "Your -s and -ed endings were clear: {} words.",
   "Vas a {} palabras por minuto: une las palabras cortas y di la frase como una sola pieza.": "You speak at {} words per minute: link the short words and say the sentence as one piece.",
   "Vas a {} palabras por minuto. Baja un poco: ganas claridad y no pierdes fluidez.": "You speak at {} words per minute. Slow down a little: you gain clarity and do not lose fluency.",
-  "Buen ritmo: {} palabras por minuto.": "Good rhythm: {} words per minute."
+  "Buen ritmo: {} palabras por minuto.": "Good rhythm: {} words per minute.",
+  // Exam times
+  "El audio suena una vez, corren los tiempos de cada tarea y el micrófono se cierra con 3 segundos de silencio. Se revisa al final.": "Audio plays once, each task runs on its own time and the microphone closes after 3 seconds of silence. You review at the end.",
+  "Aquí no suena un tono: habla apenas termine la pregunta.": "There is no tone here: speak as soon as the question ends.",
+  "Suena un tono corto y hablas enseguida.": "You hear a short tone and speak at once.",
+  "Con 3 segundos de silencio, el micrófono se cierra.": "After 3 seconds of silence, the microphone closes.",
+  "Empiezas a hablar a los {} segundos en promedio.": "You start speaking after {} seconds on average.",
+  " Pearson da de 30 a 40 según el texto.": " Pearson gives 30 to 40 depending on the text.",
+  " Incluye el audio.": " It includes the audio.",
+  " sugeridos": " suggested",
+  "se acabó el tiempo": "time ran out",
+  "pasó el sugerido": "over the suggested time",
+  "{} s": "{} s",
+  "{} min {} s": "{} min {} s",
+  "Límite del examen: {} para prepararte y {} para responder.": "Exam limit: {} to prepare and {} to answer.",
+  "Límite del examen: {}.": "Exam limit: {}.",
+  "Tiempo sugerido por esta app: {}. Pearson no publica un límite por pregunta.": "Time suggested by this app: {}. Pearson does not publish a limit per question.",
+  "empezó a los {} s": "started after {} s",
+  "habló {} de {}": "spoke {} of {}",
+  "usó {} de {}": "used {} of {}",
+  "El micrófono se cerró: pasaron 3 segundos sin que hablaras. En el examen también pasa y la respuesta queda vacía. Arranca apenas se abra.": "The microphone closed: 3 seconds passed and you did not speak. This happens in the exam too, and the answer stays empty. Start as soon as it opens.",
+  "El micrófono se cerró porque paraste 3 segundos. Si no sabes qué decir, cierra con una frase corta.": "The microphone closed because you stopped for 3 seconds. If you do not know what to say, close with a short sentence.",
+  "Empezaste a los {} segundos. Meta: antes de 2, con el micrófono ya abierto.": "You started after {} seconds. Goal: before 2, with the microphone already open.",
+  "Empezaste a los {} segundos. Meta: antes de 2, con el micrófono ya abierto. A los 3 el micrófono se cierra.": "You started after {} seconds. Goal: before 2, with the microphone already open. At 3 the microphone closes."
 };

@@ -36,6 +36,25 @@ export const tip = type => ({
   lf: tr("Mira los huecos antes del audio y piensa qué tipo de palabra falta.")
 })[type];
 
+// Exam times. official: from Pearson's test format pages (checked 23 Dec 2026); the others are this app's suggestion, because Pearson publishes no limit per question.
+export const TIMES = {
+  ra: { official: true, prep: 35, secs: 40 }, rs: { official: true, secs: 15 }, di: { official: true, prep: 25, secs: 40 }, rl: { official: true, prep: 10, secs: 40 }, as: { official: true, secs: 10 }, sgd: { official: true, prep: 10, secs: 120 }, st: { official: true, prep: 10, secs: 40 },
+  swt: { official: true, secs: 600 }, es: { official: true, secs: 1200 }, sst: { official: true, secs: 600 },
+  fibd: { secs: 120 }, fibw: { secs: 75 }, ro: { secs: 100 }, mr: { secs: 75 }, mm: { secs: 90 }, wfd: { secs: 45 }, hiw: { secs: 10 }, ls: { secs: 25 }, lm: { secs: 25 }, hc: { secs: 25 }, sm: { secs: 25 }, lf: { secs: 20 }
+};
+const span = s => s < 60 ? tr`${s} s` : s % 60 ? tr`${Math.floor(s / 60)} min ${s % 60} s` : tr`${s / 60} min`;
+export function timeText(type) {
+  const t = TIMES[type], base = t.official ? (t.prep ? tr`Límite del examen: ${span(t.prep)} para prepararte y ${span(t.secs)} para responder.` : tr`Límite del examen: ${span(t.secs)}.`) : tr`Tiempo sugerido por esta app: ${span(t.secs)}. Pearson no publica un límite por pregunta.`;
+  return base + (type === "ra" ? tr(" Pearson da de 30 a 40 según el texto.") : type === "sst" ? tr(" Incluye el audio.") : "");
+}
+export const voiceTask = type => ["ra", "rs", "di", "rl", "as", "sgd", "st"].includes(type);
+// How a finished exam question used its time.
+export function timeUsed(type, r) {
+  const t = TIMES[type], out = []; if (voiceTask(type)) { if (r.onset != null) out.push(tr`empezó a los ${r.onset} s`); if (r.secs) out.push(tr`habló ${span(r.secs)} de ${span(t.secs)}`); }
+  else if (r.secs) out.push(tr`usó ${span(r.secs)} de ${span(t.secs)}` + (t.official ? "" : tr(" sugeridos")), r.secs >= t.secs ? (t.official ? tr("se acabó el tiempo") : tr("pasó el sugerido")) : "");
+  return out.filter(Boolean).join(" · ");
+}
+
 const SHORT = [["as", 5], ["mr", 1], ["mm", 1], ["ls", 1], ["lm", 1], ["hc", 1], ["sm", 1], ["lf", 1]];
 const FOCUS = { swt: 1, es: 1, sst: 1, sgd: 1, rl: 2, di: 2, st: 2, ra: 2, rs: 5, fibd: 3, fibw: 3, ro: 2, wfd: 6, hiw: 2 };
 // Question counts from Pearson's Score Guide (lower end), split over the two weekend days.

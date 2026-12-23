@@ -69,19 +69,33 @@ export function loadSDK() {
   if (window.SpeechSDK) return Promise.resolve(window.SpeechSDK);
   return sdkP || (sdkP = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "vendor/speech-sdk.js"; s.onload = () => res(window.SpeechSDK); s.onerror = () => { sdkP = null; rej(new Error(tr("no cargó el módulo de voz"))); }; document.head.append(s); }));
 }
+// Follows the microphone level to know when speech starts and how long the silence lasts. If the browser gives no level, it stays out of the way.
+function listenFor(stream) {
+  let ctx = null, an, buf, iv = 0, t0 = 0, first = null, last = 0, run = 0, live = false; const floor = [], now = () => (performance.now() - t0) / 1000;
+  try { ctx = beep.c || (beep.c = new (window.AudioContext || window.webkitAudioContext)()); ctx.resume(); an = ctx.createAnalyser(); an.fftSize = 1024; buf = new Uint8Array(an.fftSize); ctx.createMediaStreamSource(stream).connect(an); } catch (e) { an = null; }
+  const voice = t => { if (first == null) first = t; last = t; };
+  const tick = () => {
+    if (!an || ctx.state !== "running") { live = false; return; }
+    an.getByteTimeDomainData(buf); let s = 0; for (const b of buf) s += (b - 128) ** 2; const v = Math.sqrt(s / buf.length) / 128, t = now(); if (v > 0) live = true;
+    floor.push(v); if (floor.length > 80) floor.shift(); const f = floor.slice().sort((a, b) => a - b)[Math.floor(floor.length / 10)], loud = v > Math.max(.01, Math.min(.03, f * 3));
+    run = loud && t > .35 ? run + 1 : 0; if (run >= 2) voice(t - .05); // the first moments are the tone itself
+  };
+  return { start: () => { t0 = performance.now(); iv = setInterval(tick, 50); }, stop: () => clearInterval(iv), heard: () => { if (!t0) return; if (first == null) first = Math.max(.3, now() - .6); last = now(); }, onset: () => first == null ? null : Math.round(first * 10) / 10, quiet: () => live ? now() - last : 0 };
+}
 let current = null;
 export const cancelRecording = () => { if (current) current.abort(); };
 
 // Records up to `max` seconds. With an Azure key it is also transcribed and assessed.
 // ref: text the learner reads (drills). Without ref the answer is free speech; against: a sentence to compare it with afterwards.
-export async function record({ max, ref = "", against = "", onTick }) {
+// closing: like the exam, the microphone closes after 3 seconds without speech, at the start or in the middle.
+export async function record({ max, ref = "", against = "", onTick, closing = false }) {
   cancelRecording(); stop();
   if (!navigator.mediaDevices?.getUserMedia) throw new Error(tr("este navegador no permite grabar"));
   audioMode("play-and-record"); let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { audioMode("playback"); throw e; }
   const chunks = []; let mr = null;
   if (window.MediaRecorder) { try { mr = new MediaRecorder(stream); mr.ondataavailable = e => e.data.size && chunks.push(e.data); mr.start(1000); } catch (e) { mr = null; } }
-  const segs = []; let rec = null, problem = "", over = false;
+  const ear = listenFor(stream), segs = []; let rec = null, problem = "", over = false;
   const cloud = hasAzure() && micLeft() > max;
   if (hasAzure() && !cloud) problem = tr("Llegaste al límite mensual de voz que tiene la app: queda la grabación, sin análisis.");
   if (cloud) {
@@ -92,14 +106,15 @@ export async function record({ max, ref = "", against = "", onTick }) {
       new sdk.PronunciationAssessmentConfig(ref, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, false).applyTo(rec);
       rec.recognized = (_, e) => { if (e.result.reason === sdk.ResultReason.RecognizedSpeech) try { segs.push(JSON.parse(e.result.properties.getProperty(sdk.PropertyId.SpeechServiceResponse_JsonResult))); } catch (x) {} };
       rec.canceled = (_, e) => { if (e.errorDetails) problem = /401|auth/i.test(e.errorDetails) ? tr("Azure rechazó la clave.") : tr("Azure interrumpió el análisis."); };
+      rec.recognizing = () => ear && ear.heard();
       await new Promise((ok, no) => rec.startContinuousRecognitionAsync(ok, x => no(new Error(String(x)))));
     } catch (e) { problem = tr("No pude conectar con Azure: queda solo la grabación."); try { rec && rec.close(); } catch (x) {} rec = null; }
   }
-  const t0 = performance.now(); let resolve; const done = new Promise(r => resolve = r);
-  const iv = setInterval(() => { const s = (performance.now() - t0) / 1000; onTick && onTick(s); if (s >= max) finish(); }, 200);
+  const t0 = performance.now(); let closed = false, resolve; ear.start(); const done = new Promise(r => resolve = r);
+  const iv = setInterval(() => { const s = (performance.now() - t0) / 1000; onTick && onTick(s); if (s >= max) finish(); else if (closing && ear.quiet() >= 3) { closed = true; finish(); } }, 100);
   async function finish(aborted) {
     if (over) return; over = true; clearInterval(iv); current = null;
-    const secs = Math.min(max, (performance.now() - t0) / 1000);
+    const secs = Math.min(max, (performance.now() - t0) / 1000), onset = ear.onset(); ear.stop();
     if (mr && mr.state !== "inactive") await new Promise(r => { mr.onstop = r; mr.stop(); });
     if (rec) {
       await Promise.race([new Promise(r => rec.stopContinuousRecognitionAsync(r, r)), new Promise(r => setTimeout(r, 6000))]);
@@ -108,7 +123,7 @@ export async function record({ max, ref = "", against = "", onTick }) {
     stream.getTracks().forEach(t => t.stop()); audioMode("playback");
     if (aborted) return resolve(null);
     const url = chunks.length ? URL.createObjectURL(new Blob(chunks, { type: chunks[0].type })) : null;
-    resolve({ secs, url, problem, ...read(segs, ref || against), cloud: !!rec && segs.length > 0 });
+    const out = { secs, url, problem, ...read(segs, ref || against), cloud: !!rec && segs.length > 0, onset, closed }; out.cut = closed && max >= 40 && secs < max * .6; out.empty = closed && onset == null && !out.words.length; resolve(out);
   }
   current = { abort: () => finish(true) };
   return { stop: () => finish(false), done };

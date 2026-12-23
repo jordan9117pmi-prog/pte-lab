@@ -1,12 +1,12 @@
 import { $, el, shuffle, todayKey, keyDate, daysBetween, addDays, toast } from "./util.js";
 import { S, P, MIN, saveSettings, save, replaceP, merge, resetProgress, startClock, touch, secOn, used, week, startCourse, logHist, tries, lastAvg, grade, due, gradeWord, weakWords, streak, see, tipUsed, tipShare } from "./store.js";
-import { loadManifest, play, awake, hasAzure, testAzure } from "./speech.js";
+import { loadManifest, loadSDK, play, awake, hasAzure, testAzure } from "./speech.js";
 import { initSync, pull, sync, onSync } from "./sync.js";
 import { hasCoach, ask, generate } from "./coach.js";
 import { TYPES, runTask, drill, leave, clock } from "./tasks.js";
 import { wordCount, pct, align, norm } from "./score.js";
 import { react, onReact, party, icon } from "./fun.js";
-import { LAST, TRAINERS, trainerName, enough, trickOf, tip, schedule, MOCK_SHORT } from "./course.js";
+import { LAST, TRAINERS, trainerName, enough, trickOf, tip, schedule, TIMES, timeText, timeUsed, voiceTask, MOCK_SHORT } from "./course.js";
 import { courseItems, course, estimate } from "./progress.js";
 import { buddy, buddyCard, low, mood, size } from "./buddy.js";
 import { lab } from "./lab.js";
@@ -39,18 +39,19 @@ const all = (t, w = wk()) => [...upTo(T[t], w), ...(P.gen[t] || [])];
 export function pick(t, n, w = wk()) { return shuffle(all(t, w)).map(x => { const h = tries(t, x.id), l = h[h.length - 1]; return { x, n: h.length, p: l?.pct ?? 50, at: l?.at || 0 }; }).sort((a, b) => a.n - b.n || a.p - b.p || a.at - b.at).slice(0, n).map(o => ({ type: t, item: o.x })); }
 
 /* ---------- running a set ---------- */
-const READ = { fibd: 120, fibw: 75, ro: 100, mr: 75, mm: 90 };
+const READ = Object.fromEntries(["fibd", "fibw", "ro", "mr", "mm"].map(k => [k, TIMES[k].secs]));
 // Something was really answered: an empty or skipped question does not count for the course.
 const answered = r => !r.skip && (r.secs >= 3 && r.pct == null || r.pct > 0 || r.ans === undefined || !!String(r.ans).replace(/\|/g, "").trim());
 function runSet(list, { title, exam = S.exam, back = "#hoy", onEnd, then } = {}) {
   let i = 0; const res = []; let until = 0; list = list.filter(q => q.item);
   if (!list.length) return toast(tr("No hay preguntas de este tipo todavía."));
   const log = q => (p, x = {}) => { logHist(q.type, q.item.id, p, { ...x, exam: exam ? 1 : 0 }); if (!exam) react(p); };
+  if (hasAzure() && list.some(q => voiceTask(q.type))) loadSDK().catch(() => {}); // ready before the first recording
   const next = () => {
     if (i >= list.length) return finish();
     const q = list[i], stage = el("section", { class: "stage" }), after = el("div", { class: "after", "aria-live": "polite" });
     if (exam && READ[q.type] && !until) until = Date.now() + 1000 * list.slice(i).reduce((a, x) => a + (READ[x.type] || 0), 0); // Reading shares one clock, like the exam
-    show(el("div", { class: "row between sethead" }, B(tr("← Salir"), () => { if (exam && res.length) return finish(true); location.hash === back ? route() : location.hash = back; }), el("span", { class: "muted" }, tr`${title} · ${i + 1} de ${list.length}${exam ? tr(" · modo examen") : ""}`), el("span", { class: "mini" }, (d => buddy(size(d), low(d)))(onEnd ? dayShare(i / list.length) : share()))), exam ? null : el("p", { class: "tip" }, icon("rapido"), el("span", null, tip(q.type))), stage, after);
+    show(el("div", { class: "row between sethead" }, B(tr("← Salir"), () => { if (exam && res.length) return finish(true); location.hash === back ? route() : location.hash = back; }), el("span", { class: "muted" }, tr`${title} · ${i + 1} de ${list.length}${exam ? tr(" · modo examen") : ""}`), el("span", { class: "mini" }, (d => buddy(size(d), low(d)))(onEnd ? dayShare(i / list.length) : share()))), exam ? el("p", { class: "muted small limit" }, timeText(q.type)) : el("p", { class: "tip" }, icon("rapido"), el("span", null, tip(q.type))), stage, after);
     awake(true); runTask(q.type, q.item, stage, { exam, until }, r => {
       touch(); i++; res.push([q, r]); if (!q.item.gen && answered(r)) see(q.item.id); if (r.pct != null) log(q)(r.pct, { src: "rules", secs: r.secs });
       if (exam) return next();
@@ -65,7 +66,7 @@ function runSet(list, { title, exam = S.exam, back = "#hoy", onEnd, then } = {})
     const out = (early !== true && then) || (() => { location.hash === back ? route() : location.hash = back; });
     if (!exam) return out();
     const pts = res.map(x => x[1].pct).filter(x => x != null); if (pts.length) react(Math.round(pts.reduce((a, b) => a + b, 0) / pts.length));
-    show(el("h1", null, tr("Resultado del set")), el("p", { class: "muted" }, tr("Son aciertos en la app, no un puntaje PTE. Revisa cada respuesta.")), res.map(([q, r], k) => el("details", { class: "rev", open: k === 0 }, el("summary", null, TYPES[q.type].name + (q.item.title ? " · " + q.item.title : ""), el("b", null, r.pct == null ? "" : " " + r.pct + "%")), flat(r.review(r.pct == null && !r.skip ? log(q) : () => {})))), B(then && early !== true ? tr("Continuar") : tr("Volver"), out, "primary"));
+    show(el("h1", null, tr("Resultado del set")), el("p", { class: "muted" }, tr("Son aciertos en la app, no un puntaje PTE. Revisa cada respuesta.")), res.map(([q, r], k) => el("details", { class: "rev", open: k === 0 }, el("summary", null, TYPES[q.type].name + (q.item.title ? " · " + q.item.title : ""), el("b", null, r.pct == null ? "" : " " + r.pct + "%")), exam && timeUsed(q.type, r) ? el("p", { class: "small muted" }, timeUsed(q.type, r)) : "", flat(r.review(r.pct == null && !r.skip ? log(q) : () => {})))), B(then && early !== true ? tr("Continuar") : tr("Volver"), out, "primary"));
   };
   next();
 }
@@ -129,7 +130,7 @@ const challenge = () => runSet(ranked().filter(x => !["swt", "es", "sst"].includ
 const prog = () => course(ITEMS, P);
 const go = h => { location.hash === h ? route() : location.hash = h; };
 const fecha = k => keyDate(k).toLocaleDateString(lang === "en" ? "en-AU" : "es-CO", { weekday: "long", day: "numeric", month: "long" });
-const examToggle = () => { const i = el("input", { type: "checkbox", checked: S.exam, onchange: () => { S.exam = i.checked; saveSettings(); } }); return el("label", { class: "chk box" }, i, el("span", null, el("b", null, tr("Modo examen")), el("br"), el("span", { class: "muted small" }, tr("El audio suena una vez, el tiempo se acaba solo y las respuestas se revisan al final.")))); };
+const examToggle = () => { const i = el("input", { type: "checkbox", checked: S.exam, onchange: () => { S.exam = i.checked; saveSettings(); } }); return el("label", { class: "chk box" }, i, el("span", null, el("b", null, tr("Modo examen")), el("br"), el("span", { class: "muted small" }, tr("El audio suena una vez, corren los tiempos de cada tarea y el micrófono se cierra con 3 segundos de silencio. Se revisa al final.")))); };
 const setupNote = () => hasAzure() && hasCoach() ? null : el("p", { class: "box warn" }, !hasAzure() ? tr("Falta la clave de voz de Azure: puedes practicar, pero sin transcripción ni guía de pronunciación. ") : tr("Falta el coach: los resúmenes se revisan con una lista. "), el("a", { href: "#ajustes" }, tr("Ir a Ajustes")));
 
 /* ---------- first day check ---------- */
@@ -150,7 +151,7 @@ function viewTareas() {
 function viewTarea(k) {
   if (!TYPES[k]) return viewTareas(); const gen = ["fibd", "fibw", "hiw", "wfd"].includes(k), back = "#tarea/" + k, w = wk(), n = T[k].length, did = T[k].filter(x => P.seen[x.id] || tries(k, x.id).length).length;
   const g = B(tr("Crear una nueva con IA"), async () => { g.disabled = true; g.textContent = tr("Creando…"); try { const it = await generate(k, all(k).map(x => x.title || x.t)); P.gen[k] = [...(P.gen[k] || []), it].slice(-30); save(); runSet([{ type: k, item: it }], { title: tr("Práctica extra"), back }); } catch (e) { toast(tr`No se pudo crear: ${e.message}`); g.disabled = false; g.textContent = tr("Crear una nueva con IA"); } });
-  show(el("p", null, el("a", { href: "#tareas" }, tr("← Tareas"))), el("h1", null, TYPES[k].name), el("p", null, TYPES[k].how), el("p", { class: "muted" }, TYPES[k].sk), el("div", { class: "box" }, el("b", null, tr`Llevas ${did} de ${n} ejercicios`), el("div", { class: "bar" }, el("i", { style: "width:" + did / n * 100 + "%" })), el("p", { class: "muted small" }, tr("La app escoge por ti: primero los que no has hecho y después los que más te cuestan."))), el("p", { class: "tip" }, icon("rapido"), el("span", null, tip(k))), el("div", { class: "row" }, B(tr("Hacer 3 ejercicios seguidos"), () => runSet(pick(k, 3, w), { title: TYPES[k].name, back }), "primary"), B(tr("Hacer 1 ejercicio"), () => runSet(pick(k, 1, w), { title: TYPES[k].name, back })), gen && hasCoach() ? g : null), examToggle(),
+  show(el("p", null, el("a", { href: "#tareas" }, tr("← Tareas"))), el("h1", null, TYPES[k].name), el("p", null, TYPES[k].how), el("p", { class: "muted" }, TYPES[k].sk), el("div", { class: "box" }, el("b", null, tr`Llevas ${did} de ${n} ejercicios`), el("div", { class: "bar" }, el("i", { style: "width:" + did / n * 100 + "%" })), el("p", { class: "muted small" }, tr("La app escoge por ti: primero los que no has hecho y después los que más te cuestan."))), el("p", { class: "tip" }, icon("rapido"), el("span", null, tip(k))), el("div", { class: "row" }, B(tr("Hacer 3 ejercicios seguidos"), () => runSet(pick(k, 3, w), { title: TYPES[k].name, back }), "primary"), B(tr("Hacer 1 ejercicio"), () => runSet(pick(k, 1, w), { title: TYPES[k].name, back })), gen && hasCoach() ? g : null), examToggle(), el("p", { class: "muted small" }, timeText(k), voiceTask(k) ? " " + (k === "as" ? tr("Aquí no suena un tono: habla apenas termine la pregunta.") : tr("Suena un tono corto y hablas enseguida.")) + " " + tr("Con 3 segundos de silencio, el micrófono se cierra.") : ""),
     LESSONS.filter(l => l.type === k).map(l => el("p", null, tr("Lección: "), el("a", { href: "#leccion/" + l.id }, l.title))),
     el("details", { class: "box" }, el("summary", null, tr`Elegir de la lista (${n} ejercicios)`), el("ul", { class: "list" }, [...T[k], ...(P.gen[k] || [])].map((x, i) => { const h = tries(k, x.id), l = h[h.length - 1]; return el("li", null, el("button", { type: "button", class: "lk", onclick: () => runSet([{ type: k, item: x }], { title: TYPES[k].name, back }) }, ["wfd", "rs", "as"].includes(k) ? tr`Pregunta ${i + 1}` : x.title), el("span", { class: "muted small" }, x.gen ? tr("IA") : tr`semana ${x.w}`, l ? " · " + h.length + (h.length === 1 ? tr(" intento, ") : tr(" intentos, ")) + l.pct + "%" : "")); }))));
 }
@@ -188,7 +189,7 @@ function viewAvance() {
     el("details", { class: "box", open: !last }, el("summary", null, tr("Agregar un resultado oficial")), el("div", { class: "form" }, el("label", null, tr("Fecha"), d), el("label", null, tr("Tipo"), kind), Object.keys(N).map(k => el("label", null, N[k], f[k]))), B(tr("Guardar"), () => { const v = Object.fromEntries(Object.keys(N).map(k => [k, Number(f[k].value)])); if (!d.value || Object.values(v).some(x => !(x >= 10 && x <= 90))) return toast(tr("Escribe los cuatro puntajes, de 10 a 90.")); P.official[d.value + "-" + kind.value] = { d: d.value, kind: kind.value, ...v, at: Date.now() }; save(); viewAvance(); }, "primary"), off.length ? el("ul", { class: "list" }, off.map(o => el("li", null, el("span", null, o.d + " · " + tr(o.kind) + " · L" + o.l + " R" + o.r + " W" + o.w + " S" + o.s), B(tr("Borrar"), () => { P.official[o.k] = { d: o.d, gone: true, at: Date.now() }; save(); viewAvance(); })))) : null),
     el("h2", null, tr("Aciertos en la app")), el("p", { class: "muted small" }, tr("Promedio de los últimos 6 intentos. No equivale a un puntaje PTE.")), el("div", { class: "bars" }, Object.entries(TYPES).filter(([k, t]) => Object.keys(t.w).length || lastAvg(k) != null).map(([k, t]) => { const a = lastAvg(k); return el("div", { class: "brow" }, el("span", null, t.name), el("div", { class: "bar" }, el("i", { style: "width:" + (a || 0) + "%" })), el("b", null, a == null ? "—" : a + "%")); })),
     tipShare() ? [el("h2", null, tr("Tus trucos")), el("p", null, tr`Dices que usaste el truco en ${tipShare().pct}% de ${tipShare().y + tipShare().n} respuestas.`), (w => w ? el("p", { class: "small" }, tr`El que más se te olvida: ${TYPES[w].name}. ${tip(w)}`) : null)(Object.keys(TYPES).map(k => [k, tipShare(k)]).filter(([, x]) => x && x.n > 1 && x.pct < 70).sort((a, b) => a[1].pct - b[1].pct)[0]?.[0])] : null,
-    el("h2", null, tr("Guía de voz de Azure")), voz.length ? el("p", null, tr`Últimas ${voz.length} respuestas: pronunciación ${av("acc")}, fluidez ${av("flu")}, ${av("wpm")} palabras por minuto. Es una guía de 0 a 100, no un puntaje PTE.`) : el("p", { class: "muted" }, tr("Aparece cuando grabes respuestas con la clave de Azure puesta.")),
+    el("h2", null, tr("Guía de voz de Azure")), voz.length ? el("p", null, tr`Últimas ${voz.length} respuestas: pronunciación ${av("acc")}, fluidez ${av("flu")}, ${av("wpm")} palabras por minuto. Es una guía de 0 a 100, no un puntaje PTE.`, (o => o.length ? " " + tr`Empiezas a hablar a los ${Math.round(o.reduce((a, b) => a + b, 0) / o.length * 10) / 10} segundos en promedio.` : "")(voz.map(v => v.on).filter(x => x != null))) : el("p", { class: "muted" }, tr("Aparece cuando grabes respuestas con la clave de Azure puesta.")),
     el("h2", null, tr("Tiempo")), el("p", null, tr`Últimos 7 días: ${Math.round([0, 1, 2, 3, 4, 5, 6].reduce((a, i) => a + secOn(addDays(todayKey(), -i)), 0) / 60)} de 480 minutos.`));
 }
 

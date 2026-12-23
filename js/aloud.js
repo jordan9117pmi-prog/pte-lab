@@ -12,7 +12,7 @@ const words = (toks, cls) => toks.map((k, i) => [cls(k, i), " "]);
 const shape = k => k.end ? [k.w.slice(0, k.at), el("u", { class: "endg" }, k.end), k.w.slice(k.at + k.end.length)] : k.w;
 
 // mode: "skip" and "near" come with the word already marked (short drill); otherwise the learner chooses.
-export function aloud(stage, it, { exam, mini, mode }, end, { top, clock, alive, btn, chips, recorder }) {
+export function aloud(stage, it, { exam, mini, mode }, end, { top, clock, alive, btn, chips, recorder, nothing }) {
   const toks = parseAloud(it.t), text = toks.map(k => k.w).join(" "), ok = alive(), skip = new Set(), body = el("div"), fixed = mode === "skip" || mode === "near";
   if (fixed) toks.forEach((k, i) => { if (k.hard) skip.add(i); });
   if (!mini) top(stage, "ra", null, exam ? "" : it.title);
@@ -20,7 +20,7 @@ export function aloud(stage, it, { exam, mini, mode }, end, { top, clock, alive,
   const pass = el("div", { class: "passage en ra" }, words(toks, (k, i) => exam || fixed ? el("span", { class: skip.has(i) ? "tok skip" : "" }, exam ? k.w : shape(k)) : el("button", { type: "button", class: "tok", "aria-pressed": "false", onclick: e => { if (skip.has(i)) skip.delete(i); else if (skip.size < MAX_SKIP) skip.add(i); e.currentTarget.classList.toggle("skip", skip.has(i)); e.currentTarget.setAttribute("aria-pressed", skip.has(i)); draw(); } }, shape(k))));
   draw(); stage.append(body, pass, note);
   if (!exam && !mini) stage.append(el("p", { class: "muted small" }, tr("Subrayado: terminaciones que se tienen que oír.")));
-  const rec = () => { pass.querySelectorAll("button").forEach(b => { b.disabled = true; }); recorder(body, mini ? 12 : 40, ok, r => end({ pct: null, ans: r.text, secs: Math.round(r.secs), review: rev(r) }), () => end({ pct: null, skip: true, review: () => [el("p", null, tr("Sin grabación."))] }), text); };
+  const rec = () => { pass.querySelectorAll("button").forEach(b => { b.disabled = true; }); recorder(body, mini ? 12 : 40, ok, r => end({ pct: null, ans: r.text, secs: Math.round(r.secs), onset: r.onset, review: rev(r) }), x => end(nothing(x)), text, "", { exam }); };
   const c = clock(mini ? 7 : 35, () => { if (ok()) rec(); });
   body.append(el("p", { class: "big" }, tr("Prepárate: "), c.node)); if (!exam) body.append(el("div", { class: "row" }, btn(tr("Empezar ya"), () => { c.off(); rec(); }, "primary")));
 
@@ -28,10 +28,10 @@ export function aloud(stage, it, { exam, mini, mode }, end, { top, clock, alive,
     const out = [], head = [r.url ? el("audio", { controls: true, src: r.url }) : null, r.problem ? el("p", { class: "badt" }, r.problem) : null];
     if (!r.cloud) {
       const box = [tr("Leí sin parar de principio a fin"), tr("No volví atrás ni me corregí"), tr("Se oyen las terminaciones subrayadas"), tr("Salté 2 palabras o menos")].map(q => { const i = el("input", { type: "checkbox" }); return [i, el("label", { class: "chk" }, i, el("span", null, q))]; }), b = btn(tr("Guardar mi revisión"), () => { b.disabled = true; sv(pct(box.filter(x => x[0].checked).length, 4), { src: "self" }); }, "primary");
-      out.push(el("div", { class: "box" }, head, el("h3", null, tr("Escúchate y revisa")), box.map(x => x[1]), b));
+      out.push(el("div", { class: "box" }, head, el("h3", null, tr("Escúchate y revisa")), box.map(x => x[1]), b)); if (!mini) out.splice(0, 0, voiceBox(r));
     } else {
       const f = flow(toks, r.line, r.extra), content = Math.max(0, pct(toks.length - f.errors, toks.length)), total = Math.min(f.stalls.length ? 85 : 100, Math.round((content + r.flu + r.acc) / 3)), many = f.omitted.length > MAX_SKIP;
-      P.voice.push({ at: Date.now(), id: it.id, type: "ra", acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses, low: r.words.filter(w => w.acc < 65 && w.w.length > 2).slice(0, 8).map(w => [w.w.toLowerCase(), w.acc]) }); P.voice = P.voice.slice(-200);
+      P.voice.push({ at: Date.now(), id: it.id, type: "ra", on: r.onset, acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses, low: r.words.filter(w => w.acc < 65 && w.w.length > 2).slice(0, 8).map(w => [w.w.toLowerCase(), w.acc]) }); P.voice = P.voice.slice(-200);
       if (mini) sv(f.stalls.length ? 40 : f.errors <= 1 ? 100 : 70); else sv(total, { src: "voice" }); save();
       const tips = [];
       for (const i of skip) { const st = f.stalls.find(s => s.i === i || s.i === i + 1), said = r.line[i]?.acc != null, w = toks[i].w.replace(/[.,;:]/g, "");

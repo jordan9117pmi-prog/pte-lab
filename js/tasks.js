@@ -120,12 +120,13 @@ function ro(stage, it, { exam, until }, end) {
 const talkMarks = (r, f) => { const p = r.content ? r.content + r.grammar + r.vocab + r.spelling + f.pts : 0; return [el("h3", null, tr`Guía del coach: ${p} de 12`), chips([[tr("Contenido"), r.content + "/4"], [tr("Forma"), f.pts + "/2"], [tr("Gramática"), r.grammar + "/2"], [tr("Vocabulario"), r.vocab + "/2"], [tr("Ortografía"), r.spelling + "/2"]]), fixes(r)]; };
 function sst(stage, it, { exam }, end) {
   const ok = alive(), body = el("div"), segs = it.parts.map(t => ({ v: it.v, t })); top(stage, "sst", null, exam ? "" : it.title); stage.append(body);
+  let began = 0; // in the exam, the 10 minutes include listening
   const write = () => {
-    const go = () => { c.off(); end({ pct: null, ans: ta.value, secs: c.used(), review: rev(ta.value) }); }, c = clock(600, go, { up: !exam }), cnt = el("span", null, tr("0 palabras"));
+    const go = () => { c.off(); end({ pct: null, ans: ta.value, secs: c.used(), review: rev(ta.value) }); }, c = clock(exam ? 600 - (Date.now() - began) / 1000 : 600, go, { up: !exam }), cnt = el("span", null, tr("0 palabras"));
     const ta = el("textarea", { class: "txt", rows: 7, spellcheck: "false", autocorrect: "off", placeholder: "Write your summary…", "aria-label": tr("Tu resumen"), oninput: () => { const n = wordCount(ta.value); cnt.textContent = tr`${n} palabras`; cnt.className = n >= 50 && n <= 70 ? "good" : n > 70 ? "bad" : ""; } });
     body.replaceChildren(el("p", { class: "row between" }, el("span", null, tr("Usa las notas de tu papel.")), c.node), ta, el("div", { class: "row between" }, cnt, btn(tr("Enviar"), go, "primary"))); ta.focus({ preventScroll: true });
   };
-  const hear = async () => { body.replaceChildren(el("p", { class: "big" }, tr("Escuchando…")), paper("sst"), exam ? "" : btn(tr("Pasar a escribir"), () => stop())); try { await play(segs); } catch (e) { body.replaceChildren(el("p", null, tr`No hay audio disponible: ${e.message}`)); return; } if (ok()) write(); };
+  const hear = async () => { began = Date.now(); body.replaceChildren(el("p", { class: "big" }, tr("Escuchando…")), paper("sst"), exam ? "" : btn(tr("Pasar a escribir"), () => stop())); try { await play(segs); } catch (e) { body.replaceChildren(el("p", null, tr`No hay audio disponible: ${e.message}`)); return; } if (ok()) write(); };
   const rev = a => sv => {
     const f = formTalk(a), out = [el("div", { class: "box" }, el("p", { class: "en" }, a || tr("(sin respuesta)")), chips([[tr("Forma"), f.pts + "/2", f.pts === 2 ? "good" : "bad"], [tr("palabras"), f.n]]), f.issues.map(x => el("p", { class: "small" }, x)))];
     if (!f.pts) { sv(0, { src: "rules" }); out.push(el("p", { class: "box badb" }, tr("Con la forma en 0, el examen da 0 a toda la respuesta. Corrige eso primero."))); }
@@ -137,16 +138,19 @@ function sst(stage, it, { exam }, end) {
 
 /* ---- speaking tasks ---- */
 // Microphone panel: records up to max seconds, then calls done(result). ref is the text when the learner reads aloud.
-async function recorder(body, max, ok, done, skip, ref = "", against = "") {
+// In exam mode it closes after 3 seconds of silence, and Answer Short Question opens without a tone (Pearson's test format page).
+async function recorder(body, max, ok, done, skip, ref = "", against = "", { exam = false, tone = true } = {}) {
   const barI = el("i"), t = el("span", { class: "clock" }, "0:00"); let h;
   body.replaceChildren(el("p", { class: "big" }, tr("Preparando el micrófono…")));
-  try { h = await record({ max, ref, against, onTick: s => { barI.style.width = Math.min(100, s / max * 100) + "%"; t.textContent = mmss(s) + " / " + mmss(max); } }); }
-  catch (e) { body.replaceChildren(el("div", { class: "box badb" }, el("p", null, tr("No pude usar el micrófono. Revisa el permiso del navegador y prueba otra vez.")), btn(tr("Intentar de nuevo"), () => recorder(body, max, ok, done, skip, ref, against), "primary"), btn(tr("Saltar esta pregunta"), skip))); return; }
+  try { h = await record({ max, ref, against, closing: exam, onTick: s => { barI.style.width = Math.min(100, s / max * 100) + "%"; t.textContent = mmss(s) + " / " + mmss(max); } }); }
+  catch (e) { body.replaceChildren(el("div", { class: "box badb" }, el("p", null, tr("No pude usar el micrófono. Revisa el permiso del navegador y prueba otra vez.")), btn(tr("Intentar de nuevo"), () => recorder(body, max, ok, done, skip, ref, against, { exam, tone }), "primary"), btn(tr("Saltar esta pregunta"), skip))); return; }
   if (!ok()) return h.stop();
-  beep(); let sent = false;
+  if (tone) beep(); let sent = false;
   body.replaceChildren(el("div", { class: "recbox" }, el("p", { class: "big" }, el("span", { class: "dot" }), tr("Habla ahora "), t), el("div", { class: "bar" }, barI), btn(tr("Terminé"), e => { e.currentTarget.disabled = true; e.currentTarget.textContent = tr("Analizando…"); h.stop(); }, "primary")));
-  h.done.then(r => { if (sent) return; sent = true; if (!r || !ok()) return; body.replaceChildren(); done(r); });
+  h.done.then(r => { if (sent) return; sent = true; if (!r || !ok()) return; body.replaceChildren(); r.empty ? skip(r) : done(r); });
 }
+// No recording: skipped by choice, or closed by silence, which the exam would leave empty.
+const nothing = r => r?.empty ? { pct: 0, ans: "", secs: 0, review: () => [el("p", { class: "box badb" }, tr("El micrófono se cerró: pasaron 3 segundos sin que hablaras. En el examen también pasa y la respuesta queda vacía. Arranca apenas se abra."))] } : { pct: null, skip: true, review: () => [el("p", null, tr("Sin grabación."))] };
 
 // One overall mark for a spoken answer: content, fluency and pronunciation added up as in the public rubric. Content 0 cancels the rest.
 const five = x => Math.max(0, Math.min(5, Math.round((x || 0) / 20)));
@@ -174,10 +178,10 @@ async function speak(type, stage, it, { exam }, end) {
     function start() { if (gone) return; gone = true; c.off(); if (ok()) rec(); }
     body.replaceChildren(el("p", { class: "big" }, tr("Prepárate: "), c.node), exam ? "" : el("div", { class: "row" }, btn(tr("Empezar ya"), start, "primary"), type === "di" ? null : btn(tr("Oír de nuevo"), () => { gone = true; c.off(); listen(); })));
   };
-  const rec = () => recorder(body, T.secs, ok, r => end({ pct: null, ans: r.text, secs: Math.round(r.secs), review: rev(r) }), () => end({ pct: null, skip: true, review: () => [el("p", null, tr("Sin grabación."))] }));
+  const rec = () => recorder(body, T.secs, ok, r => end({ pct: null, ans: r.text, secs: Math.round(r.secs), onset: r.onset, review: rev(r) }), x => end(nothing(x)), "", "", { exam });
   const rev = r => sv => {
     const min = type === "sgd" ? 60 : 25, out = [];
-    if (r.cloud) { P.voice.push({ at: Date.now(), id: it.id, type, acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses, low: lowOf(r.words) }); P.voice = P.voice.slice(-200); save(); }
+    if (r.cloud) { P.voice.push({ at: Date.now(), id: it.id, type, on: r.onset, acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses, low: lowOf(r.words) }); P.voice = P.voice.slice(-200); save(); }
     const low = [...new Set(r.words.filter(w => w.acc < 65 && w.w.length > 2).map(w => w.w))].slice(0, 8);
     // The overall mark appears when the coach, or the learner's own check, gives the content.
     const graded = r.cloud && !!r.text, sum = el("div", { class: "box", "aria-live": "polite" }), total = c => { const o = overall(c, 6, five(r.flu), five(r.acc)); sum.replaceChildren(o.node, el("p", { class: "muted small" }, tr("Suma de la rúbrica pública de Pearson: contenido 6, fluidez 5 y pronunciación 5. Es una guía de práctica, no un puntaje PTE."))); return o.pct; };
@@ -207,14 +211,14 @@ function rs(stage, it, { exam }, end) {
     const bar = el("i"), info = el("p", { class: "big" }, tr("Escuchando…")); body.replaceChildren(info, el("div", { class: "bar" }, bar));
     const len = d => { secs = d; info.textContent = tr`Dura ${d.toFixed(1)} segundos. ` + (exam ? "" : plan(d)); bar.style.transition = "width " + d + "s linear"; bar.style.width = "100%"; };
     try { await play({ v: it.v, t: it.t }, { onLength: len }); } catch (e) { body.replaceChildren(el("p", null, tr`No hay audio disponible: ${e.message}`)); return; }
-    if (ok()) recorder(body, 15, ok, r => end({ pct: null, ans: r.text, secs: Math.round(r.secs), review: rev(r) }), () => end({ pct: null, skip: true, review: () => [el("p", null, tr("Sin grabación."))] }), "", it.t);
+    if (ok()) recorder(body, 15, ok, r => end({ pct: null, ans: r.text, secs: Math.round(r.secs), onset: r.onset, review: rev(r) }), x => end(nothing(x)), "", it.t, { exam });
   };
   const rev = r => sv => {
     const long = secs > 5 || (!secs && n > 10), head = [r.url ? el("audio", { controls: true, src: r.url }) : null, r.problem ? el("p", { class: "badt" }, r.problem) : null], model = el("div", { class: "row" }, btn(tr("▶ Oír otra vez"), () => play({ v: it.v, t: it.t })));
-    if (!r.cloud) return [el("div", { class: "box" }, head, el("p", { class: "en big2" }, it.t), model), selfCheck([tr("Empecé enseguida"), tr("Hablé de corrido, sin repetir ni corregirme"), tr("Dije al menos la primera mitad en orden")], sv)];
+    if (!r.cloud) return [el("div", { class: "box" }, head, el("p", { class: "en big2" }, it.t), model), voiceBox(r), selfCheck([tr("Empecé enseguida"), tr("Hablé de corrido, sin repetir ni corregirme"), tr("Dije al menos la primera mitad en orden")], sv)];
     const f = flow(toks, r.line, r.extra), right = r.line.filter(w => w.acc != null).length, first = r.line.slice(0, half).filter(w => w.acc != null).length, c = repeatContent(right, n, f.extra), flu = five(r.flu), pro = five(r.acc);
-    P.voice.push({ at: Date.now(), id: it.id, type: "rs", acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses, low: lowOf(r.words) }); P.voice = P.voice.slice(-200); save();
-    const mark = Math.min(c ? 100 : 20, Math.round((f.stalls.length ? Math.min(r.flu, 65) : r.flu) * .5 + (c / 3 * 100) * .35 + r.acc * .15)), late = (r.words[0]?.start || 0) > 1.5; sv(c >= 2 && !f.stalls.length && r.flu >= 70 ? Math.max(mark, 90) : mark, { src: "voice" });
+    P.voice.push({ at: Date.now(), id: it.id, type: "rs", on: r.onset, acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses, low: lowOf(r.words) }); P.voice = P.voice.slice(-200); save();
+    const mark = Math.min(c ? 100 : 20, Math.round((f.stalls.length ? Math.min(r.flu, 65) : r.flu) * .5 + (c / 3 * 100) * .35 + r.acc * .15)), late = (r.onset ?? r.words[0]?.start ?? 0) > 2; sv(c >= 2 && !f.stalls.length && r.flu >= 70 ? Math.max(mark, 90) : mark, { src: "voice" });
     const goals = [[right / n >= .5, tr`Dijiste ${right} de ${n} palabras en orden`, tr("Con la mitad en orden, el contenido ya sube a 2 de 3.")], [!f.stalls.length, f.stalls.length ? tr`Te frenaste ${f.stalls.length} veces` : tr("No te frenaste"), tr("Si se te va una palabra, sigue con la siguiente que recuerdes.")], [!late, late ? tr("Tardaste en empezar") : tr("Empezaste enseguida"), tr("Arranca apenas se abra el micrófono, antes de que se te olvide.")], long && [first === half, tr`Primera mitad: ${first} de ${half}`, tr("En las largas, esa es la parte que hay que asegurar.")], f.extra ? [false, tr`${f.extra} palabras que no estaban`, tr("Rellenar suma errores. Úsalo solo para no quedarte callado.")] : null].filter(Boolean);
     return [el("div", { class: "box" }, head, overall(c, 3, flu, pro).node,
       el("ul", { class: "tips" }, goals.map(([g, t, w]) => el("li", { class: g ? "good" : "bad" }, el("b", null, t), g ? null : el("div", { class: "small" }, w)))),
@@ -255,9 +259,9 @@ function wfd(stage, it, { exam }, end) {
   const ok = alive(), seg = { v: it.v, t: it.t }; let sent = false, c = null;
   const inp = el("textarea", { class: "txt", rows: 2, spellcheck: "false", autocorrect: "off", autocapitalize: "sentences", autocomplete: "off", placeholder: "Type the sentence…", "aria-label": tr("Escribe la oración"), onkeydown: e => { if (e.key === "Enter") { e.preventDefault(); go(); } } });
   const go = () => {
-    if (sent) return; sent = true; c && c.off(); stop(); const r = scoreDictation(it.t, inp.value);
+    if (sent) return; sent = true; c && c.off(); stop(); const secs = c ? c.used() : 0, r = scoreDictation(it.t, inp.value);
     r.words.filter(w => !w.ok && w.w.length > 2).forEach(w => missWord(w.w, it.t));
-    end({ pct: pct(r.pts, r.max), ans: inp.value, review: () => [el("div", { class: "box" }, el("p", { class: "en diff" }, r.words.map(w => el("span", { class: w.ok ? "good" : "bad" }, w.w + " "))), el("p", { class: "muted small" }, tr`Escribiste: ${inp.value || tr("(nada)")}`), chips([[tr("palabras correctas"), r.pts + "/" + r.max]]), btn(tr("▶ Oír otra vez"), () => play(seg)))] });
+    end({ pct: pct(r.pts, r.max), secs, ans: inp.value, review: () => [el("div", { class: "box" }, el("p", { class: "en diff" }, r.words.map(w => el("span", { class: w.ok ? "good" : "bad" }, w.w + " "))), el("p", { class: "muted small" }, tr`Escribiste: ${inp.value || tr("(nada)")}`), chips([[tr("palabras correctas"), r.pts + "/" + r.max]]), btn(tr("▶ Oír otra vez"), () => play(seg)))] });
   };
   top(stage, "wfd"); const slot = el("div", { class: "row" });
   const hear = async () => { slot.replaceChildren(el("span", null, tr("Escuchando…"))); inp.focus({ preventScroll: true }); try { await play(seg); } catch (e) { slot.replaceChildren(tr("No hay audio disponible.")); return; } if (!ok() || sent) return; if (exam) { c = clock(45, go); slot.replaceChildren(c.node); } else slot.replaceChildren(btn(tr("▶ Oír otra vez"), hear)); };
@@ -279,7 +283,7 @@ function hiw(stage, it, { exam }, end) {
   if (exam) { const c = clock(10, () => { slot.replaceChildren(); hear(); }); slot.append(tr("El audio empieza en "), c.node); } else slot.append(btn(tr("▶ Escuchar"), hear, "primary"));
 }
 
-export const kit = { top, clock, alive, btn, chips, recorder, coachBox, fixes, model, essayMarks, talkMarks };
+export const kit = { top, clock, alive, btn, chips, recorder, coachBox, nothing, fixes, model, essayMarks, talkMarks };
 export function flowTraining(stage, items, done) {
   const run = (it, box, mode, end) => { leave(); aloud(box, it, { mini: true, mode }, r => { leave(); end(r); }, kit); };
   run.btn = btn; run.score = p => react(p); flowDrill(stage, items, run, done);
