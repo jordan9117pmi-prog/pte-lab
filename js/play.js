@@ -70,7 +70,7 @@ export function echo(items, { show, go }) {
 export const medalName = id => ({ d1: tr("Primer día"), s3: tr("3 días seguidos"), s7: tr("7 días seguidos"), s21: tr("21 días seguidos"), e50: tr("50 ejercicios"), e200: tr("200 ejercicios"), e640: tr("Todos los ejercicios"), x100: tr("100 expresiones"), t12: tr("Los 12 trucos"), f20: tr("20 respuestas fluidas"), g25: tr("25 en contrarreloj"), m2: tr("Simulacro completo") }[id]);
 export const medalGrid = list => el("div", { class: "medals" }, list.map(m => el("div", { class: "medal" + (m.got ? " got" : "") }, icon(m.icon), el("b", null, medalName(m.id)), el("span", { class: "small" }, m.got ? tr("Lograda") : m.n + " / " + m.goal))));
 // WhatsApp opens with the text ready; he chooses who gets it and presses send. No scores go in.
-export function shareLink({ pct, streak, week }) {
+export function shareLink({ pct, streak, week }, on = true) {
   const best = record(), t = [!week ? tr`Estoy preparando mi PTE: ${pct}% del curso completado.` : tr`Voy en la semana ${week} de mi curso de PTE: ${pct}% completado.`, streak > 1 ? tr`Llevo ${streak} días seguidos.` : "", best ? tr`Mi récord en el contrarreloj es ${best}.` : ""].filter(Boolean).join(" ");
-  return el("a", { class: "wshare", href: "https://wa.me/?text=" + encodeURIComponent(t), target: "_blank", rel: "noopener" }, icon("whatsapp", "ic wa"), el("span", null, el("b", null, tr("Compartir mi progreso por WhatsApp")), el("span", { class: "small" }, tr`Mensaje: "${t}"`)));
+  return el(on ? "a" : "div", !on ? { class: "wshare off", "aria-disabled": "true" } : { class: "wshare", href: "https://wa.me/?text=" + encodeURIComponent(t), target: "_blank", rel: "noopener" }, icon("whatsapp", "ic wa"), el("span", null, el("b", null, tr("Compartir mi progreso por WhatsApp")), el("span", { class: "small" }, on ? tr`Mensaje: "${t}"` : tr("Se activa con tu primer ejercicio."))));
 }

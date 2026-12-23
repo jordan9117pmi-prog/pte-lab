@@ -720,5 +720,9 @@ export default {
   "Llevo {} días seguidos.": "{} days in a row.",
   "Mi récord en el contrarreloj es {}.": "My record in Beat the clock is {}.",
   "60 segundos": "60 seconds", "Récord: {}": "Record: {}", "Copia el ritmo": "Copy the rhythm",
-  "Estoy preparando mi PTE: {}% del curso completado.": "I am preparing for my PTE: {}% of the course completed."
+  "Estoy preparando mi PTE: {}% del curso completado.": "I am preparing for my PTE: {}% of the course completed.",
+  "Hoy llevas {}% de la sesión. Toca para ver el viaje completo.": "You have done {}% of today's session. Tap to see the whole trip.",
+  "PR: {}% del curso": "PR: {}% of the course", "{}% del curso": "{}% of the course",
+  "Haz tu primer ejercicio y se activan los juegos y el botón de compartir. ": "Do your first exercise to unlock the games and the share button. ",
+  "Ver las tareas": "See the tasks", "Se activa con tu primer ejercicio.": "It unlocks with your first exercise."
 };
