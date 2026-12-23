@@ -6,7 +6,7 @@ import { hasCoach, ask, generate } from "./coach.js";
 import { TYPES, runTask, drill, leave, clock } from "./tasks.js";
 import { wordCount, pct, align, norm } from "./score.js";
 import { react, party, icon } from "./fun.js";
-import { buddy, buddyCard, mood, size } from "./buddy.js";
+import { buddy, buddyCard, low, mood, size } from "./buddy.js";
 import { lab } from "./lab.js";
 import { boost, ranked } from "./boost.js";
 import { tr, lang, setLang, localize } from "./i18n.js";
@@ -45,7 +45,7 @@ function runSet(list, { title, exam = S.exam, back = "#hoy", onEnd, then } = {})
     if (i >= list.length) return finish();
     const q = list[i], stage = el("section", { class: "stage" }), after = el("div", { class: "after", "aria-live": "polite" });
     if (exam && READ[q.type] && !until) until = Date.now() + 1000 * list.slice(i).reduce((a, x) => a + (READ[x.type] || 0), 0); // Reading shares one clock, like the exam
-    show(el("div", { class: "row between sethead" }, B(tr("← Salir"), () => { location.hash === back ? route() : location.hash = back; }), el("span", { class: "muted" }, tr`${title} · ${i + 1} de ${list.length}${exam ? tr(" · modo examen") : ""}`), el("span", { class: "mini" }, buddy(size(onEnd ? dayShare(i / list.length) : share())))), stage, after);
+    show(el("div", { class: "row between sethead" }, B(tr("← Salir"), () => { location.hash === back ? route() : location.hash = back; }), el("span", { class: "muted" }, tr`${title} · ${i + 1} de ${list.length}${exam ? tr(" · modo examen") : ""}`), el("span", { class: "mini" }, (d => buddy(size(d), low(d)))(onEnd ? dayShare(i / list.length) : share()))), stage, after);
     runTask(q.type, q.item, stage, { exam, until }, r => {
       touch(); i++; res.push([q, r]); if (r.pct != null) log(q)(r.pct, { src: "rules", secs: r.secs });
       if (exam) return next();
@@ -89,8 +89,8 @@ function B2(id, min, t, mix, dr) {
 const hello = () => el("h1", null, "Welcome Negro!");
 // Share of today's session: finished blocks (plus the part done of the current one) or minutes, whichever is higher.
 function dayShare(extra = 0) { if (!P.start || P.start > todayKey()) return 0; const p = plan(), dn = P.done[todayKey()] || {}, n = p.filter(b => dn[b.id]).length; return Math.min(1, Math.max((n + (n < p.length ? extra : 0)) / p.length, secOn(todayKey()) / 60 / (weekend() ? 90 : 60))); }
-// What the companion shows today. Before the course starts it is only a preview.
-function share() { if (!P.start) return .5; if (P.start > todayKey()) return .3; const dn = P.done[todayKey()] || {}; return plan().some(b => !dn[b.id] && !b.ok) ? Math.min(.98, dayShare()) : 1; }
+// What the companion shows today: nothing studied, nothing grown.
+function share() { if (!P.start || P.start > todayKey()) return 0; const dn = P.done[todayKey()] || {}; return plan().some(b => !dn[b.id] && !b.ok) ? Math.min(.98, dayShare()) : 1; }
 function weekDots() { const d = (new Date().getDay() + 6) % 7, mon = addDays(todayKey(), -d); return el("div", { class: "dots", role: "img", "aria-label": tr("Días practicados esta semana") }, [0, 1, 2, 3, 4, 5, 6].map(i => el("span", { class: (secOn(addDays(mon, i)) >= 600 ? "on" : "") + (i === d ? " now" : "") }, (lang === "en" ? "MTWTFSS" : "LMMJVSD")[i]))); }
 function viewHoy() {
   if (!P.start) {

@@ -458,8 +458,8 @@ export default {
   "Más de la mitad. Ya se nota la fuerza.": "More than half. The strength is showing.",
   "Tu cerebro está creciendo.": "Your brain is growing.",
   "{} días sin estudiar: se está desinflando. Con 10 minutos revive.": "{} days without study: it is deflating. Ten minutes bring it back.",
-  "Ayer no estudiaste. Hoy lo recuperas.": "You did not study yesterday. Today you recover it.",
-  "Tu cerebro se está despertando.": "Your brain is waking up.",
+  "Hoy no has estudiado. Con la primera tarea empieza a crecer.": "You have not studied today. It starts growing with the first task.", 
+  
   "Ver cómo crece": "See how it grows",
   "¿Cuál va primero?": "Which one goes first?",
   "Presenta el tema y se entiende sola. Las otras dependen de algo anterior:": "It introduces the topic and makes sense alone. The others depend on something before them:",
