@@ -718,5 +718,7 @@ export default {
   "{} de {} al ritmo del modelo": "{} of {} at the model's rhythm",
   "Voy en la semana {} de mi curso de PTE: {}% completado.": "I am in week {} of my PTE course: {}% completed.",
   "Llevo {} días seguidos.": "{} days in a row.",
-  "Mi récord en el contrarreloj es {}.": "My record in Beat the clock is {}."
+  "Mi récord en el contrarreloj es {}.": "My record in Beat the clock is {}.",
+  "60 segundos": "60 seconds", "Récord: {}": "Record: {}", "Copia el ritmo": "Copy the rhythm", "Compartir": "Share",
+  "Estoy preparando mi PTE: {}% del curso completado.": "I am preparing for my PTE: {}% of the course completed."
 };
