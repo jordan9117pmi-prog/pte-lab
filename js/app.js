@@ -234,7 +234,7 @@ const dot = () => { const d = $("#sync"); d.className = "dot " + sync.state; d.t
 function route() {
   if (fresh) return location.reload();
   const [h, a] = (location.hash || "#hoy").slice(1).split("/");
-  const V = { hoy: viewHoy, tareas: viewTareas, repaso: viewRepaso, avance: viewAvance, ajustes: viewAjustes, tarea: () => viewTarea(a), leccion: () => viewLeccion(a), sonido: () => go("#lab/" + a), rapido: () => boost(a, { T: Object.fromEntries(Object.entries(T).map(([k, x]) => [k, upTo(x)])), CARDS: CARDS.filter(c => c.w <= wk()), BOOST, show, challenge, go }), lab: () => lab(a, { DRILLS, LAB, show, drill: (st, d, done) => drill(st, d, () => { see(d.id); done(); }), go }), simulacro: viewSim };
+  const V = { hoy: viewHoy, tareas: viewTareas, repaso: viewRepaso, avance: viewAvance, ajustes: viewAjustes, tarea: () => viewTarea(a), leccion: () => viewLeccion(a), sonido: () => go("#lab/" + a), rapido: () => boost(a, { T: Object.fromEntries(Object.entries(T).map(([k, x]) => [k, upTo(x, Math.max(4, wk()))])), CARDS: CARDS.filter(c => c.w <= Math.max(4, wk())), BOOST, show, challenge, go }), lab: () => lab(a, { DRILLS, LAB, show, drill: (st, d, done) => drill(st, d, () => { see(d.id); done(); }), go }), simulacro: viewSim };
   (V[h] || viewHoy)(); const tab = { tarea: "tareas", leccion: "tareas", sonido: "lab", simulacro: "hoy" }[h] || h;
   document.querySelectorAll("nav a, .gear").forEach(n => { n.getAttribute("href") === "#" + tab ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"); });
 }

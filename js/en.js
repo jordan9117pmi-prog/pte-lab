@@ -14,7 +14,6 @@ export default {
   "Prueba inicial": "Starting check", "Velocidad de escritura y Reading con y sin tiempo": "Typing speed, and Reading with and without a clock",
   "Lección: {}": "Lesson: {}", "Estrategia, en español": "Strategy", "Reading y resumen": "Reading and summary", "{} tarjetas para hoy": "Cards for today: {}",
   "Sesión de hoy": "Today's session", " · sonido: {}": " · sound: {}", "Fecha de inicio": "Start date", "Tu curso de PTE": "Your PTE course",
-  "Una hora de lunes a viernes y hora y media sábado y domingo. Esta versión trae las semanas 1 a 4.": "One hour Monday to Friday, and an hour and a half on Saturday and Sunday. This version covers weeks 1 to 4.",
   "¿Cuándo empiezas?": "When do you start?", "Conviene un lunes.": "A Monday works best.", "Empezar ese día": "Start that day", "Empezar hoy": "Start today",
   "Empiezas el {}": "You start on {}", "Mientras tanto, deja listos los ajustes y prueba el micrófono.": "In the meantime, get your settings ready and test the microphone.", "Explorar las tareas": "Explore the tasks",
   "Semana {}{} · día {}": "Week {}{} · day {}", " · repaso": " · review", " / {} min": " / {} min", "{} min": "{} min", "hecho": "done",
