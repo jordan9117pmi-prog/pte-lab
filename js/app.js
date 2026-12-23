@@ -1,5 +1,5 @@
 import { $, el, shuffle, todayKey, keyDate, daysBetween, addDays, toast } from "./util.js";
-import { S, P, MIN, saveSettings, save, replaceP, merge, startClock, touch, secOn, used, week, startCourse, logHist, tries, lastAvg, grade, due, gradeWord, weakWords } from "./store.js";
+import { S, P, MIN, saveSettings, save, replaceP, merge, resetProgress, startClock, touch, secOn, used, week, startCourse, logHist, tries, lastAvg, grade, due, gradeWord, weakWords } from "./store.js";
 import { loadManifest, play, hasAzure, testAzure } from "./speech.js";
 import { initSync, pull, sync, onSync } from "./sync.js";
 import { hasCoach, ask, generate } from "./coach.js";
@@ -153,13 +153,16 @@ function viewAjustes() {
   const test = (label, fn) => { const b = B(label, async () => { b.disabled = true; try { await fn(); toast("Funciona."); } catch (e) { toast("No funcionó: " + e.message); } b.disabled = false; }); return b; };
   const st = el("span", { class: "muted" }, sync.msg); onSync(() => { st.textContent = sync.msg; dot(); });
   const start = el("input", { type: "date", value: P.start, onchange: () => { if (start.value) { startCourse(start.value); toast("Fecha guardada."); } } });
-  const file = el("input", { type: "file", accept: "application/json", hidden: true, onchange: async () => { try { const j = JSON.parse(await file.files[0].text()); if (j.v !== 1 || !j.hist) throw 0; replaceP(merge(P, j)); save(); toast("Progreso recuperado."); } catch (e) { toast("Ese archivo no es una copia válida."); } } });
+  const backup = () => el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(P)], { type: "application/json" })), download: "pte-lab-progreso-" + todayKey() + ".json" }).click();
+  const zero = el("div"), ask0 = () => zero.replaceChildren(el("p", { class: "small" }, "Borra intentos, repaso, lecciones, tiempo y fecha de inicio en todos los dispositivos sincronizados."), B("Empezar de cero…", () => zero.replaceChildren(el("div", { class: "box badb", role: "alert" }, el("p", null, el("b", null, "¿Borrar todo el progreso?")), el("p", { class: "small" }, "Se quedan las claves, los ajustes, los puntajes oficiales y el gasto del mes. Solo podrás recuperarlo si antes descargas una copia."), el("div", { class: "row" }, B("Descargar una copia", backup), B("Cancelar", ask0), B("Sí, borrar", () => { resetProgress(); pull(); toast("Listo: el progreso está en cero."); location.hash = "#hoy"; }, "primary"))))));
+  ask0();
+  const file = el("input", { type: "file", accept: "application/json", hidden: true, onchange: async () => { try { const j = JSON.parse(await file.files[0].text()); if (j.v !== 1 || !j.hist) throw 0; j.epoch = P.epoch; replaceP(merge(P, j)); save(); toast("Progreso recuperado."); } catch (e) { toast("Ese archivo no es una copia válida."); } } });
   show(el("h1", null, "Ajustes"), el("p", { class: "muted" }, "Las claves se guardan solo en este dispositivo. Nunca van al repositorio ni al Gist."),
     el("section", { class: "box form1" }, el("h2", null, "Voz de Azure"), fld("azureKey", "Clave", "password"), fld("region", "Región"), test("Probar la voz", testAzure)),
     el("section", { class: "box form1" }, el("h2", null, "Coach (Azure OpenAI)"), fld("aoaiEndpoint", "Endpoint", "url"), fld("aoaiKey", "Clave", "password"), fld("aoaiDeploy", "Nombre del deployment"), test("Probar el coach", async () => { if (!hasCoach()) throw new Error("faltan datos"); await ask("Reply with OK.", "Test"); })),
     el("section", { class: "box form1" }, el("h2", null, "Sincronizar dispositivos"), el("p", { class: "small" }, "Usa un token de tu propia cuenta de GitHub con permiso solo de gist."), fld("ghToken", "Token", "password"), el("div", { class: "row" }, B("Sincronizar ahora", pull, "primary"), st)),
     el("section", { class: "box form1" }, el("h2", null, "Límite de gasto"), el("p", { class: "small" }, "Este mes: " + Math.round(used("mic") / 60) + " min de voz, " + used("ai") + " revisiones del coach y " + used("tts") + " caracteres de voz en vivo."), fld("micCap", "Horas de voz al mes", "number", "Al llegar al límite sigues grabando, pero sin análisis."), fld("aiCap", "Revisiones del coach al mes", "number")),
-    el("section", { class: "box form1" }, el("h2", null, "Curso"), el("label", null, "Fecha de inicio", start), el("div", { class: "row" }, B("Descargar mi progreso", () => { const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(P)], { type: "application/json" })), download: "pte-lab-progreso-" + todayKey() + ".json" }); a.click(); }), B("Recuperar una copia", () => file.click()), file)));
+    el("section", { class: "box form1" }, el("h2", null, "Curso"), el("label", null, "Fecha de inicio", start), el("div", { class: "row" }, B("Descargar mi progreso", backup), B("Recuperar una copia", () => file.click()), file), el("h3", null, "Empezar de cero"), zero));
 }
 
 /* ---------- shell ---------- */

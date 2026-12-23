@@ -10,15 +10,20 @@ export function saveSettings() { try { localStorage.setItem(SK, JSON.stringify(S
 saveSettings();
 
 export const MIN = { l: 47, r: 48, w: 51, s: 54 };
-const blank = () => ({ v: 1, updated: 0, start: "", startAt: 0, time: {}, srs: {}, weak: {}, hist: {}, voice: [], done: {}, lessons: {}, official: {}, gen: {}, use: {} });
+const blank = () => ({ v: 1, epoch: 0, updated: 0, start: "", startAt: 0, time: {}, srs: {}, weak: {}, hist: {}, voice: [], done: {}, lessons: {}, official: {}, gen: {}, use: {} });
 export let P = Object.assign(blank(), read(PK, {}));
 const subs = new Set(); export const onSave = f => subs.add(f);
 export function save(silent) { P.updated = Date.now(); try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} if (!silent) subs.forEach(f => f()); }
 export function replaceP(n) { P = Object.assign(blank(), n); save(true); }
 
+// Start again from zero. Monthly paid use and official scores stay. The new epoch makes this copy win over older ones on other devices.
+export function resetProgress() { const { use, official, epoch } = P; replaceP({ use, official, epoch: Math.max(Date.now(), (epoch || 0) + 1) }); save(); }
+
 const union = (a = [], b = [], cap = 250) => { const m = new Map(); for (const x of [...a, ...b]) m.set(x.at + "|" + (x.id || ""), x); return [...m.values()].sort((x, y) => x.at - y.at).slice(-cap); };
 export function merge(a, b) {
   const o = blank(); a = Object.assign(blank(), a); b = Object.assign(blank(), b);
+  if (a.epoch !== b.epoch) { const [n, old] = a.epoch > b.epoch ? [a, b] : [b, a]; return merge(n, { epoch: n.epoch, use: old.use, official: old.official }); }
+  o.epoch = a.epoch;
   const keys = f => new Set([...Object.keys(a[f]), ...Object.keys(b[f])]);
   for (const f of ["srs", "weak", "official"]) for (const k of keys(f)) { const x = a[f][k], y = b[f][k]; o[f][k] = !x ? y : !y ? x : (y.at || 0) > (x.at || 0) ? y : x; }
   for (const k of keys("hist")) o.hist[k] = union(a.hist[k], b.hist[k]);

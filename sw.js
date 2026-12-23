@@ -1,5 +1,5 @@
 // Works offline. Raise the number when files in js/ or css/ change.
-const V = "ptelab-v1", MINE = ["ptelab-audio", "ptelab-tts", V];
+const V = "ptelab-v2", MINE = ["ptelab-audio", "ptelab-tts", V];
 const SHELL = ["./", "index.html", "css/app.css", "manifest.webmanifest", "icons/icon.svg", "audio/manifest.json", ...["app", "chart", "coach", "score", "speech", "store", "sync", "tasks", "util"].map(f => "js/" + f + ".js"), ...["tasks", "cards", "drills", "lessons"].map(f => "content/" + f + ".json")];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 // English Lab shares this web origin, so only caches that start with "ptelab-" may be removed.

@@ -25,4 +25,5 @@ globalThis.localStorage = { getItem: () => null, setItem() {} };
 const { merge } = await import("../js/store.js");
 const a = { v: 1, updated: 2, hist: { di: [{ at: 1, id: "x", pct: 50 }] }, time: { d: { A: 30 } }, srs: { c1: { box: 2, at: 5 } }, use: { m: { A: 10 } } }, b = { v: 1, updated: 1, hist: { di: [{ at: 1, id: "x", pct: 50 }, { at: 2, id: "y", pct: 70 }] }, time: { d: { B: 60 } }, srs: { c1: { box: 1, at: 9 } }, use: { m: { B: 5 } } }, m = merge(a, b);
 eq(m.hist.di.length, 2); eq(m.time.d, { A: 30, B: 60 }); eq(m.srs.c1.box, 1); eq(m.use.m, { A: 10, B: 5 }); eq(merge(m, m).hist.di.length, 2);
+const z = merge(a, { v: 1, epoch: 9, use: { m: { C: 1 } }, official: {} }); eq([z.epoch, z.hist, z.srs, z.time], [9, {}, {}, {}]); eq(z.use.m, { A: 10, C: 1 }); eq(merge({ v: 1, epoch: 9, hist: {} }, a).hist, {}); eq(merge(z, z).epoch, 9);
 console.log("Pruebas correctas:", Object.entries(T).map(([k, v]) => k + " " + v.length).join(", ") + `, tarjetas ${C.length}, sonidos ${D.length}, lecciones ${L.length}`);
