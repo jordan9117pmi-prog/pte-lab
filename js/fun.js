@@ -1,0 +1,49 @@
+// The playful side: mascot, reactions, sounds, confetti and small icons. Everything here can be turned off in Settings.
+import { el, svg, shuffle } from "./util.js";
+import { S } from "./store.js";
+import { tr } from "./i18n.js";
+
+const p = (d, a = {}) => svg("path", { d, ...a });
+const ICON = {
+  hoy: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", rapido: "M13 2L4 14h6l-1 8 9-12h-6z", tareas: "M5 4h14v4H5zm0 6h14v4H5zm0 6h9v4H5z", lab: "M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM6 11h2a4 4 0 008 0h2a6 6 0 01-5 5.9V21h-2v-4.1A6 6 0 016 11z",
+  repaso: "M12 4a8 8 0 107.7 10h-2.2A6 6 0 1112 6c1.6 0 3 .6 4.100 1.700L13 11h8V3l-3.300 3.300A8 8 0 0012 4z", avance: "M4 20V11h4v9zm6 0V4h4v16zm6 0v-6h4v6z", ajustes: "M10 2h4l.6 3 2.200 1.300 2.900-1 2 3.400-2.300 2v2.600l2.300 2-2 3.400-2.900-1-2.200 1.300-.6 3h-4l-.6-3-2.200-1.300-2.900 1-2-3.400 2.300-2v-2.600l-2.300-2 2-3.400 2.900 1L9.400 5zM12 9a3 3 0 100 6 3 3 0 000-6z",
+  read: "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z", listen: "M4 13a8 8 0 0116 0v6h-5v-7h2.800a6 6 0 00-11.600 0H9v7H4z", fire: "M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9z"
+};
+ICON.speak = ICON.lab;
+export const icon = (k, cls = "ic") => svg("svg", { viewBox: "0 0 24 24", class: cls, "aria-hidden": "true" }, p(ICON[k], { fill: "currentColor", "fill-rule": "evenodd" }));
+
+// A toucan: happy, oops or calm.
+export function toucan(mood = "calm") {
+  const dark = "#16203A", eye = mood === "happy" ? p("M80 62q7-9 14 0", { stroke: dark, "stroke-width": 4, fill: "none", "stroke-linecap": "round" })
+    : mood === "oops" ? p("M81 54l12 12m0-12l-12 12", { stroke: dark, "stroke-width": 4, "stroke-linecap": "round" }) : svg("circle", { cx: 87, cy: 60, r: 5.5, fill: dark });
+  return svg("svg", { viewBox: "0 0 200 170", class: "toucan " + mood, "aria-hidden": "true" },
+    svg("circle", { cx: 86, cy: 88, r: 74, fill: "#FFC933" }),
+    p("M52 122L26 162h24l22-26z", { fill: dark }), p("M46 74c0-28 18-46 44-46 24 0 38 16 38 40 0 44-22 74-52 74-22 0-34-22-30-68z", { fill: dark }),
+    p("M70 72c0-18 12-28 28-28 14 0 22 8 22 24 0 26-12 42-28 42-14 0-22-14-22-38z", { fill: "#fff" }), svg("circle", { cx: 87, cy: 60, r: 13, fill: "#7CD4F5" }), eye,
+    p("M112 50c34-14 70-4 78 26 2 8-2 14-8 10-14-10-40-10-66-4-8-8-10-22-4-32z", { fill: "#FF8A1F" }), p(mood === "oops" ? "M116 82c22-5 42-5 56 2-10 14-38 22-54 12z" : mood === "happy" ? "M116 82c24-5 48-5 62 2-8 20-46 30-64 12z" : "M116 82c24-5 48-5 62 2-14 8-44 14-62 6z", { fill: "#F0483E" }), p("M178 60c8 6 12 12 12 20 0 6-4 10-8 6l-8-5c4-8 6-14 4-21z", { fill: dark }),
+    p("M74 140v14m14-14v14", { stroke: "#FF8A1F", "stroke-width": 6, "stroke-linecap": "round" }), p("M50 82c-2 26 6 44 24 46-2-20-8-36-24-46z", { fill: "#2B3A66" }));
+}
+
+let ctx = null;
+function notes(list, type) { if (S.sound === false) return; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); let t = ctx.currentTime; for (const [f, d] of list) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.09, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + d); t += d * .7; } } catch (e) {} }
+
+export function confetti(n = 36) {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const C = ["#FFC933", "#2647D9", "#F0483E", "#13A66A", "#FF8A1F"], box = el("div", { class: "confetti", "aria-hidden": "true" });
+  for (let i = 0; i < n; i++) box.append(el("i", { style: `left:${Math.random() * 100}%;background:${C[i % 5]};animation-delay:${Math.random() * .25}s;--x:${Math.random() * 160 - 80}px;--r:${Math.random() * 900 - 450}deg` }));
+  document.body.append(box); setTimeout(() => box.remove(), 2200);
+}
+
+let combo = 0, last = null;
+export const comboNow = () => combo;
+// Shown after each answer. It never blocks the screen and disappears by itself.
+export function react(pct) {
+  if (S.fun === false || pct == null) return;
+  const lvl = pct >= 90 ? "happy" : pct >= 60 ? "calm" : "oops"; combo = lvl === "happy" ? combo + 1 : lvl === "oops" ? 0 : combo;
+  const head = lvl === "happy" ? "Perfect!" : lvl === "calm" ? tr("¡Casi!") : "Brutico";
+  const sub = lvl === "happy" ? (combo > 1 ? tr`${combo} seguidas` : tr("Así se hace.")) : shuffle(lvl === "calm" ? [tr("Te faltó un detalle."), tr("Ya casi la tienes.")] : [tr("Mira la corrección y la recuperas."), tr("Tranquilo, para eso es la práctica."), tr("Esa no se te vuelve a pasar.")])[0];
+  last && last.remove(); const n = last = el("div", { class: "react " + lvl, role: "status" }, toucan(lvl), el("div", null, el("b", null, head), el("span", null, sub)));
+  document.body.append(n); setTimeout(() => n.remove(), 2300);
+  if (lvl === "happy") { notes([[523, .14], [659, .14], [784, .28]], "triangle"); confetti(combo > 2 ? 60 : 28); } else if (lvl === "calm") notes([[523, .14], [587, .22]], "triangle"); else notes([[311, .2], [233, .35]], "triangle");
+}
+export function party(text) { if (S.fun === false) return; confetti(80); notes([[523, .12], [659, .12], [784, .12], [1047, .35]], "triangle"); last && last.remove(); const n = last = el("div", { class: "react happy", role: "status" }, toucan("happy"), el("div", null, el("b", null, "Perfect!"), el("span", null, text))); document.body.append(n); setTimeout(() => n.remove(), 3500); }

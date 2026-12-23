@@ -28,5 +28,5 @@ Las claves se guardan solo en el navegador. El progreso se guarda en el navegado
 
 - `node tools/test.mjs` revisa las reglas de calificación y el contenido.
 - `node tools/gen-audio.mjs --dry` cuenta los audios pendientes.
-- El contenido está en `content/*.json`. Al cambiar `js/` o `css/`, sube el número de `V` en `sw.js`.
+- El contenido está en `content/*.json`. Cada publicación recibe su propia versión, así que no hay que cambiar números a mano.
 - `vendor/speech-sdk.js` es el Speech SDK de Microsoft, con su licencia al lado.

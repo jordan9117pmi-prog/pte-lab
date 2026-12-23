@@ -6,17 +6,20 @@ import { play, stop, record, cancelRecording, beep, hasAzure } from "./speech.js
 import { hasCoach, reviewSummary, reviewSpoken } from "./coach.js";
 import { wordCount, formSWT, scoreDictation, scoreHIW, parseDropdown, parseBank, parseHIW, pct } from "./score.js";
 import { chart } from "./chart.js";
+import { react } from "./fun.js";
+import { aloud, flowDrill } from "./aloud.js";
 import { tr, lang } from "./i18n.js";
 
 export const TYPES = {
-  swt: { name: "Summarize Written Text", secs: 600, sk: "Reading 23% · Writing 28%", group: "read", how: tr("Lee el texto y resúmelo en una sola oración de 5 a 75 palabras.") },
-  di: { name: "Describe Image", secs: 40, prep: 25, sk: "Speaking 31%", group: "speak", how: tr("Mira la imagen 25 segundos y descríbela en 40.") },
-  fibd: { name: "Fill in the Blanks (Dropdown)", secs: 120, sk: "Reading 25%", group: "read", how: tr("Elige la palabra correcta para cada hueco.") },
-  fibw: { name: "Fill in the Blanks (Drag and Drop)", secs: 75, sk: "Reading 20%", group: "read", how: tr("Arrastra o toca una palabra para ponerla en el hueco. Sobran palabras.") },
-  wfd: { name: "Write from Dictation", secs: 45, sk: "Listening 13% · Writing 23%", group: "listen", how: tr("Escucha la oración y escríbela completa.") },
-  hiw: { name: "Highlight Incorrect Words", secs: 0, sk: "Listening 8% · Reading 13%", group: "listen", how: tr("Marca las palabras del texto que no coinciden con el audio. Cada error resta 1.") },
-  rl: { name: "Retell Lecture", secs: 40, prep: 10, sk: "Listening 13% · Speaking 13%", group: "speak", how: tr("Escucha, toma notas y cuenta la conferencia en 40 segundos.") },
-  sgd: { name: "Summarize Group Discussion", secs: 120, prep: 10, sk: "Listening 20% · Speaking 19%", group: "speak", how: tr("Escucha la discusión, toma notas y resúmela en máximo 2 minutos.") }
+  swt: { name: "Summarize Written Text", w: { r: 23, w: 28 }, secs: 600, sk: "Reading 23% · Writing 28%", group: "read", how: tr("Lee el texto y resúmelo en una sola oración de 5 a 75 palabras.") },
+  di: { name: "Describe Image", w: { s: 31 }, secs: 40, prep: 25, sk: "Speaking 31%", group: "speak", how: tr("Mira la imagen 25 segundos y descríbela en 40.") },
+  fibd: { name: "Fill in the Blanks (Dropdown)", w: { r: 25 }, secs: 120, sk: "Reading 25%", group: "read", how: tr("Elige la palabra correcta para cada hueco.") },
+  fibw: { name: "Fill in the Blanks (Drag and Drop)", w: { r: 20 }, secs: 75, sk: "Reading 20%", group: "read", how: tr("Arrastra o toca una palabra para ponerla en el hueco. Sobran palabras.") },
+  wfd: { name: "Write from Dictation", w: { l: 13, w: 23 }, secs: 45, sk: "Listening 13% · Writing 23%", group: "listen", how: tr("Escucha la oración y escríbela completa.") },
+  hiw: { name: "Highlight Incorrect Words", w: { l: 8, r: 13 }, secs: 0, sk: "Listening 8% · Reading 13%", group: "listen", how: tr("Marca las palabras del texto que no coinciden con el audio. Cada error resta 1.") },
+  rl: { name: "Retell Lecture", w: { l: 13, s: 13 }, secs: 40, prep: 10, sk: "Listening 13% · Speaking 13%", group: "speak", how: tr("Escucha, toma notas y cuenta la conferencia en 40 segundos.") },
+  sgd: { name: "Summarize Group Discussion", w: { l: 20, s: 19 }, secs: 120, prep: 10, sk: "Listening 20% · Speaking 19%", group: "speak", how: tr("Escucha la discusión, toma notas y resúmela en máximo 2 minutos.") },
+  ra: { name: "Read Aloud", w: { s: 9 }, secs: 40, prep: 35, sk: "Speaking 9%", group: "speak", how: tr("Prepárate 35 segundos y lee el texto en voz alta, de corrido, en 40.") }
 };
 
 /* everything that must stop when the learner leaves the screen */
@@ -69,6 +72,18 @@ function swt(stage, it, { exam }, end) {
 }
 
 /* ---- speaking tasks ---- */
+// Microphone panel: records up to max seconds, then calls done(result). ref is the text when the learner reads aloud.
+async function recorder(body, max, ok, done, skip, ref = "") {
+  const barI = el("i"), t = el("span", { class: "clock" }, "0:00"); let h;
+  body.replaceChildren(el("p", { class: "big" }, tr("Preparando el micrófono…")));
+  try { h = await record({ max, ref, onTick: s => { barI.style.width = Math.min(100, s / max * 100) + "%"; t.textContent = mmss(s) + " / " + mmss(max); } }); }
+  catch (e) { body.replaceChildren(el("div", { class: "box badb" }, el("p", null, tr("No pude usar el micrófono. Revisa el permiso del navegador y prueba otra vez.")), btn(tr("Intentar de nuevo"), () => recorder(body, max, ok, done, skip, ref), "primary"), btn(tr("Saltar esta pregunta"), skip))); return; }
+  if (!ok()) return h.stop();
+  beep(); let sent = false;
+  body.replaceChildren(el("div", { class: "recbox" }, el("p", { class: "big" }, el("span", { class: "dot" }), tr("Habla ahora "), t), el("div", { class: "bar" }, barI), btn(tr("Terminé"), e => { e.currentTarget.disabled = true; e.currentTarget.textContent = tr("Analizando…"); h.stop(); }, "primary")));
+  h.done.then(r => { if (sent) return; sent = true; if (!r || !ok()) return; body.replaceChildren(); done(r); });
+}
+
 async function speak(type, stage, it, { exam }, end) {
   const T = TYPES[type], ok = alive(), body = el("div"), notes = type === "di" ? null : el("textarea", { class: "txt notes", rows: 4, placeholder: tr("Notas: palabras clave, flechas…"), "aria-label": tr("Notas") });
   top(stage, type, null, exam && type !== "di" ? "" : it.title);
@@ -85,19 +100,10 @@ async function speak(type, stage, it, { exam }, end) {
     function start() { if (gone) return; gone = true; c.off(); if (ok()) rec(); }
     body.replaceChildren(el("p", { class: "big" }, tr("Prepárate: "), c.node), exam ? "" : el("div", { class: "row" }, btn(tr("Empezar ya"), start, "primary"), type === "di" ? null : btn(tr("Oír de nuevo"), () => { gone = true; c.off(); listen(); })));
   };
-  const rec = async () => {
-    const barI = el("i"), t = el("span", { class: "clock" }, "0:00"); let h;
-    body.replaceChildren(el("p", { class: "big" }, tr("Preparando el micrófono…")));
-    try { h = await record({ max: T.secs, onTick: s => { barI.style.width = Math.min(100, s / T.secs * 100) + "%"; t.textContent = mmss(s) + " / " + mmss(T.secs); } }); }
-    catch (e) { body.replaceChildren(el("div", { class: "box badb" }, el("p", null, tr("No pude usar el micrófono. Revisa el permiso del navegador y prueba otra vez.")), btn(tr("Intentar de nuevo"), rec, "primary"), btn(tr("Saltar esta pregunta"), () => end({ pct: null, skip: true, review: () => [el("p", null, tr("Sin grabación."))] })))); return; }
-    if (!ok()) return h.stop();
-    beep(); let sent = false;
-    body.replaceChildren(el("div", { class: "recbox" }, el("p", { class: "big" }, el("span", { class: "dot" }), tr("Habla ahora "), t), el("div", { class: "bar" }, barI), btn(tr("Terminé"), e => { e.currentTarget.disabled = true; e.currentTarget.textContent = tr("Analizando…"); h.stop(); }, "primary")));
-    h.done.then(r => { if (sent) return; sent = true; if (!r || !ok()) return; body.replaceChildren(); end({ pct: null, ans: r.text, secs: Math.round(r.secs), review: rev(r) }); });
-  };
+  const rec = () => recorder(body, T.secs, ok, r => end({ pct: null, ans: r.text, secs: Math.round(r.secs), review: rev(r) }), () => end({ pct: null, skip: true, review: () => [el("p", null, tr("Sin grabación."))] }));
   const rev = r => sv => {
     const min = type === "sgd" ? 60 : 25, out = [];
-    if (r.cloud) { P.voice.push({ at: Date.now(), id: it.id, type, acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses }); P.voice = P.voice.slice(-200); save(); }
+    if (r.cloud) { P.voice.push({ at: Date.now(), id: it.id, type, acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses, low: lowOf(r.words) }); P.voice = P.voice.slice(-200); save(); }
     const low = [...new Set(r.words.filter(w => w.acc < 65 && w.w.length > 2).map(w => w.w))].slice(0, 8);
     out.push(el("div", { class: "box" }, r.url ? el("audio", { controls: true, src: r.url }) : null, r.problem ? el("p", { class: "badt" }, r.problem) : null,
       chips([[tr("segundos"), Math.round(r.secs), r.secs < min ? "bad" : "good"], r.cloud && [tr("pronunciación*"), r.acc], r.cloud && [tr("fluidez*"), r.flu], r.cloud && [tr("palabras por minuto"), r.wpm], r.cloud && [tr("pausas largas"), r.pauses, r.pauses > 2 ? "bad" : ""]]),
@@ -167,21 +173,29 @@ function hiw(stage, it, { exam }, end) {
   if (exam) { const c = clock(10, () => { slot.replaceChildren(); hear(); }); slot.append(tr("El audio empieza en "), c.node); } else slot.append(btn(tr("▶ Escuchar"), hear, "primary"));
 }
 
-const RUN = { swt, fibd, fibw, wfd, hiw, di: (...a) => speak("di", ...a), rl: (...a) => speak("rl", ...a), sgd: (...a) => speak("sgd", ...a) };
+const kit = { top, clock, alive, btn, chips, recorder };
+export function flowTraining(stage, items, done) {
+  const run = (it, box, mode, end) => { leave(); aloud(box, it, { mini: true, mode }, r => { leave(); end(r); }, kit); };
+  run.btn = btn; run.score = p => react(p); flowDrill(stage, items, run, done);
+}
+const RUN = { ra: (st, it, o, end) => aloud(st, it, o, end, kit), swt, fibd, fibw, wfd, hiw, di: (...a) => speak("di", ...a), rl: (...a) => speak("rl", ...a), sgd: (...a) => speak("sgd", ...a) };
 export function runTask(type, item, stage, opts, end) { leave(); stage.replaceChildren(); let done = false; RUN[type](stage, item, opts, r => { if (done) return; done = true; leave(); end(r); }); }
 
 /* ---- pronunciation drills ---- */
+export const lowOf = ws => (ws || []).filter(w => w.acc != null && w.acc < 65 && w.w.length > 2).slice(0, 8).map(w => [w.w.toLowerCase(), w.acc]);
+// One line to hear, record and compare. Used by the drills, the Pronunciation Lab and the sentence frames.
+export function sayCard(t, { id }) {
+  const out = el("div", { "aria-live": "polite" }), b = btn(tr("● Grabar"), async () => {
+    if (b.h) { b.h.stop(); return; }
+    b.disabled = true; out.replaceChildren();
+    try { b.h = await record({ max: 12, ref: t, onTick: () => {} }); } catch (e) { out.replaceChildren(el("p", { class: "badt" }, tr("No pude usar el micrófono."))); b.disabled = false; return; }
+    b.disabled = false; b.textContent = tr("■ Terminar"); b.classList.add("live"); const r = await b.h.done; b.h = null; b.textContent = tr("● Grabar"); b.classList.remove("live"); if (!r) return;
+    if (r.cloud) { P.voice.push({ at: Date.now(), id, type: "drill", acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses, low: lowOf(r.words) }); P.voice = P.voice.slice(-200); save(); const miss = r.line.some(w => w.acc == null); react(miss ? Math.min(r.acc, 70) : r.acc >= 85 ? 100 : r.acc); }
+    out.replaceChildren(...[r.url ? el("audio", { controls: true, src: r.url }) : null, r.problem ? el("p", { class: "badt" }, r.problem) : null, r.cloud ? el("div", { class: "says" }, r.line.map(w => el("button", { type: "button", class: "say " + (w.acc == null || w.acc < 60 ? "bad" : w.acc >= 80 ? "good" : "mid"), onclick: () => play({ v: "au", t: w.w }) }, w.w, el("small", null, w.acc == null ? tr("no se oyó") : w.acc)))) : null, r.cloud ? el("p", { class: "muted small" }, tr`Guía de Azure: ${r.acc} de 100. No es un puntaje PTE.`, " ", tr("Toca una palabra para oírla.")) : null].filter(Boolean));
+  }, "rec");
+  return el("div", { class: "box" }, el("p", { class: "en big2" }, t), el("div", { class: "row" }, btn(tr("▶ Oír"), () => play({ v: "au", t })), btn(tr("▶ Lento"), () => play({ v: "au", t }, { rate: .75 })), b), out);
+}
 export function drill(stage, d, done) {
-  leave(); const lines = d.lines.map(t => {
-    const out = el("div"), b = btn(tr("● Grabar"), async () => {
-      if (b.h) { b.h.stop(); return; }
-      b.disabled = true; out.replaceChildren();
-      try { b.h = await record({ max: 12, ref: t, onTick: () => {} }); } catch (e) { out.replaceChildren(el("p", { class: "badt" }, tr("No pude usar el micrófono."))); b.disabled = false; return; }
-      b.disabled = false; b.textContent = tr("■ Terminar"); const r = await b.h.done; b.h = null; b.textContent = tr("● Grabar"); if (!r) return;
-      if (r.cloud) { P.voice.push({ at: Date.now(), id: d.id, type: "drill", acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses }); save(); }
-      out.replaceChildren(...[r.url ? el("audio", { controls: true, src: r.url }) : null, r.problem ? el("p", { class: "badt" }, r.problem) : null, r.cloud ? el("p", { class: "en diff" }, r.line.map(w => el("span", { class: w.acc == null ? "bad" : w.acc >= 80 ? "good" : w.acc >= 60 ? "mid" : "bad", title: w.acc == null ? tr("no se oyó") : w.acc }, w.w + " "))) : null, r.cloud ? el("p", { class: "muted small" }, tr`Guía de Azure: ${r.acc} de 100. No es un puntaje PTE.`) : null].filter(Boolean));
-    }, "rec");
-    return el("div", { class: "box" }, el("p", { class: "en big2" }, t), el("div", { class: "row" }, btn(tr("▶ Oír"), () => play({ v: "au", t })), btn(tr("▶ Lento"), () => play({ v: "au", t }, { rate: .75 })), b), out);
-  });
-  stage.replaceChildren(el("h2", null, d.title), el("p", null, d.tip), el("h3", null, tr("Oye la diferencia")), el("div", { class: "pairs" }, d.pairs.map(p => el("div", { class: "pair en" }, p.map(w => btn("▶ " + w, () => play({ v: "au", t: w })))))), el("h3", null, tr("Repite y compárate")), ...lines, btn(tr("Terminar"), () => { leave(); done(); }, "primary"));
+  leave();
+  stage.replaceChildren(el("h1", null, d.title), el("p", null, d.tip), el("h3", null, tr("Oye la diferencia")), el("div", { class: "pairs" }, d.pairs.map(p => el("div", { class: "pair en" }, p.map(w => btn("▶ " + w, () => play({ v: "au", t: w })))))), el("h3", null, tr("Repite y compárate")), ...d.lines.map(t => sayCard(t, { id: d.id })), btn(tr("Terminar"), () => { leave(); done(); }, "primary"));
 }

@@ -1474,5 +1474,107 @@
    ],
    "model": "This conversation was about how to use some empty land behind the science building. Grace would like to create a community garden, whereas Ben would prefer a covered area with tables, because there is nowhere to sit when it rains. He was also worried that nobody would look after a garden in the summer. Chloe suggested that there is enough space for both. Grace then explained that local residents are waiting for gardens, so they could help during the holidays. Ben raised another concern, which was security, but Chloe pointed out that there is a separate gate, so visitors wouldn't have to enter the buildings. As a result, Ben changed his mind and agreed to combine the two ideas. Finally, they decided to draw a simple plan and calculate the cost before the meeting on Monday."
   }
+ ],
+ "ra": [
+  {
+   "id": "ra1",
+   "w": 1,
+   "v": "au",
+   "title": "City trees",
+   "t": "Trees do more than make a street look pleasant. They cool the pavement in summer, reduce noise from traffic, and provide food for bird{s}. Researcher{s} have recently measur{ed} these *physiological* benefit{s}, and several council{s} have plant{ed} new tree{s} as a result.",
+   "hard": {
+    "physiological": "fiz-ee-o-LOJ-i-cal"
+   }
+  },
+  {
+   "id": "ra2",
+   "w": 1,
+   "v": "au",
+   "title": "Early maps",
+   "t": "The first maps were not very accurate, but they show{ed} what people believ{ed} about the world. Distant land{s} were often fill{ed} with imaginary creature{s}. Later, *cartographers* travel{led} with sailor{s} and record{ed} each coast in detail, which chang{ed} trade completely.",
+   "hard": {
+    "cartographers": "car-TOG-ra-fers"
+   }
+  },
+  {
+   "id": "ra3",
+   "w": 1,
+   "v": "au",
+   "title": "Sleep and memory",
+   "t": "During sleep, the brain sort{s} the event{s} of the day. Student{s} who slept well remember{ed} more word{s} than those who stay{ed} awake. The effect was strongest in the *hippocampus*, an area link{ed} with learning, and it last{ed} for several day{s}.",
+   "hard": {
+    "hippocampus": "hip-o-CAM-pus"
+   }
+  },
+  {
+   "id": "ra4",
+   "w": 1,
+   "v": "au",
+   "title": "Bridges",
+   "t": "Engineer{s} design{ed} the bridge to move slightly in strong wind. Sensor{s} plac{ed} along the deck record every vibration, and the result{s} are check{ed} each night. This *instantaneous* information help{s} the team repair small problem{s} before they become serious.",
+   "hard": {
+    "instantaneous": "in-stan-TAY-nee-us"
+   }
+  },
+  {
+   "id": "ra5",
+   "w": 2,
+   "v": "au",
+   "title": "Coffee farms",
+   "t": "Coffee plant{s} need shade, water and steady temperature{s}. As summer{s} have warm{ed}, some farmer{s} have mov{ed} their field{s} higher up the mountain. Other{s} have switch{ed} to more *resilient* varieties, although these usually produce less in the first year{s}.",
+   "hard": {
+    "resilient": "re-ZIL-ee-ent"
+   }
+  },
+  {
+   "id": "ra6",
+   "w": 2,
+   "v": "au",
+   "title": "Learning a language",
+   "t": "Adult{s} often worry that they are too old to learn a language. In fact, they notice pattern{s} faster than children. What slow{s} them down is fear of mistake{s}. Teacher{s} have found that short, daily practice work{s} better than long, *sporadic* lesson{s}.",
+   "hard": {
+    "sporadic": "spo-RAD-ic"
+   }
+  },
+  {
+   "id": "ra7",
+   "w": 2,
+   "v": "au",
+   "title": "Ocean noise",
+   "t": "Whale{s} call to each other over great distance{s}, but ship{s} have fill{ed} the ocean with noise. Scientist{s} compar{ed} recording{s} from two decade{s} and discover{ed} that the animal{s} now call more loudly. This *phenomenon* has also been observ{ed} in city bird{s}.",
+   "hard": {
+    "phenomenon": "fe-NOM-e-non"
+   }
+  },
+  {
+   "id": "ra8",
+   "w": 2,
+   "v": "au",
+   "title": "Museums",
+   "t": "Many museum{s} display only a small part of their collection{s}. The rest is stor{ed} in room{s} that visitor{s} never see. Digital photograph{s} have chang{ed} this: thousand{s} of object{s}, from tool{s} to *hieroglyphics*, can now be studi{ed} at home.",
+   "hard": {
+    "hieroglyphics": "hy-ro-GLIF-ics"
+   }
+  },
+  {
+   "id": "ra9",
+   "w": 3,
+   "v": "au",
+   "title": "Vaccines",
+   "t": "A vaccine train{s} the body to recognise a disease before it arriv{es}. When enough people are protect{ed}, the disease find{s} fewer place{s} to spread. *Epidemiologists* follow these change{s} closely, and their report{s} have help{ed} government{s} to plan.",
+   "hard": {
+    "epidemiologists": "ep-i-dee-mee-OL-o-jists"
+   }
+  },
+  {
+   "id": "ra10",
+   "w": 3,
+   "v": "au",
+   "title": "Old buildings",
+   "t": "Repairing an old building often cost{s} less than replacing it. Wall{s} can be strengthen{ed}, window{s} seal{ed} and roof{s} insulat{ed}. The process also save{s} material{s}. However, *bureaucratic* rule{s} have sometimes delay{ed} project{s} that resident{s} strongly support{ed}.",
+   "hard": {
+    "bureaucratic": "byoor-o-CRAT-ic"
+   }
+  }
  ]
 }

@@ -161,6 +161,21 @@
     "*pointed out / suggested / was willing to accept",
     "Do not list every turn. Group people by position."
    ]
+  },
+  "l-ra": {
+   "title": "Read Aloud: protect the flow",
+   "body": [
+    "It counts only for Speaking. You have 30 to 40 seconds to prepare a text of up to 60 words.",
+    "#While you prepare",
+    "*Mark the pauses at full stops and commas.",
+    "*Find 1 or 2 words that would trip you and decide now: say them in one try or skip them.",
+    "*Look at the words that end in **-ed** and **-s**.",
+    "#While you read",
+    "*Read in groups of words, not word by word.",
+    "*If you make a mistake, carry on. Do not repeat.",
+    "#What skipping costs",
+    "Each word you leave out, change or add is one content error. So skipping only pays when the alternative is to stop. Two per text at most."
+   ]
   }
  },
  "drills": {

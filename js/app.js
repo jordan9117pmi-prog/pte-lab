@@ -1,13 +1,16 @@
 import { $, el, shuffle, todayKey, keyDate, daysBetween, addDays, toast } from "./util.js";
-import { S, P, MIN, saveSettings, save, replaceP, merge, resetProgress, startClock, touch, secOn, used, week, startCourse, logHist, tries, lastAvg, grade, due, gradeWord, weakWords } from "./store.js";
+import { S, P, MIN, saveSettings, save, replaceP, merge, resetProgress, startClock, touch, secOn, used, week, startCourse, logHist, tries, lastAvg, grade, due, gradeWord, weakWords, streak, setName } from "./store.js";
 import { loadManifest, play, hasAzure, testAzure } from "./speech.js";
 import { initSync, pull, sync, onSync } from "./sync.js";
 import { hasCoach, ask, generate } from "./coach.js";
 import { TYPES, runTask, drill, leave, clock } from "./tasks.js";
 import { wordCount, pct, align, norm } from "./score.js";
+import { react, party, toucan, icon } from "./fun.js";
+import { lab } from "./lab.js";
+import { boost, ranked } from "./boost.js";
 import { tr, lang, setLang, localize } from "./i18n.js";
 
-const app = $("#app"); let T, CARDS, DRILLS, LESSONS;
+const app = $("#app"); let T, CARDS, DRILLS, LESSONS, LAB, BOOST, fresh = false;
 const LAST = 4; // weeks with content in this version
 const B = (label, fn, cls = "") => el("button", { type: "button", class: "btn " + cls, onclick: fn }, label);
 const show = (...n) => { leave(); app.replaceChildren(...n.flat(3).filter(Boolean)); scrollTo(0, 0); };
@@ -28,7 +31,7 @@ const READ = { fibd: 120, fibw: 75 };
 function runSet(list, { title, exam = S.exam, back = "#hoy", onEnd, then } = {}) {
   let i = 0; const res = []; let until = 0; list = list.filter(q => q.item);
   if (!list.length) return toast(tr("No hay preguntas de este tipo todavía."));
-  const log = q => (p, x = {}) => logHist(q.type, q.item.id, p, { ...x, exam: exam ? 1 : 0 });
+  const log = q => (p, x = {}) => { logHist(q.type, q.item.id, p, { ...x, exam: exam ? 1 : 0 }); if (!exam) react(p); };
   const next = () => {
     if (i >= list.length) return finish();
     const q = list[i], stage = el("section", { class: "stage" }), after = el("div", { class: "after", "aria-live": "polite" });
@@ -47,6 +50,7 @@ function runSet(list, { title, exam = S.exam, back = "#hoy", onEnd, then } = {})
     onEnd && onEnd(res);
     const out = then || (() => { location.hash === back ? route() : location.hash = back; });
     if (!exam) return out();
+    const pts = res.map(x => x[1].pct).filter(x => x != null); if (pts.length) react(Math.round(pts.reduce((a, b) => a + b, 0) / pts.length));
     show(el("h1", null, tr("Resultado del set")), el("p", { class: "muted" }, tr("Son aciertos en la app, no un puntaje PTE. Revisa cada respuesta.")), res.map(([q, r], k) => el("details", { class: "rev", open: k === 0 }, el("summary", null, TYPES[q.type].name + (q.item.title ? " · " + q.item.title : ""), el("b", null, r.pct == null ? "" : " " + r.pct + "%")), flat(r.review(r.pct == null && !r.skip ? log(q) : () => {})))), B(then ? tr("Continuar") : tr("Volver"), out, "primary"));
   };
   next();
@@ -57,33 +61,43 @@ const flat = a => [a].flat(4).filter(Boolean);
 function plan() {
   const w = wk(), d = dayIdx(), we = weekend(), even = d % 2 === 0, les = LESSONS.find(l => l.w <= w && !P.lessons[l.id]), dr = DRILLS.filter(x => x.w <= w);
   if (week() === 3 && d === 6) return [rev(10), { id: "timed", min: 20, t: tr("Reading cronometrado"), s: tr("Un solo reloj para todo el bloque"), go: () => set("timed", [...pick("fibd", 4), ...pick("fibw", 4)], true) }, B2("speak", 25, "Speaking", [["di", 3]], dr[d % dr.length]), B2("listen", 20, tr("Listening y dictado"), [["wfd", 10], ["hiw", 2]])];
-  if (week() === 4 && d === 5) return [rev(10), { id: "mock", min: 55, t: tr("Simulacro corto"), s: tr("Las 8 tareas en modo examen. Mejor en el computador."), go: () => set("mock", mock(), true) }, B2("listen", 15, tr("Listening y dictado"), [["wfd", 8], ["hiw", 1]])];
+  if (week() === 4 && d === 5) return [rev(10), { id: "mock", min: 55, t: tr("Simulacro corto"), s: tr("Las 9 tareas en modo examen. Mejor en el computador."), go: () => set("mock", mock(), true) }, B2("listen", 15, tr("Listening y dictado"), [["wfd", 8], ["hiw", 1]])];
   const read = we ? [["swt", 1], ["fibd", 2], ["fibw", 2]] : even ? [["swt", 1], ["fibd", 1]] : [["fibd", 2], ["fibw", 2]];
-  const speak = w >= 4 ? (we ? [["di", 1], ["sgd", 1], ["rl", 1]] : even ? [["sgd", 1]] : [["rl", 2]]) : [["di", we ? 3 : 2]];
+  const speak = w >= 4 ? (we ? [["di", 1], ["sgd", 1], ["rl", 1]] : even ? [["sgd", 1]] : [["rl", 2]]) : we ? [["di", 2], ["ra", 2]] : even ? [["di", 2]] : [["di", 1], ["ra", 2]];
   const out = [rev(10)];
   if (week() === 1 && d === 0 && !P.hist.typing) out.push({ id: "base", min: 10, t: tr("Prueba inicial"), s: tr("Velocidad de escritura y Reading con y sin tiempo"), go: baseline });
   if (les) out.push({ id: "les-" + les.id, min: les.min, t: tr`Lección: ${les.title}`, s: tr("Estrategia, en español"), go: () => { location.hash = "#leccion/" + les.id; }, ok: !!P.lessons[les.id] });
   return [...out, B2("read", (we ? 35 : 25) - (les ? les.min : 0), tr("Reading y resumen"), read), B2("speak", we ? 25 : 15, "Speaking", speak, (!we && w >= 4 && even) ? null : dr[d % dr.length]), B2("listen", we ? 20 : 10, tr("Listening y dictado"), w >= 3 ? [["wfd", we ? 8 : 5], ["hiw", we ? 2 : 1]] : [["wfd", we ? 10 : 6]])];
 }
 const rev = min => ({ id: "rev", min, t: tr("Repaso"), s: tr`${queue().length} tarjetas para hoy`, go: () => { location.hash = "#repaso"; } });
-const mock = () => [["swt", 1], ["di", 3], ["rl", 2], ["sgd", 1], ["fibd", 3], ["fibw", 3], ["hiw", 2], ["wfd", 3]].flatMap(([t, n]) => pick(t, n));
+const mock = () => [["swt", 1], ["ra", 3], ["di", 3], ["rl", 2], ["sgd", 1], ["fibd", 3], ["fibw", 3], ["hiw", 2], ["wfd", 3]].flatMap(([t, n]) => pick(t, n));
 const mark = id => { const k = todayKey(); (P.done[k] || (P.done[k] = {}))[id] = 1; save(); };
 const set = (id, list, exam) => runSet(list, { title: tr("Sesión de hoy"), exam, onEnd: () => mark(id) });
 function B2(id, min, t, mix, dr) {
   const names = mix.map(([k, n]) => n + " " + TYPES[k].name).join(" · ") + (dr ? tr` · sonido: ${dr.title}` : "");
   return { id, min: Math.max(5, min), t, s: names, go: () => { const list = mix.flatMap(([k, n]) => pick(k, n)); runSet(list, { title: t, onEnd: () => { if (!dr) mark(id); }, then: dr ? () => { show(); drill(app, dr, () => { mark(id); route(); }); } : null }); } };
 }
+const nameForm = () => { const i = el("input", { class: "txt", type: "text", maxlength: 40, autocomplete: "given-name", placeholder: tr("Tu nombre"), "aria-label": tr("Tu nombre") }), go = () => { if (i.value.trim()) { setName(i.value); route(); } }; i.addEventListener("keydown", e => { if (e.key === "Enter") go(); }); return el("div", { class: "row namer" }, i, B(tr("Guardar"), go, "sun")); };
+const hello = () => P.me.name ? el("h1", null, "Welcome, " + P.me.name + "!") : [el("h1", null, "Welcome!"), el("p", null, tr("¿Cómo te llamas?")), nameForm()];
+function weekDots() { const d = (new Date().getDay() + 6) % 7, mon = addDays(todayKey(), -d); return el("div", { class: "dots", role: "img", "aria-label": tr("Días practicados esta semana") }, [0, 1, 2, 3, 4, 5, 6].map(i => el("span", { class: (secOn(addDays(mon, i)) >= 600 ? "on" : "") + (i === d ? " now" : "") }, (lang === "en" ? "MTWTFSS" : "LMMJVSD")[i]))); }
 function viewHoy() {
   if (!P.start) {
     const mon = addDays(todayKey(), (8 - new Date().getDay()) % 7 || 7), inp = el("input", { type: "date", value: mon, "aria-label": tr("Fecha de inicio") });
-    return show(el("h1", null, tr("Tu curso de PTE")), el("p", null, tr("Una hora de lunes a viernes y hora y media sábado y domingo. Esta versión trae las semanas 1 a 4.")), el("div", { class: "box" }, el("h3", null, tr("¿Cuándo empiezas?")), el("p", { class: "muted" }, tr("Conviene un lunes.")), el("div", { class: "row" }, inp, B(tr("Empezar ese día"), () => { if (inp.value) { startCourse(inp.value); route(); } }), B(tr("Empezar hoy"), () => { startCourse(todayKey()); route(); }, "primary"))), setupNote());
+    return show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr("Tu curso de PTE"))), toucan("happy")), el("p", null, tr("Una hora de lunes a viernes y hora y media sábado y domingo. Esta versión trae las semanas 1 a 4.")), el("div", { class: "box" }, el("h3", null, tr("¿Cuándo empiezas?")), el("p", { class: "muted" }, tr("Conviene un lunes.")), el("div", { class: "row" }, inp, B(tr("Empezar ese día"), () => { if (inp.value) { startCourse(inp.value); route(); } }), B(tr("Empezar hoy"), () => { startCourse(todayKey()); route(); }, "primary"))), setupNote());
   }
-  if (P.start > todayKey()) return show(el("h1", null, tr`Empiezas el ${fecha(P.start)}`), el("p", null, tr("Mientras tanto, deja listos los ajustes y prueba el micrófono.")), setupNote(), el("div", { class: "row" }, B(tr("Empezar hoy"), () => { startCourse(todayKey()); route(); }), B(tr("Explorar las tareas"), () => { location.hash = "#tareas"; }, "primary")));
-  const dn = P.done[todayKey()] || {}, p = plan(), min = Math.round(secOn(todayKey()) / 60), goal = weekend() ? 90 : 60;
-  show(el("div", { class: "hero" }, el("div", null, el("p", { class: "muted" }, tr`Semana ${week()}${week() > LAST ? tr(" · repaso") : ""} · día ${dayIdx() + 1}`), el("h1", null, tr("Sesión de hoy"))), el("div", { class: "mins" }, el("b", null, min), tr` / ${goal} min`, el("div", { class: "bar" }, el("i", { style: "width:" + Math.min(100, min / goal * 100) + "%" })))),
+  if (P.start > todayKey()) return show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr`Empiezas el ${fecha(P.start)}`)), toucan("calm")), el("p", null, tr("Mientras tanto, deja listos los ajustes y prueba el micrófono.")), setupNote(), el("div", { class: "row" }, B(tr("Empezar hoy"), () => { startCourse(todayKey()); route(); }), B(tr("Explorar las tareas"), () => { location.hash = "#tareas"; }, "primary")));
+  const dn = P.done[todayKey()] || {}, p = plan(), min = Math.round(secOn(todayKey()) / 60), goal = weekend() ? 90 : 60, isOk = b => dn[b.id] || b.ok, nxt = p.find(b => !isOk(b)), st = streak();
+  show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr`Semana ${week()}${week() > LAST ? tr(" · repaso") : ""} · día ${dayIdx() + 1}`), nxt ? B(tr`Empezar: ${nxt.t}`, nxt.go, "sun") : el("p", { class: "big" }, tr("Terminaste la sesión de hoy."))), toucan(nxt ? "calm" : "happy")),
+    el("div", { class: "stats" }, el("div", { class: "stat" }, el("b", null, min), el("span", null, tr` / ${goal} min`), el("div", { class: "bar" }, el("i", { style: "width:" + Math.min(100, min / goal * 100) + "%" }))), el("div", { class: "stat streak" }, icon("fire"), el("b", null, st), el("span", null, st === 1 ? tr("día seguido") : tr("días seguidos"))), el("div", { class: "stat" }, weekDots())),
     week() > LAST ? el("p", { class: "box" }, tr("Ya terminaste el contenido nuevo de esta versión. La app sigue escogiendo lo que más te cuesta.")) : null,
-    el("ol", { class: "plan" }, p.map(b => { const ok = dn[b.id] || b.ok; return el("li", { class: ok ? "ok" : "" }, el("button", { type: "button", onclick: b.go }, el("span", { class: "tick", "aria-hidden": "true" }, ok ? "✓" : ""), el("span", { class: "pt" }, el("b", null, b.t), el("span", { class: "muted small" }, b.s)), el("span", { class: "pm" }, tr`${b.min} min`), ok ? el("span", { class: "sr" }, tr("hecho")) : null)); })), examToggle(), setupNote());
+    el("h2", null, tr("Sesión de hoy")), el("ol", { class: "plan" }, p.map(b => { const ok = isOk(b); return el("li", { class: (ok ? "ok" : "") + (b === nxt ? " next" : "") }, el("button", { type: "button", onclick: b.go }, el("span", { class: "tick", "aria-hidden": "true" }, ok ? "✓" : ""), el("span", { class: "pt" }, el("b", null, b.t), el("span", { class: "muted small" }, b.s)), el("span", { class: "pm" }, tr`${b.min} min`), ok ? el("span", { class: "sr" }, tr("hecho")) : null)); })),
+    el("div", { class: "grid duo" }, el("a", { class: "tcard g-read", href: "#rapido" }, el("span", { class: "tic" }, icon("rapido")), el("b", null, tr("Mejora rápido")), el("span", { class: "muted small" }, tr("Los puntos más fáciles primero"))), el("a", { class: "tcard g-speak", href: "#lab" }, el("span", { class: "tic" }, icon("lab")), el("b", null, tr("Laboratorio de pronunciación")), el("span", { class: "muted small" }, tr("Oye, graba y repite")))),
+    examToggle(), setupNote());
+  if (!nxt && S.party !== todayKey()) { S.party = todayKey(); saveSettings(); party(tr("Terminaste la sesión de hoy.")); }
 }
+// Four short questions from the tasks that matter most now. The written summary is left out: it takes 10 minutes alone.
+const challenge = () => runSet(ranked().filter(x => x.k !== "swt").slice(0, 4).flatMap(x => pick(x.k, 1, LAST)), { title: tr("Reto de 10 minutos"), exam: false, back: "#rapido" });
+const go = h => { location.hash === h ? route() : location.hash = h; };
 const fecha = k => keyDate(k).toLocaleDateString(lang === "en" ? "en-AU" : "es-CO", { weekday: "long", day: "numeric", month: "long" });
 const examToggle = () => { const i = el("input", { type: "checkbox", checked: S.exam, onchange: () => { S.exam = i.checked; saveSettings(); } }); return el("label", { class: "chk box" }, i, el("span", null, el("b", null, tr("Modo examen")), el("br"), el("span", { class: "muted small" }, tr("El audio suena una vez, el tiempo se acaba solo y las respuestas se revisan al final.")))); };
 const setupNote = () => hasAzure() && hasCoach() ? null : el("p", { class: "box warn" }, !hasAzure() ? tr("Falta la clave de voz de Azure: puedes practicar, pero sin transcripción ni guía de pronunciación. ") : tr("Falta el coach: los resúmenes se revisan con una lista. "), el("a", { href: "#ajustes" }, tr("Ir a Ajustes")));
@@ -100,9 +114,8 @@ function baseline() {
 
 /* ---------- lessons and tasks ---------- */
 function viewTareas() {
-  show(el("h1", null, tr("Tareas")), el("p", { class: "muted" }, tr("En orden de prioridad para este curso. Los pesos son promedios publicados por Pearson.")), examToggle(), el("div", { class: "grid" }, Object.entries(TYPES).map(([k, t]) => { const av = lastAvg(k); return el("a", { class: "tcard", href: "#tarea/" + k }, el("b", null, t.name), el("span", { class: "muted small" }, t.sk), el("span", { class: "small" }, av == null ? tr("Sin intentos") : tr`Últimos intentos: ${av}%`)); })),
-    el("h2", null, tr("Lecciones")), [1, 2, 3, 4].map(w => [el("h3", null, tr`Semana ${w}`), el("ul", { class: "list" }, LESSONS.filter(l => l.w === w).map(l => el("li", null, el("a", { href: "#leccion/" + l.id }, (P.lessons[l.id] ? "✓ " : "") + l.title), el("span", { class: "muted small" }, tr`${l.min} min`))))]),
-    el("h2", null, tr("Sonidos")), el("ul", { class: "list" }, DRILLS.map(d => el("li", null, el("a", { href: "#sonido/" + d.id }, d.title), el("span", { class: "muted small" }, tr`semana ${d.w}`)))));
+  show(el("h1", null, tr("Tareas")), el("p", { class: "muted" }, tr("En orden de prioridad para este curso. Los pesos son promedios publicados por Pearson.")), examToggle(), el("div", { class: "grid" }, Object.entries(TYPES).map(([k, t]) => { const av = lastAvg(k); return el("a", { class: "tcard g-" + t.group, href: "#tarea/" + k }, el("span", { class: "tic" }, icon(t.group)), el("b", null, t.name), el("span", { class: "muted small" }, t.sk), el("span", { class: "small" }, av == null ? tr("Sin intentos") : tr`Últimos intentos: ${av}%`)); })),
+    el("h2", null, tr("Lecciones")), [1, 2, 3, 4].map(w => [el("h3", null, tr`Semana ${w}`), el("ul", { class: "list" }, LESSONS.filter(l => l.w === w).map(l => el("li", null, el("a", { href: "#leccion/" + l.id }, (P.lessons[l.id] ? "✓ " : "") + l.title), el("span", { class: "muted small" }, tr`${l.min} min`))))]));
 }
 function viewTarea(k) {
   if (!TYPES[k]) return viewTareas(); const gen = ["fibd", "fibw", "hiw", "wfd"].includes(k), back = "#tarea/" + k, w = P.start && P.start <= todayKey() ? wk() : LAST;
@@ -124,7 +137,7 @@ function viewRepaso() {
   const next = () => {
     if (i >= q.length) { mark("rev"); return show(el("h1", null, n ? tr("Repaso terminado") : tr("Nada pendiente")), el("p", null, n ? tr`${good} de ${n} correctas. Las demás vuelven mañana.` : tr("Vuelve mañana o practica una tarea.")), B(tr("Volver a hoy"), () => { location.hash = "#hoy"; }, "primary")); }
     const c = q[i++], out = el("div", { "aria-live": "polite" }), head = el("p", { class: "muted" }, tr`Repaso · ${i} de ${n}`);
-    const answer = (ok, right) => { touch(); if (ok) good++; if (c.weak) gradeWord(c.w, ok); else { const f = !P.srs[c.id]; grade(c.id, ok); if (f) { P.srs[c.id].first = todayKey(); save(); } } const nb = B(tr("Siguiente →"), next, "primary"); out.replaceChildren(el("div", { class: "box " + (ok ? "goodb" : "badb") }, el("b", null, ok ? tr("Correcto. ") : tr("Era: ")), el("span", { class: "en" }, right)), el("div", { class: "row end" }, c.weak ? null : B(tr("▶ Oír"), () => play({ v: "au", t: c.ex.replace(/[\[\]]/g, "") })), nb)); nb.focus({ preventScroll: true }); };
+    const answer = (ok, right) => { touch(); react(ok ? 100 : 0); if (ok) good++; if (c.weak) gradeWord(c.w, ok); else { const f = !P.srs[c.id]; grade(c.id, ok); if (f) { P.srs[c.id].first = todayKey(); save(); } } const nb = B(tr("Siguiente →"), next, "primary"); out.replaceChildren(el("div", { class: "box " + (ok ? "goodb" : "badb") }, el("b", null, ok ? tr("Correcto. ") : tr("Era: ")), el("span", { class: "en" }, right)), el("div", { class: "row end" }, c.weak ? null : B(tr("▶ Oír"), () => play({ v: "au", t: c.ex.replace(/[\[\]]/g, "") })), nb)); nb.focus({ preventScroll: true }); };
     const typed = (target, ph) => { const inp = el("input", { class: "txt", type: "text", spellcheck: "false", autocomplete: "off", autocapitalize: "off", autocorrect: "off", placeholder: ph, "aria-label": ph }); let sent = false; const go = () => { if (sent || !inp.value.trim()) return; sent = true; inp.disabled = true; answer(norm(inp.value).join(" ") === norm(target).join(" "), target); }; inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.stopPropagation(); e.preventDefault(); go(); } }); setTimeout(() => inp.focus({ preventScroll: true })); return el("div", { class: "row" }, inp, B(tr("Revisar"), go, "primary")); };
     if (c.weak) return show(head, el("h2", null, tr("Una palabra que fallaste en dictado")), el("p", { class: "passage en" }, c.ctx.split(/\s+/).map(w => norm(w)[0] === c.w ? "_____ " : w + " ")), el("div", { class: "row" }, B(tr("▶ Oír la palabra"), () => play({ v: "au", t: c.w }))), typed(c.w, tr("Escribe la palabra")), out);
     const bl = blanks(c), sent = c.ex.split(/(\[[^\]]+\])/).map(p => p.startsWith("[") ? el("span", { class: "gapr" }, "_____") : p), box = P.srs[c.id]?.box || 0, first = !P.srs[c.id];
@@ -153,12 +166,14 @@ function viewAjustes() {
   const fld = (k, label, type = "text", hint) => { const i = el("input", { type, value: S[k], autocomplete: "off", autocapitalize: "off", spellcheck: "false", onchange: () => { S[k] = type === "number" ? Math.max(0, Number(i.value) || 0) : i.value.trim(); saveSettings(); } }); return el("label", null, label, i, hint ? el("span", { class: "muted small" }, hint) : null); };
   const test = (label, fn) => { const b = B(label, async () => { b.disabled = true; try { await fn(); toast(tr("Funciona.")); } catch (e) { toast(tr`No funcionó: ${e.message}`); } b.disabled = false; }); return b; };
   const st = el("span", { class: "muted" }, sync.msg); onSync(() => { st.textContent = sync.msg; dot(); });
+  const name = el("input", { type: "text", maxlength: 40, value: P.me.name, onchange: () => { setName(name.value); toast(tr("Guardado")); } }), sw = (k, label) => { const i = el("input", { type: "checkbox", checked: S[k] !== false, onchange: () => { S[k] = i.checked; saveSettings(); if (i.checked) react(100); } }); return el("div", null, el("span", { class: "chk" }, i, el("span", null, label))); };
   const start = el("input", { type: "date", value: P.start, onchange: () => { if (start.value) { startCourse(start.value); toast(tr("Fecha guardada.")); } } });
   const backup = () => el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(P)], { type: "application/json" })), download: "pte-lab-progreso-" + todayKey() + ".json" }).click();
   const zero = el("div"), ask0 = () => zero.replaceChildren(el("p", { class: "small" }, tr("Borra intentos, repaso, lecciones, tiempo y fecha de inicio en todos los dispositivos sincronizados.")), B(tr("Empezar de cero…"), () => zero.replaceChildren(el("div", { class: "box badb", role: "alert" }, el("p", null, el("b", null, tr("¿Borrar todo el progreso?"))), el("p", { class: "small" }, tr("Se quedan las claves, los ajustes, los puntajes oficiales y el gasto del mes. Solo podrás recuperarlo si antes descargas una copia.")), el("div", { class: "row" }, B(tr("Descargar una copia"), backup), B(tr("Cancelar"), ask0), B(tr("Sí, borrar"), () => { resetProgress(); pull(); toast(tr("Listo: el progreso está en cero.")); location.hash = "#hoy"; }, "primary"))))));
   ask0();
   const file = el("input", { type: "file", accept: "application/json", hidden: true, onchange: async () => { try { const j = JSON.parse(await file.files[0].text()); if (j.v !== 1 || !j.hist) throw 0; j.epoch = P.epoch; replaceP(merge(P, j)); save(); toast(tr("Progreso recuperado.")); } catch (e) { toast(tr("Ese archivo no es una copia válida.")); } } });
   show(el("h1", null, tr("Ajustes")), el("p", { class: "muted" }, tr("Las claves se guardan solo en este dispositivo. Nunca van al repositorio ni al Gist.")),
+    el("section", { class: "box form1" }, el("h2", null, tr("Tú y la app")), el("label", null, tr("Tu nombre"), name, el("span", { class: "muted small" }, tr("Se guarda con tu progreso, nunca en el repositorio."))), sw("fun", tr("Reacciones y celebraciones")), sw("sound", tr("Sonidos de acierto y error"))),
     el("section", { class: "box form1" }, el("h2", null, tr("Voz de Azure")), fld("azureKey", tr("Clave"), "password"), fld("region", tr("Región")), test(tr("Probar la voz"), testAzure)),
     el("section", { class: "box form1" }, el("h2", null, "Coach (Azure OpenAI)"), fld("aoaiEndpoint", "Endpoint", "url"), fld("aoaiKey", tr("Clave"), "password"), fld("aoaiDeploy", tr("Nombre del deployment")), test(tr("Probar el coach"), async () => { if (!hasCoach()) throw new Error(tr("faltan datos")); await ask("Reply with OK.", "Test"); })),
     el("section", { class: "box form1" }, el("h2", null, tr("Sincronizar dispositivos")), el("p", { class: "small" }, tr("Usa un token de tu propia cuenta de GitHub con permiso solo de gist.")), fld("ghToken", "Token", "password"), el("div", { class: "row" }, B(tr("Sincronizar ahora"), pull, "primary"), st)),
@@ -169,20 +184,25 @@ function viewAjustes() {
 /* ---------- shell ---------- */
 const dot = () => { const d = $("#sync"); d.className = "dot " + sync.state; d.title = sync.msg; };
 function route() {
+  if (fresh) return location.reload();
   const [h, a] = (location.hash || "#hoy").slice(1).split("/");
-  const V = { hoy: viewHoy, tareas: viewTareas, repaso: viewRepaso, avance: viewAvance, ajustes: viewAjustes, tarea: () => viewTarea(a), leccion: () => viewLeccion(a), sonido: () => { const d = DRILLS.find(x => x.id === a); if (!d) return viewTareas(); show(); drill(app, d, () => { location.hash = "#tareas"; }); } };
-  (V[h] || viewHoy)(); const tab = { tarea: "tareas", leccion: "tareas", sonido: "tareas" }[h] || h;
-  document.querySelectorAll("nav a").forEach(n => { n.getAttribute("href") === "#" + tab ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"); });
+  const V = { hoy: viewHoy, tareas: viewTareas, repaso: viewRepaso, avance: viewAvance, ajustes: viewAjustes, tarea: () => viewTarea(a), leccion: () => viewLeccion(a), sonido: () => go("#lab/" + a), rapido: () => boost(a, { BOOST, show, challenge, go }), lab: () => lab(a, { DRILLS, LAB, show, drill, go }) };
+  (V[h] || viewHoy)(); const tab = { tarea: "tareas", leccion: "tareas", sonido: "lab" }[h] || h;
+  document.querySelectorAll("nav a, .gear").forEach(n => { n.getAttribute("href") === "#" + tab ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"); });
 }
 function chrome() {
-  document.documentElement.lang = lang; document.querySelectorAll("nav a").forEach(n => { n.textContent = tr(n.textContent); }); $("nav").setAttribute("aria-label", tr("Principal"));
+  document.documentElement.lang = lang; document.querySelectorAll("nav a, .gear").forEach(n => { const l = tr(n.textContent.trim()); n.replaceChildren(icon(n.hash.slice(1)), el("span", null, l)); }); $("nav").setAttribute("aria-label", tr("Principal"));
   document.querySelectorAll(".lang button").forEach(b => { const on = b.value === lang; b.setAttribute("aria-pressed", on); b.addEventListener("click", () => { if (on) return; $(".sethead") ? toast(tr("Sal de la práctica para cambiar el idioma.")) : setLang(b.value); }); });
 }
 async function boot() {
   chrome();
-  try { [T, CARDS, DRILLS, LESSONS] = await Promise.all(["tasks", "cards", "drills", "lessons"].map(async f => { const r = await fetch("content/" + f + ".json", { cache: "no-cache" }); if (!r.ok) throw new Error(f); return r.json(); })); if (lang === "en") localize({ tasks: T, cards: CARDS, drills: DRILLS, lessons: LESSONS }, await (await fetch("content/en.json", { cache: "no-cache" })).json()); }
+  try { [T, CARDS, DRILLS, LESSONS, LAB, BOOST] = await Promise.all(["tasks", "cards", "drills", "lessons", "lab", "boost"].map(async f => { const r = await fetch("content/" + f + ".json", { cache: "no-cache" }); if (!r.ok) throw new Error(f); return r.json(); })); if (lang === "en") localize({ tasks: T, cards: CARDS, drills: DRILLS, lessons: LESSONS }, await (await fetch("content/en.json", { cache: "no-cache" })).json()); }
   catch (e) { app.replaceChildren(el("p", { class: "box badb" }, tr("No pude cargar el contenido. Revisa la conexión y vuelve a abrir la app."))); return; }
   await loadManifest(); addEventListener("hashchange", route); onSync(dot); route(); startClock(); initSync();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    // A new version takes over by itself: at once if nothing is in progress, or on the next screen.
+    const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!had) return; fresh = true; if (!$(".sethead, .stage, .rec.live, textarea, input:focus")) location.reload(); });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") r.update().catch(() => {}); })).catch(() => {});
+  }
 }
 boot();

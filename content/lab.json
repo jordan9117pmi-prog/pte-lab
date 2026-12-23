@@ -1,0 +1,273 @@
+[
+ {
+  "id": "palabras",
+  "title": [
+   "Palabras del examen",
+   "Exam words"
+  ],
+  "sub": [
+   "El acento en su lugar",
+   "Stress in the right place"
+  ],
+  "tip": [
+   "Las mayúsculas son la sílaba fuerte. Di primero la palabra sola y luego la frase.",
+   "Capitals show the strong syllable. Say the word alone first, then the sentence."
+  ],
+  "items": [
+   {
+    "t": "percentage",
+    "g": "per-CEN-tage",
+    "ex": "The percentage fell slightly."
+   },
+   {
+    "t": "figure",
+    "g": "FIG-yer",
+    "ex": "The figure rose in June."
+   },
+   {
+    "t": "increase",
+    "g": "IN-crease (noun)",
+    "ex": "There was a sharp increase in sales."
+   },
+   {
+    "t": "decrease",
+    "g": "DE-crease (noun)",
+    "ex": "The decrease was small."
+   },
+   {
+    "t": "category",
+    "g": "CAT-e-gory",
+    "ex": "Each category is shown in a different colour."
+   },
+   {
+    "t": "average",
+    "g": "AV-rij",
+    "ex": "The average is about thirty."
+   },
+   {
+    "t": "approximately",
+    "g": "a-PROX-i-mat-ly",
+    "ex": "It takes approximately two hours."
+   },
+   {
+    "t": "overall",
+    "g": "o-ver-ALL",
+    "ex": "Overall, the trend is positive."
+   },
+   {
+    "t": "compared",
+    "g": "com-PAIRD",
+    "ex": "Compared with rail, buses are cheaper."
+   },
+   {
+    "t": "especially",
+    "g": "es-PESH-ly",
+    "ex": "It is popular, especially in summer."
+   },
+   {
+    "t": "environment",
+    "g": "en-VI-ron-ment",
+    "ex": "The plan protects the environment."
+   },
+   {
+    "t": "development",
+    "g": "de-VEL-op-ment",
+    "ex": "New development is limited."
+   },
+   {
+    "t": "temperature",
+    "g": "TEM-pri-cher",
+    "ex": "The temperature drops at night."
+   },
+   {
+    "t": "vegetable",
+    "g": "VEJ-ta-bl",
+    "ex": "Vegetable prices went up."
+   },
+   {
+    "t": "comfortable",
+    "g": "CUMF-ta-bl",
+    "ex": "The seats are comfortable."
+   },
+   {
+    "t": "research",
+    "g": "re-SEARCH",
+    "ex": "The research took five years."
+   },
+   {
+    "t": "analysis",
+    "g": "a-NAL-y-sis",
+    "ex": "The analysis was clear."
+   },
+   {
+    "t": "significant",
+    "g": "sig-NIF-i-cant",
+    "ex": "This is a significant change."
+   },
+   {
+    "t": "hypothesis",
+    "g": "hy-POTH-e-sis",
+    "ex": "They tested the hypothesis."
+   },
+   {
+    "t": "strategy",
+    "g": "STRAT-e-jee",
+    "ex": "The strategy worked well."
+   }
+  ]
+ },
+ {
+  "id": "numeros",
+  "title": [
+   "Números y datos",
+   "Numbers and data"
+  ],
+  "sub": [
+   "Para describir gráficas sin trabarte",
+   "To describe charts without getting stuck"
+  ],
+  "tip": [
+   "En Describe Image casi todo dato es un número. Dilos de corrido, sin parar antes.",
+   "In Describe Image almost every fact is a number. Say them smoothly, with no pause before them."
+  ],
+  "items": [
+   {
+    "t": "thirteen percent",
+    "g": "13%",
+    "n": [
+     "fuerza al final: thir-TEEN",
+     "stress at the end: thir-TEEN"
+    ]
+   },
+   {
+    "t": "thirty percent",
+    "g": "30%",
+    "n": [
+     "fuerza al principio: THIR-ty",
+     "stress at the start: THIR-ty"
+    ]
+   },
+   {
+    "t": "fifteen thousand people",
+    "g": "15,000",
+    "n": [
+     "fif-TEEN",
+     "fif-TEEN"
+    ]
+   },
+   {
+    "t": "fifty thousand people",
+    "g": "50,000",
+    "n": [
+     "FIF-ty",
+     "FIF-ty"
+    ]
+   },
+   {
+    "t": "two point five million",
+    "g": "2.5 million",
+    "n": [
+     "se dice point, no comma",
+     "say point, not comma"
+    ]
+   },
+   {
+    "t": "in twenty fifteen",
+    "g": "in 2015",
+    "n": [
+     "los años van en dos partes",
+     "years are said in two parts"
+    ]
+   },
+   {
+    "t": "from nineteen ninety to two thousand and five",
+    "g": "1990–2005"
+   },
+   {
+    "t": "almost a quarter",
+    "g": "≈ 25%",
+    "n": [
+     "más fácil que el número exacto",
+     "easier than the exact number"
+    ]
+   },
+   {
+    "t": "just over a third",
+    "g": "≈ 34%",
+    "n": [
+     "th con la lengua entre los dientes",
+     "th with the tongue between the teeth"
+    ]
+   },
+   {
+    "t": "three quarters of the total",
+    "g": "75%"
+   },
+   {
+    "t": "twice as many as in winter",
+    "g": "× 2"
+   },
+   {
+    "t": "six degrees Celsius",
+    "g": "6 °C"
+   }
+  ]
+ },
+ {
+  "id": "ritmo",
+  "title": [
+   "Frases unidas",
+   "Linked speech"
+  ],
+  "sub": [
+   "Para sonar fluido",
+   "To sound fluent"
+  ],
+  "tip": [
+   "Une la consonante final con la vocal que sigue y no separes cada palabra. Eso es lo que la fluidez califica.",
+   "Link the final consonant to the next vowel and do not separate every word. That is what fluency scores."
+  ],
+  "items": [
+   {
+    "t": "as a result of this",
+    "g": "a-za-re-ZUL-tof-this"
+   },
+   {
+    "t": "in addition to that",
+    "g": "i-na-DI-shon-to-that"
+   },
+   {
+    "t": "at the end of the year",
+    "g": "at-the-EN-dof-the-year"
+   },
+   {
+    "t": "a lot of people",
+    "g": "a-LO-tof-people"
+   },
+   {
+    "t": "it is about",
+    "g": "i-ti-za-BOUT"
+   },
+   {
+    "t": "one of the reasons is",
+    "g": "WU-nof-the-REA-son-ziz"
+   },
+   {
+    "t": "there is an increase in",
+    "g": "the-ri-za-NIN-crea-sin"
+   },
+   {
+    "t": "most of the information",
+    "g": "MOS-tof-the-in-for-MA-tion"
+   },
+   {
+    "t": "on the other hand",
+    "g": "on-thee-OTH-er-hand"
+   },
+   {
+    "t": "the speaker pointed out that",
+    "g": "the-SPEA-ker-POIN-ti-dout-that"
+   }
+  ]
+ }
+]

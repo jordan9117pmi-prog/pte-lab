@@ -120,8 +120,9 @@ export function read(segs, ref) {
   if (ref) { // line the reading up with the sentence, so skipped words are visible
     const R = norm(ref), A = ws.map(w => norm(w.w)[0] || ""), L = Array.from({ length: R.length + 1 }, () => Array(A.length + 1).fill(0));
     for (let i = R.length - 1; i >= 0; i--) for (let j = A.length - 1; j >= 0; j--) L[i][j] = R[i] === A[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-    out.line = []; let i = 0, j = 0;
-    while (i < R.length) { if (j < A.length && R[i] === A[j]) { out.line.push({ w: R[i], acc: ws[j].acc }); i++; j++; } else if (j < A.length && L[i][j + 1] >= L[i + 1][j]) j++; else { out.line.push({ w: R[i], acc: null }); i++; } }
+    out.line = []; out.extra = Array(R.length + 1).fill(0); let i = 0, j = 0;
+    while (i < R.length) { if (j < A.length && R[i] === A[j]) { out.line.push({ w: R[i], acc: ws[j].acc, start: ws[j].start, end: ws[j].end }); i++; j++; } else if (j < A.length && L[i][j + 1] >= L[i + 1][j]) { out.extra[i]++; j++; } else { out.line.push({ w: R[i], acc: null }); i++; } }
+    out.extra[R.length] += A.length - j;
   }
   return out;
 }

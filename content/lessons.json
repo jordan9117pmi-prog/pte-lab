@@ -86,6 +86,25 @@
   ]
  },
  {
+  "id": "l-ra",
+  "w": 1,
+  "type": "ra",
+  "title": "Read Aloud: cuida el flow",
+  "min": 6,
+  "body": [
+   "Suma solo a Speaking. Tienes de 30 a 40 segundos para preparar un texto de hasta 60 palabras.",
+   "#Mientras te preparas",
+   "*Marca las pausas en los puntos y las comas.",
+   "*Busca 1 o 2 palabras que te enredarían y decide ya: decirlas en un intento o saltarlas.",
+   "*Mira las palabras que terminan en **-ed** y **-s**.",
+   "#Mientras lees",
+   "*Lee por grupos de palabras, no palabra por palabra.",
+   "*Si te equivocas, sigue. No repitas.",
+   "#Cuánto cuesta saltar",
+   "Cada palabra omitida, cambiada o agregada es un error de contenido. Por eso saltar solo compensa cuando la alternativa es frenarte. Máximo 2 por texto."
+  ]
+ },
+ {
   "id": "l-fib",
   "w": 2,
   "type": "fibd",

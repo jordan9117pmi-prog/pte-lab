@@ -42,6 +42,14 @@ jobs:
           git add audio
           if git diff --cached --quiet; then echo "No new audio"; else git commit -m "Add generated audio [skip ci]" && git push; fi
 
+      # Browsers keep old files for some minutes. A new address per publish stops new pages from mixing with old styles or code.
+      - name: Stamp this version on the files
+        run: |
+          V=$(git rev-parse --short HEAD)
+          sed -i -E "s#\"(\./[a-z0-9]+\.js)\"#\"\1?v=$V\"#g" js/*.js
+          sed -i -E "s#(css/app\.css|js/app\.js)#\1?v=$V#g" index.html
+          sed -i "s/ptelab-dev/ptelab-$V/" sw.js
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

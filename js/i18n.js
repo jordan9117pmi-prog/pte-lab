@@ -7,6 +7,8 @@ export function tr(s, ...v) {
   const key = Array.isArray(s) ? s.join("{}") : s, out = lang === "en" ? EN[key] ?? key : key;
   let i = 0; return Array.isArray(s) ? out.replace(/\{\}/g, () => v[i++]) : out;
 }
+// Picks one side of a [Spanish, English] pair from content/boost.json and content/lab.json.
+export const two = p => Array.isArray(p) ? p[lang === "en" ? 1 : 0] : p;
 export function setLang(l) { S.lang = l; saveSettings(); location.reload(); }
 
 // English versions of our own Spanish content. Ids match the content files.

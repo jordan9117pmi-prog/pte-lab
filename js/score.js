@@ -56,4 +56,21 @@ export function delivery(ws) {
   for (let i = 1; i < ws.length; i++) if (ws[i].start - ws[i - 1].end > 0.8) pauses++;
   return { wpm: span > 1 ? Math.round(ws.length / span * 60) : 0, pauses };
 }
+// Read Aloud text: "*hard* reduc{ed} cost{s}." to tokens for the screen.
+export function parseAloud(t) {
+  return t.trim().split(/\s+/).map(x => { const hard = x.includes("*"), y = x.replace(/\*/g, ""), m = /\{([^}]+)\}/.exec(y); return { w: y.replace(/[{}]/g, ""), hard, end: m ? m[1] : "", at: m ? m.index : 0 }; });
+}
+// Compares a reading with the text. line: one entry per word (acc null when it was not heard); extra[i]: words added before word i.
+// A changed word is one error, not two. A stall is a gap over 0.6 s that is not at punctuation.
+export function flow(toks, line, extra = []) {
+  let errors = 0, om = 0, ins = 0, prev = -1; const omitted = [], stalls = [];
+  for (let i = 0; i <= toks.length; i++) {
+    ins += extra[i] || 0; const w = line[i];
+    if (i < toks.length && (!w || w.acc == null)) { om++; omitted.push(i); continue; }
+    errors += Math.max(om, ins); om = ins = 0; if (i === toks.length) break;
+    if (prev >= 0) { const gap = w.start - line[prev].end, soft = toks.slice(prev, i).some(k => /[.,;:]$/.test(k.w)); if (gap > (soft ? 1.2 : .6)) stalls.push({ i: i - prev > 1 ? prev + 1 : i, gap }); }
+    prev = i;
+  }
+  return { errors, omitted, stalls, extra: extra.reduce((a, b) => a + (b || 0), 0) };
+}
 export const pct = (a, b) => b ? Math.round(a / b * 100) : 0;

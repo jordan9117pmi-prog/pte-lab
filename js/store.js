@@ -4,26 +4,26 @@ const PK = "ptelab.progress.v1", SK = "ptelab.settings.v1"; // own names: Englis
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
 const rid = () => Math.random().toString(36).slice(2, 9);
 
-export const S = Object.assign({ azureKey: "", region: "australiaeast", ghToken: "", gistId: "", aoaiEndpoint: "", aoaiKey: "", aoaiDeploy: "", micCap: 6, aiCap: 600, exam: false, theme: "auto", dev: "" }, read(SK, {}));
+export const S = Object.assign({ azureKey: "", region: "australiaeast", ghToken: "", gistId: "", aoaiEndpoint: "", aoaiKey: "", aoaiDeploy: "", micCap: 6, aiCap: 600, exam: false, fun: true, sound: true, theme: "auto", dev: "" }, read(SK, {}));
 if (!S.dev) { S.dev = rid(); }
 export function saveSettings() { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (e) {} }
 saveSettings();
 
 export const MIN = { l: 47, r: 48, w: 51, s: 54 };
-const blank = () => ({ v: 1, epoch: 0, updated: 0, start: "", startAt: 0, time: {}, srs: {}, weak: {}, hist: {}, voice: [], done: {}, lessons: {}, official: {}, gen: {}, use: {} });
+const blank = () => ({ v: 1, epoch: 0, updated: 0, start: "", startAt: 0, time: {}, srs: {}, weak: {}, hist: {}, voice: [], done: {}, lessons: {}, official: {}, gen: {}, use: {}, me: { name: "", at: 0 } });
 export let P = Object.assign(blank(), read(PK, {}));
 const subs = new Set(); export const onSave = f => subs.add(f);
 export function save(silent) { P.updated = Date.now(); try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} if (!silent) subs.forEach(f => f()); }
 export function replaceP(n) { P = Object.assign(blank(), n); save(true); }
 
 // Start again from zero. Monthly paid use and official scores stay. The new epoch makes this copy win over older ones on other devices.
-export function resetProgress() { const { use, official, epoch } = P; replaceP({ use, official, epoch: Math.max(Date.now(), (epoch || 0) + 1) }); save(); }
+export function resetProgress() { const { use, official, me, epoch } = P; replaceP({ use, official, me, epoch: Math.max(Date.now(), (epoch || 0) + 1) }); save(); }
 
 const union = (a = [], b = [], cap = 250) => { const m = new Map(); for (const x of [...a, ...b]) m.set(x.at + "|" + (x.id || ""), x); return [...m.values()].sort((x, y) => x.at - y.at).slice(-cap); };
 export function merge(a, b) {
   const o = blank(); a = Object.assign(blank(), a); b = Object.assign(blank(), b);
-  if (a.epoch !== b.epoch) { const [n, old] = a.epoch > b.epoch ? [a, b] : [b, a]; return merge(n, { epoch: n.epoch, use: old.use, official: old.official }); }
-  o.epoch = a.epoch;
+  if (a.epoch !== b.epoch) { const [n, old] = a.epoch > b.epoch ? [a, b] : [b, a]; return merge(n, { epoch: n.epoch, use: old.use, official: old.official, me: old.me }); }
+  o.epoch = a.epoch; o.me = (b.me.at || 0) > (a.me.at || 0) ? b.me : a.me;
   const keys = f => new Set([...Object.keys(a[f]), ...Object.keys(b[f])]);
   for (const f of ["srs", "weak", "official"]) for (const k of keys(f)) { const x = a[f][k], y = b[f][k]; o[f][k] = !x ? y : !y ? x : (y.at || 0) > (x.at || 0) ? y : x; }
   for (const k of keys("hist")) o.hist[k] = union(a.hist[k], b.hist[k]);
@@ -45,6 +45,10 @@ export function startClock(cb) {
   setInterval(() => { if (document.visibilityState !== "visible" || Date.now() - act > 180000) return; const t = P.time[todayKey()] || (P.time[todayKey()] = {}); t[S.dev] = (t[S.dev] || 0) + 15; save(++n % 8 !== 0); cb && cb(); }, 15000);
 }
 export const secOn = k => sum(P.time[k]);
+
+// Days in a row with at least 10 minutes. Today only adds; it never breaks the count.
+export function streak() { let n = secOn(todayKey()) >= 600 ? 1 : 0; for (let i = 1; secOn(addDays(todayKey(), -i)) >= 600; i++) n++; return n; }
+export function setName(name) { P.me = { name: name.trim().slice(0, 40), at: Date.now() }; save(); }
 
 /* paid use this month, all devices */
 const ym = () => todayKey().slice(0, 7);

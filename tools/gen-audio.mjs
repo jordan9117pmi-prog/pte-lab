@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { voiceName, plain, audioId } from "../js/util.js";
-import { parseHIW } from "../js/score.js";
+import { parseHIW, parseAloud } from "../js/score.js";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), adir = join(ROOT, "audio"), DRY = process.argv.includes("--dry");
 const get = f => JSON.parse(readFileSync(join(ROOT, "content", f), "utf8"));
 const lines = new Map(), add = (t, v = "au") => lines.set(audioId(t, v), { t: plain(t), v });
@@ -13,6 +13,9 @@ T.wfd.forEach(x => add(x.t, x.v)); T.rl.forEach(x => add(x.t, x.v)); T.hiw.forEa
 T.sgd.forEach(x => x.turns.forEach(u => add(u.t, u.v)));
 get("cards.json").forEach(c => add(c.ex.replace(/[\[\]]/g, "")));
 get("drills.json").forEach(d => { d.pairs.forEach(p => p.forEach(w => add(w))); d.lines.forEach(l => add(l)); });
+get("lab.json").forEach(s => s.items.forEach(x => { add(x.t); if (x.ex) add(x.ex); }));
+const B = get("boost.json"); B.frames.forEach(f => add(f.ex.replace(/\s*\|\s*/g, " "))); B.spell.forEach(w => add(w));
+const said = t => parseAloud(t).map(k => k.w); [...T.ra, ...B.flow].forEach(x => { add(said(x.t).join(" ")); parseAloud(x.t).filter(k => k.hard || k.end).forEach(k => add(k.w.replace(/[.,;:]/g, ""))); });
 if (!existsSync(adir)) mkdirSync(adir);
 const todo = [...lines].filter(([id]) => !existsSync(join(adir, id + ".mp3")));
 console.log(`Lines ${lines.size}, to generate ${todo.length}, characters ${todo.reduce((a, [, x]) => a + x.t.length, 0)}`);

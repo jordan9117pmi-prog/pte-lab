@@ -1,0 +1,526 @@
+{
+ "wins": [
+  {
+   "id": "form",
+   "type": "swt",
+   "t": [
+    "Asegura el punto de forma",
+    "Lock in the form point"
+   ],
+   "do": [
+    "Una sola oración, de 5 a 75 palabras, con un punto al final. Cuéntalas antes de enviar.",
+    "One single sentence of 5 to 75 words, with one full stop at the end. Count them before you submit."
+   ],
+   "why": [
+    "Si la forma vale 0, toda la respuesta vale 0, aunque el inglés sea bueno.",
+    "If form is 0, the whole answer is 0, even with good English."
+   ]
+  },
+  {
+   "id": "swtshort",
+   "type": "swt",
+   "t": [
+    "Escribe corto y correcto",
+    "Write short and correct"
+   ],
+   "do": [
+    "Apunta a 25–45 palabras: dos o tres ideas unidas con although, which o so.",
+    "Aim for 25–45 words: two or three ideas joined with although, which or so."
+   ],
+   "why": [
+    "Contenido vale 4, gramática 2 y vocabulario 2. Una oración más corta tiene menos errores.",
+    "Content is worth 4, grammar 2 and vocabulary 2. A shorter sentence has fewer mistakes."
+   ]
+  },
+  {
+   "id": "fib2",
+   "type": "fibd",
+   "t": [
+    "Mira la palabra que sigue al hueco",
+    "Look at the word after the gap"
+   ],
+   "do": [
+    "Antes de pensar en el significado, revisa la preposición o el sustantivo de al lado: depend on, rich in, play a role.",
+    "Before you think about meaning, check the preposition or noun next to it: depend on, rich in, play a role."
+   ],
+   "why": [
+    "Cada hueco correcto suma 1 punto, y muchos se resuelven con la combinación de palabras.",
+    "Each correct gap adds 1 point, and many are solved by the word combination."
+   ]
+  },
+  {
+   "id": "noempty",
+   "type": "fibw",
+   "t": [
+    "Nunca dejes un hueco vacío",
+    "Never leave a gap empty"
+   ],
+   "do": [
+    "Si faltan 15 segundos, llena todo con lo que quede.",
+    "If you have 15 seconds left, fill every gap with what remains."
+   ],
+   "why": [
+    "En los dos tipos de Fill in the Blanks de Reading no se resta por fallar.",
+    "In both Reading Fill in the Blanks types you do not lose points for a wrong answer."
+   ]
+  },
+  {
+   "id": "dikeep",
+   "type": "di",
+   "t": [
+    "No pares y no te corrijas",
+    "Do not stop and do not correct yourself"
+   ],
+   "do": [
+    "Si te equivocas, sigue. Habla de 30 a 38 segundos con frases cortas.",
+    "If you make a mistake, carry on. Speak for 30 to 38 seconds in short sentences."
+   ],
+   "why": [
+    "Fluidez vale 5 y pronunciación 5. Cada pausa, repetición o corrección baja la fluidez.",
+    "Fluency is worth 5 and pronunciation 5. Each pause, repetition or correction lowers fluency."
+   ]
+  },
+  {
+   "id": "difacts",
+   "type": "di",
+   "t": [
+    "Di cuatro datos reales de la imagen",
+    "Say four real facts from the image"
+   ],
+   "do": [
+    "Tema, valor más alto, valor más bajo y una comparación. Con eso ya hay contenido.",
+    "Topic, highest value, lowest value and one comparison. That already gives you content."
+   ],
+   "why": [
+    "Si el contenido vale 0, no se califican fluidez ni pronunciación.",
+    "If content is 0, fluency and pronunciation are not scored."
+   ]
+  },
+  {
+   "id": "hiwsure",
+   "type": "hiw",
+   "t": [
+    "Marca solo cuando estés seguro",
+    "Click only when you are sure"
+   ],
+   "do": [
+    "Sigue el audio con el cursor. Si te perdiste, espera la siguiente oración.",
+    "Follow the audio with the cursor. If you get lost, wait for the next sentence."
+   ],
+   "why": [
+    "Cada palabra bien marcada suma 1 y cada error resta 1.",
+    "Each right word adds 1 and each mistake takes 1 away."
+   ]
+  },
+  {
+   "id": "wfdall",
+   "type": "wfd",
+   "t": [
+    "Escribe todas las palabras que oíste",
+    "Write every word you heard"
+   ],
+   "do": [
+    "Aunque falte la mitad, escribe lo que recuerdes. Después revisa las -s, las -ed y los artículos.",
+    "Even if half is missing, write what you remember. Then check every -s, -ed and article."
+   ],
+   "why": [
+    "Cada palabra bien escrita vale 1 punto, y cuenta para Listening y para Writing.",
+    "Each correctly spelled word is worth 1 point, and it counts for Listening and Writing."
+   ]
+  },
+  {
+   "id": "rlthree",
+   "type": "rl",
+   "t": [
+    "Tres ideas bastan",
+    "Three ideas are enough"
+   ],
+   "do": [
+    "Tema, dos ideas y conclusión. Usa tus notas para hacer frases, no para leer una lista.",
+    "Topic, two ideas and a conclusion. Turn your notes into sentences, do not read a list."
+   ],
+   "why": [
+    "El contenido se califica por ideas conectadas; las palabras sueltas dan muy poco.",
+    "Content rewards connected ideas; single words give very little."
+   ]
+  },
+  {
+   "id": "sgdwho",
+   "type": "sgd",
+   "t": [
+    "Una idea por persona",
+    "One idea per person"
+   ],
+   "do": [
+    "En tus notas haz tres columnas. Di quién apoya, quién no y cómo termina.",
+    "Make three columns in your notes. Say who supports it, who does not and how it ends."
+   ],
+   "why": [
+    "Es la tarea con más peso en Listening, y también suma en Speaking.",
+    "It is the task with the most weight in Listening, and it also counts for Speaking."
+   ]
+  },
+  {
+   "id": "essay",
+   "type": "",
+   "name": "Write Essay",
+   "t": [
+    "En el ensayo, cuida la cantidad",
+    "In the essay, watch the length"
+   ],
+   "do": [
+    "Escribe entre 200 y 300 palabras. Menos de 120 anula el ensayo.",
+    "Write between 200 and 300 words. Under 120 cancels the essay."
+   ],
+   "why": [
+    "Ese rango da los 2 puntos de forma. La app practicará esta tarea más adelante.",
+    "That range gives the 2 form points. The app will practise this task later."
+   ]
+  },
+  {
+   "id": "sst",
+   "type": "",
+   "name": "Summarize Spoken Text",
+   "t": [
+    "Resumen de audio: 50 a 70 palabras",
+    "Audio summary: 50 to 70 words"
+   ],
+   "do": [
+    "Con menos de 40 o más de 100 palabras la forma vale 0.",
+    "With fewer than 40 or more than 100 words, form is 0."
+   ],
+   "why": [
+    "Ese rango da los 2 puntos de forma, solo por contar.",
+    "That range gives the 2 form points, just for counting."
+   ]
+  },
+  {
+   "id": "mcma",
+   "type": "",
+   "name": "Multiple Choice, Multiple Answers",
+   "t": [
+    "Varias respuestas: no adivines todas",
+    "Several answers: do not guess them all"
+   ],
+   "do": [
+    "Marca solo las opciones de las que estés seguro.",
+    "Choose only the options you are sure of."
+   ],
+   "why": [
+    "Junto con Highlight Incorrect Words, son las tareas donde un error resta puntos.",
+    "Together with Highlight Incorrect Words, these are the tasks where a mistake takes points away."
+   ]
+  },
+  {
+   "id": "raskip",
+   "type": "ra",
+   "t": [
+    "No te frenes por una palabra",
+    "Do not stop for one word"
+   ],
+   "do": [
+    "En la preparación busca 1 o 2 palabras que te enredarían. Dilas como te salgan en un intento, o sáltalas, y sigue sin pausa.",
+    "While you prepare, find 1 or 2 words that would trip you. Say them as best you can in one try, or skip them, and go on with no pause."
+   ],
+   "why": [
+    "Una palabra omitida es 1 error de contenido. Parar y repetir baja la fluidez, que vale 5, y suma más errores.",
+    "A skipped word is 1 content error. Stopping and repeating lowers fluency, worth 5, and adds more errors."
+   ]
+  },
+  {
+   "id": "raend",
+   "type": "ra",
+   "t": [
+    "Que se oigan la -ed y la -s",
+    "Make -ed and -s heard"
+   ],
+   "do": [
+    "Repasa el texto y marca en tu mente las palabras que terminan en -ed y -s. Únelas con la palabra que sigue.",
+    "Look over the text and mark in your mind the words that end in -ed and -s. Link them to the next word."
+   ],
+   "why": [
+    "Omitir consonantes baja la pronunciación, y vale 5 puntos en cada tarea hablada.",
+    "Dropping consonants lowers pronunciation, worth 5 points in every spoken task."
+   ]
+  }
+ ],
+ "frames": [
+  {
+   "id": "di1",
+   "type": "di",
+   "use": [
+    "Para empezar: qué es y de qué trata",
+    "To start: what it is and what it is about"
+   ],
+   "f": "This [chart] compares [topic] in [places or groups].",
+   "ex": "This chart compares | coffee sales | in four cities.",
+   "alt": [
+    "This graph shows how [topic] changed between [year] and [year].",
+    "This process shows how [product] is made."
+   ]
+  },
+  {
+   "id": "di2",
+   "type": "di",
+   "use": [
+    "El dato más alto y el más bajo",
+    "The highest and lowest value"
+   ],
+   "f": "The highest figure is [item], at [number], while the lowest is [item], at [number].",
+   "ex": "The highest figure | is summer, | at forty percent, | while the lowest | is winter.",
+   "alt": [
+    "[Item] is well ahead, with [number]."
+   ]
+  },
+  {
+   "id": "di3",
+   "type": "di",
+   "use": [
+    "Una comparación",
+    "One comparison"
+   ],
+   "f": "[Item A] is about twice as high as [item B].",
+   "ex": "Rail travel | is about twice | as high as | bus travel.",
+   "alt": [
+    "There is only a small gap between [A] and [B]."
+   ]
+  },
+  {
+   "id": "di4",
+   "type": "di",
+   "use": [
+    "Para cerrar",
+    "To close"
+   ],
+   "f": "Overall, [topic] seems to depend on [reason you can see].",
+   "ex": "Overall, | cycling seems | to depend on | the season.",
+   "alt": [
+    "Overall, the clearest change is in [item]."
+   ]
+  },
+  {
+   "id": "swt1",
+   "type": "swt",
+   "use": [
+    "Idea principal con problema",
+    "Main idea with a problem"
+   ],
+   "f": "Although [problem], [main idea], which [effect].",
+   "ex": "Although | trees need care, | they cool the streets, | which helps | older people."
+  },
+  {
+   "id": "swt2",
+   "type": "swt",
+   "use": [
+    "Causa, resultado y consecuencia",
+    "Cause, result and consequence"
+   ],
+   "f": "Because [cause], [result], so [what people do now].",
+   "ex": "Because | water is scarce, | farmers have changed crops, | so prices | are rising."
+  },
+  {
+   "id": "swt3",
+   "type": "swt",
+   "use": [
+    "Dos ideas y un límite",
+    "Two ideas and a limit"
+   ],
+   "f": "[Topic] not only [benefit 1] but also [benefit 2], although [limit].",
+   "ex": "Timber not only | saves time | but also stores carbon, | although it is | expensive."
+  },
+  {
+   "id": "rl1",
+   "type": "rl",
+   "use": [
+    "Para empezar",
+    "To start"
+   ],
+   "f": "The speaker talked about [topic] and explained [main point].",
+   "ex": "The speaker | talked about | green belts | and explained | their effects.",
+   "alt": [
+    "The lecture was about [topic], in particular [detail]."
+   ]
+  },
+  {
+   "id": "rl2",
+   "type": "rl",
+   "use": [
+    "Unir dos ideas",
+    "Join two ideas"
+   ],
+   "f": "One reason is that [idea 1]. As a result, [idea 2].",
+   "ex": "One reason | is that land | is limited. | As a result, | prices rise.",
+   "alt": [
+    "[Idea 1]. However, [idea 2]."
+   ]
+  },
+  {
+   "id": "rl3",
+   "type": "rl",
+   "use": [
+    "La conclusión del profesor",
+    "The speaker's conclusion"
+   ],
+   "f": "In the end, the speaker suggested that [conclusion].",
+   "ex": "In the end, | the speaker suggested | that cities need | a flexible plan."
+  },
+  {
+   "id": "sgd1",
+   "type": "sgd",
+   "use": [
+    "El tema",
+    "The topic"
+   ],
+   "f": "Three people were discussing whether [question].",
+   "ex": "Three people | were discussing | whether to ban | phones in the library.",
+   "alt": [
+    "The discussion was about how to [solve something]."
+   ]
+  },
+  {
+   "id": "sgd2",
+   "type": "sgd",
+   "use": [
+    "Una postura con su motivo",
+    "A position with its reason"
+   ],
+   "f": "[Name] supported the idea because [reason].",
+   "ex": "Mia supported | the idea | because the noise | was distracting.",
+   "alt": [
+    "[Name] was against it because [reason].",
+    "[Name] was somewhere in the middle."
+   ]
+  },
+  {
+   "id": "sgd3",
+   "type": "sgd",
+   "use": [
+    "El contraste",
+    "The contrast"
+   ],
+   "f": "[Name], on the other hand, pointed out that [problem].",
+   "ex": "Daniel, | on the other hand, | pointed out that | a ban is too strong."
+  },
+  {
+   "id": "sgd4",
+   "type": "sgd",
+   "use": [
+    "El final",
+    "The ending"
+   ],
+   "f": "By the end, they agreed to [decision].",
+   "ex": "By the end, | they agreed to | try quiet zones | for one month.",
+   "alt": [
+    "They did not agree, but [name] was willing to [compromise]."
+   ]
+  }
+ ],
+ "spell": [
+  "accommodation",
+  "environment",
+  "government",
+  "necessary",
+  "beginning",
+  "definitely",
+  "separate",
+  "receive",
+  "believe",
+  "research",
+  "library",
+  "knowledge",
+  "develop",
+  "successful",
+  "professor",
+  "assignment",
+  "temperature",
+  "industry",
+  "technology",
+  "increase",
+  "through",
+  "although",
+  "their",
+  "available",
+  "different",
+  "society",
+  "economic",
+  "experiment",
+  "opportunity",
+  "recommend",
+  "analysis",
+  "physical",
+  "architecture",
+  "language",
+  "literature",
+  "statistics",
+  "questionnaire",
+  "attendance",
+  "schedule",
+  "laboratory"
+ ],
+ "flow": [
+  {
+   "id": "fl1",
+   "v": "au",
+   "t": "The study look{ed} at *entrepreneurs* in small town{s}.",
+   "hard": {
+    "entrepreneurs": "on-tre-pre-NURZ"
+   }
+  },
+  {
+   "id": "fl2",
+   "v": "au",
+   "t": "Doctor{s} use *anaesthetics* before most operation{s}.",
+   "hard": {
+    "anaesthetics": "an-es-THET-ics"
+   }
+  },
+  {
+   "id": "fl3",
+   "v": "au",
+   "t": "The museum open{ed} an *archaeological* exhibition last year.",
+   "hard": {
+    "archaeological": "ar-kee-o-LOJ-i-cal"
+   }
+  },
+  {
+   "id": "fl4",
+   "v": "au",
+   "t": "The company improv{ed} its *infrastructure* and hir{ed} more staff.",
+   "hard": {
+    "infrastructure": "IN-fra-struc-cher"
+   }
+  },
+  {
+   "id": "fl5",
+   "v": "au",
+   "t": "Farmer{s} notic{ed} a *disproportionate* increase in cost{s}.",
+   "hard": {
+    "disproportionate": "dis-pro-POR-shon-at"
+   }
+  },
+  {
+   "id": "fl6",
+   "v": "au",
+   "t": "The result{s} were *unequivocal* and surpris{ed} everyone.",
+   "hard": {
+    "unequivocal": "un-e-KWIV-o-cal"
+   }
+  },
+  {
+   "id": "fl7",
+   "v": "au",
+   "t": "These plant{s} grow in *Mediterranean* climate{s}.",
+   "hard": {
+    "mediterranean": "med-i-ter-AY-nee-an"
+   }
+  },
+  {
+   "id": "fl8",
+   "v": "au",
+   "t": "The report explain{ed} the *characteristics* of each material.",
+   "hard": {
+    "characteristics": "kar-ak-ter-IS-tics"
+   }
+  }
+ ]
+}
