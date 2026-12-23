@@ -40,8 +40,8 @@
     "Look at the word after the gap"
    ],
    "do": [
-    "Antes de pensar en el significado, revisa la preposición o el sustantivo de al lado: depend on, rich in, play a role.",
-    "Before you think about meaning, check the preposition or noun next to it: depend on, rich in, play a role."
+    "Antes de pensar en el significado, mira qué hay al lado: una preposición pide -ing, un artículo pide sustantivo, depend pide on.",
+    "Before you think about meaning, look at what is next to it: a preposition needs -ing, an article needs a noun, depend needs on."
    ],
    "why": [
     "Cada hueco correcto suma 1 punto, y muchos se resuelven con la combinación de palabras.",
@@ -84,16 +84,16 @@
    "id": "hiwsure",
    "type": "hiw",
    "t": [
-    "Marca solo cuando estés seguro",
-    "Click only when you are sure"
+    "Sonó distinto: toca y sigue",
+    "It sounded different: click and go on"
    ],
    "do": [
-    "Sigue el audio con el cursor. Si te perdiste, espera la siguiente oración.",
-    "Follow the audio with the cursor. If you get lost, wait for the next sentence."
+    "Lleva el mouse al ritmo de la voz. Si una palabra no sonó como está escrita, tócala enseguida y sigue. No trates de entender el texto.",
+    "Move the mouse at the speed of the voice. If a word did not sound as it is written, click it at once and go on. Do not try to understand the text."
    ],
    "why": [
-    "Cada palabra bien marcada suma 1 y cada error resta 1.",
-    "Each right word adds 1 and each mistake takes 1 away."
+    "Cada acierto suma 1 y cada error resta 1. Toca lo que sonó distinto, no lo que te parece raro.",
+    "Each hit adds 1 and each mistake takes 1 away. Click what sounded different, not what looks strange."
    ]
   },
   {
@@ -158,40 +158,6 @@
    "why": [
     "Saber qué oración sigue ahorra tiempo. Ese rango de palabras da los 2 puntos de forma.",
     "Knowing which sentence comes next saves time. That word range gives the 2 form points."
-   ]
-  },
-  {
-   "id": "sst",
-   "type": "",
-   "name": "Summarize Spoken Text",
-   "t": [
-    "Resumen de audio: 50 a 70 palabras",
-    "Audio summary: 50 to 70 words"
-   ],
-   "do": [
-    "Con menos de 40 o más de 100 palabras la forma vale 0.",
-    "With fewer than 40 or more than 100 words, form is 0."
-   ],
-   "why": [
-    "Ese rango da los 2 puntos de forma, solo por contar.",
-    "That range gives the 2 form points, just for counting."
-   ]
-  },
-  {
-   "id": "mcma",
-   "type": "",
-   "name": "Multiple Choice, Multiple Answers",
-   "t": [
-    "Varias respuestas: no adivines todas",
-    "Several answers: do not guess them all"
-   ],
-   "do": [
-    "Marca solo las opciones de las que estés seguro.",
-    "Choose only the options you are sure of."
-   ],
-   "why": [
-    "Junto con Highlight Incorrect Words, son las tareas donde un error resta puntos.",
-    "Together with Highlight Incorrect Words, these are the tasks where a mistake takes points away."
    ]
   },
   {
@@ -339,20 +305,51 @@
    ]
   },
   {
-   "id": "asq",
-   "type": "",
-   "name": "Answer Short Question",
+   "id": "wfdvar",
+   "type": "wfd",
    "t": [
-    "No gastes energía aquí",
-    "Do not spend energy here"
+    "¿Dudas? Escribe las variantes",
+    "Not sure? Write the variants"
    ],
    "do": [
-    "Si la sabes, di una o dos palabras. Si no, di lo primero que se te ocurra o nada, y pasa a la siguiente.",
-    "If you know it, say one or two words. If not, say the first thing you can think of or nothing, and go to the next one."
+    "Si no sabes si era talk, talks o talked, escribe las tres, una al lado de la otra y en su lugar de la oración. Igual con dos formas de escribirla.",
+    "If you do not know whether it was talk, talks or talked, write all three, side by side and in their place in the sentence. Do the same with two spellings."
    ],
    "why": [
-    "Vale 1 punto por pregunta, no resta por fallar y solo suma a Listening.",
-    "It is worth 1 point per question, a wrong answer takes nothing away and it only counts for Listening."
+    "La guía suma 1 por cada palabra correcta y no menciona resta por palabras de más. Es un truco, no una regla confirmada por Pearson. Mantén el orden: Pearson sí lo pide.",
+    "The guide adds 1 for each correct word and does not mention losing points for extra ones. It is a trick, not a rule confirmed by Pearson. Keep the order: Pearson does ask for it."
+   ]
+  },
+  {
+   "id": "sst3",
+   "type": "sst",
+   "t": [
+    "Tres oraciones: inicio, mitad y final",
+    "Three sentences: start, middle and end"
+   ],
+   "do": [
+    "Una oración al principio, dos palabras, otra a la mitad, dos palabras y una al final. Después únelas hasta llegar a 50 a 70 palabras.",
+    "One sentence at the start, two words, one in the middle, two words and one at the end. Then join them until you reach 50 to 70 words."
+   ],
+   "why": [
+    "Ese rango da los 2 puntos de forma. Con menos de 40 o más de 100, toda la respuesta puede quedar en 0.",
+    "That range gives the 2 form points. Under 40 or over 100, the whole answer can end up at 0."
+   ]
+  },
+  {
+   "id": "rofirst",
+   "type": "ro",
+   "t": [
+    "Busca la que puede ir sola",
+    "Find the one that can stand alone"
+   ],
+   "do": [
+    "La primera presenta el tema y no empieza con this, they, however ni also. Después sigue la palabra que conecta cada frase con la anterior.",
+    "The first one introduces the topic and does not start with this, they, however or also. Then follow the word that connects each sentence to the one before."
+   ],
+   "why": [
+    "Se gana 1 punto por cada par seguido correcto. Aunque no aciertes todo, dos frases bien unidas suman.",
+    "You get 1 point for each correct pair in a row. Even if not all is right, two well joined sentences count."
    ]
   }
  ],
@@ -706,6 +703,455 @@
    "hard": {
     "characteristics": "kar-ak-ter-IS-tics"
    }
+  }
+ ],
+ "tricks": [
+  {
+   "id": "ing",
+   "t": [
+    "Preposición + verbo en -ing",
+    "Preposition + -ing verb"
+   ],
+   "do": [
+    "Después de in, on, at, of, for, by, without, before y after, el verbo va con -ing. Descarta los demás.",
+    "After in, on, at, of, for, by, without, before and after, the verb takes -ing. Rule out the others."
+   ],
+   "q": [
+    {
+     "s": "He left without ___ goodbye.",
+     "o": [
+      "saying",
+      "say",
+      "said",
+      "says"
+     ]
+    },
+    {
+     "s": "The machine is used for ___ wood.",
+     "o": [
+      "cutting",
+      "cut",
+      "cuts",
+      "to cut"
+     ]
+    },
+    {
+     "s": "She is interested in ___ abroad.",
+     "o": [
+      "studying",
+      "study",
+      "studied",
+      "studies"
+     ]
+    },
+    {
+     "s": "After ___ the report, he sent it to his boss.",
+     "o": [
+      "finishing",
+      "finish",
+      "finished",
+      "finishes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "modal",
+   "t": [
+    "can, must, should + verbo base",
+    "can, must, should + base verb"
+   ],
+   "do": [
+    "Después de can, could, will, must, should, may y might, el verbo va sin to, sin -s y sin -ed.",
+    "After can, could, will, must, should, may and might, the verb has no to, no -s and no -ed."
+   ],
+   "q": [
+    {
+     "s": "The plan could ___ a lot of time.",
+     "o": [
+      "save",
+      "saves",
+      "saved",
+      "saving"
+     ]
+    },
+    {
+     "s": "Students must ___ their work by Friday.",
+     "o": [
+      "submit",
+      "submits",
+      "submitted",
+      "submitting"
+     ]
+    },
+    {
+     "s": "Noise may ___ sleep.",
+     "o": [
+      "affect",
+      "affects",
+      "affecting",
+      "affected"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "have",
+   "t": [
+    "have, has, had + participio",
+    "have, has, had + past participle"
+   ],
+   "do": [
+    "Después de have, has o had va el participio: gone, taken, written, increased.",
+    "After have, has or had comes the past participle: gone, taken, written, increased."
+   ],
+   "q": [
+    {
+     "s": "Prices have ___ since May.",
+     "o": [
+      "risen",
+      "rose",
+      "rise",
+      "rising"
+     ]
+    },
+    {
+     "s": "She has ___ three books.",
+     "o": [
+      "written",
+      "wrote",
+      "write",
+      "writing"
+     ]
+    },
+    {
+     "s": "The team had ___ the test before.",
+     "o": [
+      "taken",
+      "took",
+      "take",
+      "taking"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "art",
+   "t": [
+    "a, an, the + sustantivo",
+    "a, an, the + noun"
+   ],
+   "do": [
+    "Después de a, an, the o de un adjetivo suele ir un sustantivo. Mira la terminación: -tion, -ment, -ness, -ity.",
+    "After a, an, the or an adjective there is usually a noun. Look at the ending: -tion, -ment, -ness, -ity."
+   ],
+   "q": [
+    {
+     "s": "They made an important ___.",
+     "o": [
+      "discovery",
+      "discover",
+      "discovered",
+      "discoverable"
+     ]
+    },
+    {
+     "s": "The ___ of the bridge took two years.",
+     "o": [
+      "construction",
+      "construct",
+      "constructed",
+      "constructive"
+     ]
+    },
+    {
+     "s": "There was a clear ___ in his health.",
+     "o": [
+      "improvement",
+      "improve",
+      "improved",
+      "improving"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adv",
+   "t": [
+    "Adverbio en -ly junto al verbo",
+    "-ly adverb next to a verb"
+   ],
+   "do": [
+    "Si la palabra describe la acción, va con -ly. Si describe una cosa, va sin -ly.",
+    "If the word describes the action, it takes -ly. If it describes a thing, it does not."
+   ],
+   "q": [
+    {
+     "s": "The population grew ___.",
+     "o": [
+      "rapidly",
+      "rapid",
+      "rapidness",
+      "more rapid"
+     ]
+    },
+    {
+     "s": "It was a ___ change.",
+     "o": [
+      "sudden",
+      "suddenly",
+      "suddenness",
+      "more suddenly"
+     ]
+    },
+    {
+     "s": "The two events are ___ linked.",
+     "o": [
+      "closely",
+      "close",
+      "closer",
+      "closeness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agree",
+   "t": [
+    "¿Singular o plural?",
+    "Singular or plural?"
+   ],
+   "do": [
+    "Busca el sustantivo principal, no el más cercano: the number of cars is. Después de many y several va plural.",
+    "Find the main noun, not the nearest one: the number of cars is. After many and several comes a plural."
+   ],
+   "q": [
+    {
+     "s": "The number of visitors ___ growing.",
+     "o": [
+      "is",
+      "are",
+      "were",
+      "have"
+     ]
+    },
+    {
+     "s": "Several ___ were closed.",
+     "o": [
+      "roads",
+      "road",
+      "the road",
+      "a road"
+     ]
+    },
+    {
+     "s": "Each of the rooms ___ a window.",
+     "o": [
+      "has",
+      "have",
+      "having",
+      "are"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rel",
+   "t": [
+    "who, which, where",
+    "who, which, where"
+   ],
+   "do": [
+    "who para personas, which para cosas, where para lugares, whose para posesión.",
+    "who for people, which for things, where for places, whose for possession."
+   ],
+   "q": [
+    {
+     "s": "The scientist ___ found it was very young.",
+     "o": [
+      "who",
+      "which",
+      "where",
+      "whose"
+     ]
+    },
+    {
+     "s": "The town ___ I was born is small.",
+     "o": [
+      "where",
+      "which",
+      "who",
+      "what"
+     ]
+    },
+    {
+     "s": "The report, ___ was published today, is long.",
+     "o": [
+      "which",
+      "who",
+      "where",
+      "whose"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "comp",
+   "t": [
+    "than, as, the most",
+    "than, as, the most"
+   ],
+   "do": [
+    "Si hay than, busca -er o more. Si hay as al lado, va as. Con the, el superlativo.",
+    "If you see than, look for -er or more. If there is an as nearby, use as. With the, the superlative."
+   ],
+   "q": [
+    {
+     "s": "Trains are ___ than buses.",
+     "o": [
+      "faster",
+      "fast",
+      "fastest",
+      "as fast"
+     ]
+    },
+    {
+     "s": "This year was as dry ___ last year.",
+     "o": [
+      "as",
+      "than",
+      "like",
+      "that"
+     ]
+    },
+    {
+     "s": "It is the ___ building in the city.",
+     "o": [
+      "tallest",
+      "taller",
+      "tall",
+      "more tall"
+     ]
+    }
+   ]
+  }
+ ],
+ "skip": [
+  {
+   "n": "Answer Short Question",
+   "do": [
+    "Una o dos palabras. Si no la sabes, sigue.",
+    "One or two words. If you do not know, go on."
+   ],
+   "why": [
+    "No resta",
+    "No penalty"
+   ]
+  },
+  {
+   "n": "Multiple Choice, Multiple Answers",
+   "do": [
+    "Marca una sola opción, la más probable.",
+    "Choose only one option, the most likely."
+   ],
+   "why": [
+    "Cada error resta 1",
+    "Each mistake takes 1 away"
+   ]
+  },
+  {
+   "n": "Multiple Choice, Single Answer",
+   "do": [
+    "Marca una y sigue.",
+    "Choose one and go on."
+   ],
+   "why": [
+    "No resta",
+    "No penalty"
+   ]
+  },
+  {
+   "n": "Highlight Correct Summary",
+   "do": [
+    "Marca una y sigue.",
+    "Choose one and go on."
+   ],
+   "why": [
+    "No resta",
+    "No penalty"
+   ]
+  },
+  {
+   "n": "Select Missing Word",
+   "do": [
+    "Marca una y sigue.",
+    "Choose one and go on."
+   ],
+   "why": [
+    "No resta",
+    "No penalty"
+   ]
+  },
+  {
+   "n": "Fill in the Blanks (Type In)",
+   "do": [
+    "Escribe lo que oíste, como te suene.",
+    "Write what you heard, as it sounds."
+   ],
+   "why": [
+    "1 punto por palabra bien escrita",
+    "1 point per word spelled correctly"
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "s": "The prices ___ last year.",
+   "o": [
+    "increased",
+    "increase",
+    "increases"
+   ]
+  },
+  {
+   "s": "She ___ to the committee every month.",
+   "o": [
+    "speaks",
+    "speak",
+    "spoke"
+   ]
+  },
+  {
+   "s": "The ___ were published online.",
+   "o": [
+    "results",
+    "result",
+    "resulted"
+   ]
+  },
+  {
+   "s": "Please ___ the form by Friday.",
+   "o": [
+    "return",
+    "returned",
+    "returns"
+   ]
+  },
+  {
+   "s": "The library has ___ two new computers.",
+   "o": [
+    "received",
+    "receive",
+    "recieved"
+   ]
+  },
+  {
+   "s": "Many ___ depend on the river.",
+   "o": [
+    "farmers",
+    "farmer",
+    "farmer's"
+   ]
   }
  ]
 }

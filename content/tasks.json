@@ -1142,6 +1142,78 @@
     "can + verbo: strengthen",
     "do damage"
    ]
+  },
+  {
+   "id": "fibd13",
+   "w": 1,
+   "title": "Volunteer fire crews",
+   "text": "Many small towns {{depend on|depend of|depend in|depend from}} volunteers to fight fires. Before {{joining|join|joined|to join}} a crew, new members complete a short course. They learn how to use the equipment and how to {{make|do|take over|have}} decisions under pressure. Most of them say that the work is hard but {{well|good|better|best}} worth the effort.",
+   "why": [
+    "depend on",
+    "después de before, el verbo va con -ing",
+    "make decisions",
+    "well worth = que vale mucho la pena"
+   ]
+  },
+  {
+   "id": "fibd14",
+   "w": 1,
+   "title": "Reading aloud",
+   "text": "Reading aloud to children {{plays|does|makes|gives}} an important role in language development. Children who listen to stories every day are more {{likely|probable|possible|able}} to enjoy school. The effect does not depend on {{buying|buy|bought|to buy}} expensive books. In fact, talking about the pictures can be just {{as|so|like|than}} useful as reading the words.",
+   "why": [
+    "play a role",
+    "be likely to",
+    "después de on, verbo con -ing",
+    "as ... as"
+   ]
+  },
+  {
+   "id": "fibd15",
+   "w": 2,
+   "title": "Old maps",
+   "text": "Old maps can {{provide|take|do|turn}} evidence of how a landscape has changed. Researchers compare them {{with|of|at|for}} satellite images to see where rivers have moved. The method is cheap, but it has one {{major|heavy|tall|strongly}} drawback: many old maps are not accurate. For this reason, scientists are careful when {{drawing|draw|drew|draws}} conclusions from a single source.",
+   "why": [
+    "provide evidence",
+    "compare with",
+    "a major drawback",
+    "when + -ing; draw conclusions"
+   ]
+  },
+  {
+   "id": "fibd16",
+   "w": 2,
+   "title": "Working at night",
+   "text": "People who work at night often find it {{difficult|difficulty|difficulties|difficultly}} to sleep during the day. Over time, this can have a negative {{impact|touch|crash|push}} on their health. Some companies have {{taken|made|done|put}} steps to reduce the risk, such as offering longer breaks. Workers are also encouraged to talk {{about|on to|over at|by}} their problems with a doctor.",
+   "why": [
+    "find it + adjetivo",
+    "have an impact on",
+    "take steps",
+    "talk about"
+   ]
+  },
+  {
+   "id": "fibd17",
+   "w": 3,
+   "title": "Coral farms",
+   "text": "Scientists are {{carrying|bringing|doing|making}} out an experiment to restore damaged reefs. Small pieces of coral are grown in tanks {{until|by|during|while}} they are strong enough to survive in the sea. The work is slow, but it has already {{led|caused|done|resulted}} to good results in several places. It is hoped that other countries will {{follow|continue|chase|go}} suit.",
+   "why": [
+    "carry out an experiment",
+    "until + oración",
+    "lead to (result iría con in)",
+    "follow suit = hacer lo mismo"
+   ]
+  },
+  {
+   "id": "fibd18",
+   "w": 4,
+   "title": "Small shops",
+   "text": "Small shops are {{under|below|down|low}} pressure from large online companies. In {{order|way|case|aim}} to survive, many of them offer services that a website cannot. A bookshop, for instance, may {{hold|make|do|catch}} events with local writers. Customers value this personal contact and are {{willing|wanting|agree|pleasure}} to pay a little more for it.",
+   "why": [
+    "under pressure",
+    "in order to",
+    "hold an event",
+    "be willing to"
+   ]
   }
  ],
  "fibw": [
@@ -2564,6 +2636,532 @@
     "A conclusion with both"
    ],
    "model": "Every day, families and shops throw away food that is still good. This is a waste of money, water and work. This essay will explain why this happens and what people and businesses can do about it.\n\nThe main cause is that people buy more than they need. Supermarkets offer large packets at a low price, and customers do not always plan their meals. For example, a couple who buys two kilos of tomatoes because they are cheap may throw half of them away a week later. Shops also have a problem, because they remove products which do not look perfect, although they are safe to eat.\n\nThe best solution is to plan better and to share. If families write a list before they go shopping, they will buy only what they can eat. Businesses can also help. For instance, a bakery that has bread left at the end of the day can sell it at half price or give it to a charity. As a result, less food goes to waste, and more people can eat well.\n\nIn conclusion, food is wasted mainly because people buy too much and shops want perfect products. Although the problem is large, simple habits such as planning and sharing can make a real difference."
+  }
+ ],
+ "ro": [
+  {
+   "id": "ro1",
+   "w": 1,
+   "title": "Bicycles",
+   "s": [
+    "The first bicycles appeared in Europe in the early nineteenth century.",
+    "These early machines had no pedals, so riders pushed them along with their feet.",
+    "Pedals were added several decades later, which made longer trips possible.",
+    "As a result, the bicycle became a practical way to travel to work.",
+    "Today, it is still one of the cheapest forms of transport in the world."
+   ],
+   "c": [
+    [
+     "These early machines",
+     "this/these repite una idea de la frase anterior",
+     "this/these repeats an idea from the sentence before"
+    ],
+    [
+     "several decades later",
+     "sigue el orden en el tiempo",
+     "it follows the order in time"
+    ],
+    [
+     "As a result",
+     "es el resultado de lo anterior",
+     "it is the result of what came before"
+    ],
+    [
+     "Today, it",
+     "cierra el texto",
+     "it closes the text"
+    ]
+   ]
+  },
+  {
+   "id": "ro2",
+   "w": 1,
+   "title": "Honey",
+   "s": [
+    "Honey is one of the few foods that can last for years without going bad.",
+    "The main reason is that it contains very little water.",
+    "Without this water, bacteria cannot grow.",
+    "However, honey must be kept in a closed container.",
+    "If it is left open, it absorbs moisture from the air and can spoil."
+   ],
+   "c": [
+    [
+     "The main reason",
+     "this/these repite una idea de la frase anterior",
+     "this/these repeats an idea from the sentence before"
+    ],
+    [
+     "this water",
+     "this/these repite una idea de la frase anterior",
+     "this/these repeats an idea from the sentence before"
+    ],
+    [
+     "However",
+     "el contraste necesita algo antes",
+     "the contrast needs something before it"
+    ],
+    [
+     "it is left open",
+     "el pronombre necesita un nombre antes",
+     "the pronoun needs a noun before it"
+    ]
+   ]
+  },
+  {
+   "id": "ro3",
+   "w": 1,
+   "title": "Learning to read music",
+   "s": [
+    "Many adults would like to learn a musical instrument.",
+    "Unfortunately, they often believe that they are too old to start.",
+    "This belief is not supported by research.",
+    "Studies show that adults can make good progress if they practise a little every day."
+   ],
+   "c": [
+    [
+     "they",
+     "el pronombre necesita un nombre antes",
+     "the pronoun needs a noun before it"
+    ],
+    [
+     "This belief",
+     "this/these repite una idea de la frase anterior",
+     "this/these repeats an idea from the sentence before"
+    ],
+    [
+     "Studies",
+     "es un ejemplo de lo anterior",
+     "it is an example of what came before"
+    ]
+   ]
+  },
+  {
+   "id": "ro4",
+   "w": 1,
+   "title": "A new hospital",
+   "s": [
+    "The city opened a new hospital last year.",
+    "The building was designed to use as much natural light as possible.",
+    "Large windows, for example, face the garden on every floor.",
+    "Patients say that this view helps them to feel calmer."
+   ],
+   "c": [
+    [
+     "The building",
+     "the: ya se mencionó antes",
+     "the: it was mentioned before"
+    ],
+    [
+     "for example",
+     "es un ejemplo de lo anterior",
+     "it is an example of what came before"
+    ],
+    [
+     "this view",
+     "this/these repite una idea de la frase anterior",
+     "this/these repeats an idea from the sentence before"
+    ]
+   ]
+  },
+  {
+   "id": "ro5",
+   "w": 2,
+   "title": "Bats",
+   "s": [
+    "Bats are often seen as dangerous animals.",
+    "In fact, most of them are harmless and very useful to farmers.",
+    "A single bat can eat hundreds of insects in one night.",
+    "This reduces the need for chemicals on crops.",
+    "For these reasons, many farmers now build special boxes where bats can live."
+   ],
+   "c": [
+    [
+     "them",
+     "el pronombre necesita un nombre antes",
+     "the pronoun needs a noun before it"
+    ],
+    [
+     "A single bat",
+     "es un ejemplo de lo anterior",
+     "it is an example of what came before"
+    ],
+    [
+     "This reduces",
+     "this/these repite una idea de la frase anterior",
+     "this/these repeats an idea from the sentence before"
+    ],
+    [
+     "For these reasons",
+     "cierra el texto",
+     "it closes the text"
+    ]
+   ]
+  },
+  {
+   "id": "ro6",
+   "w": 2,
+   "title": "Paper money",
+   "s": [
+    "Before paper money existed, people paid with metal coins.",
+    "Coins were heavy, however, and difficult to carry over long distances.",
+    "To solve this problem, merchants in China began to use paper notes.",
+    "The idea spread slowly to other parts of the world.",
+    "Now, even these notes are being replaced by digital payments."
+   ],
+   "c": [
+    [
+     "however",
+     "el contraste necesita algo antes",
+     "the contrast needs something before it"
+    ],
+    [
+     "this problem",
+     "this/these repite una idea de la frase anterior",
+     "this/these repeats an idea from the sentence before"
+    ],
+    [
+     "The idea",
+     "the: ya se mencionó antes",
+     "the: it was mentioned before"
+    ],
+    [
+     "these notes",
+     "cierra el texto",
+     "it closes the text"
+    ]
+   ]
+  },
+  {
+   "id": "ro7",
+   "w": 2,
+   "title": "Sleep and screens",
+   "s": [
+    "A team of researchers studied the sleep of two hundred students.",
+    "Half of the students used their phones in bed, and the other half did not.",
+    "The first group took much longer to fall asleep.",
+    "They also felt more tired the next morning.",
+    "The researchers therefore recommend keeping phones out of the bedroom."
+   ],
+   "c": [
+    [
+     "Half of the students",
+     "the: ya se mencionó antes",
+     "the: it was mentioned before"
+    ],
+    [
+     "The first group",
+     "the: ya se mencionó antes",
+     "the: it was mentioned before"
+    ],
+    [
+     "They also",
+     "agrega otra idea a la anterior",
+     "it adds another idea to the one before"
+    ],
+    [
+     "therefore",
+     "cierra el texto",
+     "it closes the text"
+    ]
+   ]
+  },
+  {
+   "id": "ro8",
+   "w": 3,
+   "title": "Desert homes",
+   "s": [
+    "People who live in deserts have to protect their homes from extreme heat.",
+    "One traditional solution is to build thick walls of earth.",
+    "These walls absorb heat during the day and release it slowly at night.",
+    "Another method is to place houses close together to create shade.",
+    "Modern architects are now using both ideas in new buildings."
+   ],
+   "c": [
+    [
+     "One traditional solution",
+     "this/these repite una idea de la frase anterior",
+     "this/these repeats an idea from the sentence before"
+    ],
+    [
+     "These walls",
+     "this/these repite una idea de la frase anterior",
+     "this/these repeats an idea from the sentence before"
+    ],
+    [
+     "Another method",
+     "agrega otra idea a la anterior",
+     "it adds another idea to the one before"
+    ],
+    [
+     "both ideas",
+     "cierra el texto",
+     "it closes the text"
+    ]
+   ]
+  },
+  {
+   "id": "ro9",
+   "w": 3,
+   "title": "Volunteers",
+   "s": [
+    "Volunteering is usually described as a way to help other people.",
+    "But it can also bring important benefits to the volunteers themselves.",
+    "For instance, many of them learn new skills and make friends.",
+    "Such experiences can even help them to find a job."
+   ],
+   "c": [
+    [
+     "But it",
+     "el contraste necesita algo antes",
+     "the contrast needs something before it"
+    ],
+    [
+     "many of them",
+     "es un ejemplo de lo anterior",
+     "it is an example of what came before"
+    ],
+    [
+     "Such experiences",
+     "this/these repite una idea de la frase anterior",
+     "this/these repeats an idea from the sentence before"
+    ]
+   ]
+  },
+  {
+   "id": "ro10",
+   "w": 3,
+   "title": "A bridge",
+   "s": [
+    "In 1998, engineers discovered cracks in an old bridge.",
+    "At first, they thought that heavy trucks had caused the damage.",
+    "Later tests, however, showed that the real cause was salt from the sea.",
+    "The metal was then covered with a special paint.",
+    "Since then, no new cracks have been found."
+   ],
+   "c": [
+    [
+     "they",
+     "el pronombre necesita un nombre antes",
+     "the pronoun needs a noun before it"
+    ],
+    [
+     "Later tests, however",
+     "sigue el orden en el tiempo",
+     "it follows the order in time"
+    ],
+    [
+     "then",
+     "sigue el orden en el tiempo",
+     "it follows the order in time"
+    ],
+    [
+     "Since then",
+     "cierra el texto",
+     "it closes the text"
+    ]
+   ]
+  },
+  {
+   "id": "ro11",
+   "w": 4,
+   "title": "Tea",
+   "s": [
+    "Tea was first grown in China thousands of years ago.",
+    "At that time, it was used mainly as a medicine.",
+    "Only later did it become a drink for everyday life.",
+    "Traders then carried it to other countries.",
+    "Today, tea is one of the most popular drinks on the planet."
+   ],
+   "c": [
+    [
+     "At that time, it",
+     "sigue el orden en el tiempo",
+     "it follows the order in time"
+    ],
+    [
+     "Only later",
+     "sigue el orden en el tiempo",
+     "it follows the order in time"
+    ],
+    [
+     "then carried it",
+     "sigue el orden en el tiempo",
+     "it follows the order in time"
+    ],
+    [
+     "Today",
+     "cierra el texto",
+     "it closes the text"
+    ]
+   ]
+  },
+  {
+   "id": "ro12",
+   "w": 4,
+   "title": "Quiet offices",
+   "s": [
+    "Open offices were designed to help employees share ideas.",
+    "In practice, they can have the opposite effect.",
+    "The noise makes it hard to concentrate, so workers wear headphones and talk less.",
+    "Some companies have responded by creating small quiet rooms.",
+    "These spaces allow people to choose where they work best."
+   ],
+   "c": [
+    [
+     "they can have the opposite effect",
+     "el contraste necesita algo antes",
+     "the contrast needs something before it"
+    ],
+    [
+     "The noise",
+     "the: ya se mencionó antes",
+     "the: it was mentioned before"
+    ],
+    [
+     "have responded",
+     "es el resultado de lo anterior",
+     "it is the result of what came before"
+    ],
+    [
+     "These spaces",
+     "this/these repite una idea de la frase anterior",
+     "this/these repeats an idea from the sentence before"
+    ]
+   ]
+  }
+ ],
+ "sst": [
+  {
+   "id": "sst1",
+   "w": 1,
+   "v": "au",
+   "title": "City birds",
+   "parts": [
+    "Birds that live in cities sing differently from birds in the forest. They have to compete with traffic, which produces a constant low noise.",
+    "So researchers recorded the same species in ten towns, in parks, near stations and beside main roads.",
+    "They found that city birds sing higher notes, because high sounds are easier to hear over the traffic. Some birds also sing at night, when the streets are quiet.",
+    "That said, there's a cost. Singing at night uses energy, and the birds have less time to rest or look for food.",
+    "So if we want to protect wildlife in cities, we need to think about noise, and not only about trees and parks."
+   ],
+   "points": [
+    "City birds sing differently because of traffic noise",
+    "They sing higher notes or at night",
+    "This costs energy and rest",
+    "Protecting wildlife means thinking about noise"
+   ],
+   "model": "The speaker explained that birds in cities sing differently because of traffic. They use higher notes, which are easier to hear, and some of them sing at night when the streets are quiet. However, this uses energy and gives them less time to rest. In conclusion, if we want to protect wildlife in cities, we have to think about noise as well as trees.",
+   "sheet": [
+    "City birds sing differently from forest birds",
+    [
+     "parks",
+     "stations"
+    ],
+    "They sing higher notes in traffic",
+    [
+     "energy",
+     "food"
+    ],
+    "We need to think about noise"
+   ]
+  },
+  {
+   "id": "sst2",
+   "w": 1,
+   "v": "uk",
+   "title": "The price of cheap clothes",
+   "parts": [
+    "Today I want to talk about cheap clothes. Over the last twenty years, clothes have become much cheaper, and people buy far more than they did before.",
+    "A typical shirt is made from cotton, and growing cotton takes a lot of water, land and chemicals.",
+    "The problem is that many clothes are worn only a few times and then thrown away. In fact, very little of this material is recycled, because it's difficult to separate the different fibres.",
+    "Some brands are testing repair services, rental and second-hand shops, with mixed results.",
+    "In my view, the best solution is still the simplest one. We should buy fewer clothes and keep them for longer."
+   ],
+   "points": [
+    "Clothes are cheaper and people buy more",
+    "Making them uses water, land and chemicals",
+    "Many are thrown away and few are recycled",
+    "The best solution is to buy less and keep clothes longer"
+   ],
+   "model": "The speaker talked about cheap clothes and their effects. People now buy more clothes than before, although they wear many of them only a few times. This is a problem because cotton needs a lot of water, and very little material is recycled. Some brands offer repair or rental, but the best solution is to buy fewer clothes and keep them longer.",
+   "sheet": [
+    "Clothes have become much cheaper",
+    [
+     "cotton",
+     "water"
+    ],
+    "Clothes are worn a few times",
+    [
+     "repair",
+     "rental"
+    ],
+    "We should buy fewer clothes"
+   ]
+  },
+  {
+   "id": "sst3",
+   "w": 2,
+   "v": "au",
+   "title": "Why we need boredom",
+   "parts": [
+    "Most of us try to avoid boredom. The moment we have nothing to do, we take out our phones. But boredom may be more useful than we think.",
+    "In one experiment, a group of people copied numbers from a phone book for fifteen minutes, which is about as dull as it gets.",
+    "Afterwards, these people had more creative ideas than a second group that hadn't been bored. When the mind has nothing to do, it starts to wander, and it makes new connections.",
+    "Children need this too. Parents often fill every hour with sport, music and lessons.",
+    "So my advice is quite simple. Leave some empty time in your day, and don't reach for the phone."
+   ],
+   "points": [
+    "People avoid boredom, but it can be useful",
+    "A bored group had more creative ideas",
+    "The mind makes new connections when it wanders",
+    "We should leave some empty time"
+   ],
+   "model": "The speaker said that boredom can be useful, although most people try to avoid it with their phones. In one experiment, people who did a very dull task had more creative ideas later, because the mind makes new connections when it is free. Children also need this time. Therefore, we should leave some empty time in our day and put the phone away.",
+   "sheet": [
+    "Boredom may be more useful",
+    [
+     "experiment",
+     "numbers"
+    ],
+    "Bored people had more creative ideas",
+    [
+     "children",
+     "parents"
+    ],
+    "Leave some empty time every day"
+   ]
+  },
+  {
+   "id": "sst4",
+   "w": 3,
+   "v": "uk",
+   "title": "Water from fog",
+   "parts": [
+    "In some dry regions it almost never rains, but there's plenty of fog. And fog, of course, is made of tiny drops of water.",
+    "Engineers have learned to catch it with large nets, which stand on hills, facing the wind.",
+    "The drops stick to the net, join together and run down into a pipe. A village can collect enough water for cooking and washing without using any electricity.",
+    "The nets are cheap, but they can be damaged by storms, and somebody has to repair them.",
+    "So the technology works best when local people are trained to look after it. Without them, the project usually fails after a few years."
+   ],
+   "points": [
+    "Some dry regions have fog but no rain",
+    "Nets collect drops of water without electricity",
+    "The nets are cheap but need repairs",
+    "The project works when local people look after it"
+   ],
+   "model": "The speaker explained how some dry regions collect water from fog. Large nets on hills catch small drops, which run into a pipe, so a village gets water without using electricity. The nets are cheap, but storms can damage them. For this reason, the project works well only if local people learn to repair the nets and look after them for many years.",
+   "sheet": [
+    "Fog is made of tiny drops",
+    [
+     "nets",
+     "hills"
+    ],
+    "Drops run down into a pipe",
+    [
+     "cheap",
+     "storms"
+    ],
+    "Local people must look after it"
+   ]
   }
  ]
 }

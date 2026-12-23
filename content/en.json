@@ -229,6 +229,41 @@
     "Use simple sentences, but join some with **because**, **although**, **if** and **which**. Only simple sentences can give 0 of 2.",
     "Do not memorise complete paragraphs: an essay that does not answer the question can get 0."
    ]
+  },
+  "l-ro": {
+   "title": "Reorder Paragraph: follow the connections",
+   "body": [
+    "It counts for Reading. You get 1 point for each pair of sentences in the right order.",
+    "#The first one",
+    "*It introduces the topic and makes sense alone.",
+    "*It does not start with this, they, it, however, also.",
+    "#The next ones",
+    "***this, these, such** repeat an idea from the sentence before.",
+    "***they, it, them** need a noun before them.",
+    "***a** bridge comes before **the** bridge.",
+    "***however, but** go against what came before; **as a result** is its effect.",
+    "#The last one",
+    "*It often closes with today, now, for these reasons or therefore.",
+    "Capital letters do not help: expect all the sentences to have one."
+   ]
+  },
+  "l-sst": {
+   "title": "Summarize Spoken Text: three sentences",
+   "body": [
+    "It counts for Listening and Writing. The audio lasts 60 to 90 seconds and you have 10 minutes to write 50 to 70 words.",
+    "#On paper",
+    "*A short sentence at the start.",
+    "*Two loose words.",
+    "*Another sentence in the middle.",
+    "*Two loose words.",
+    "*A sentence at the end: it is often the conclusion.",
+    "#When you write",
+    "*The speaker explained that + first sentence.",
+    "*The talk also mentions the importance of + word + and + word.",
+    "*In conclusion, + last sentence.",
+    "#Before you submit",
+    "Count the words and check the spelling: with more than one mistake it is worth 0 of 2."
+   ]
   }
  },
  "drills": {
@@ -337,7 +372,67 @@
   "c77": "in a stressful situation",
   "c78": "until something else happens",
   "c79": "to make people notice",
-  "c80": "for now, but perhaps not later"
+  "c80": "for now, but perhaps not later",
+  "c81": "happen, be held",
+  "c82": "do something wrong",
+  "c83": "stop for a short time",
+  "c84": "give money as a punishment",
+  "c85": "become ill with a virus",
+  "c86": "complete work from school",
+  "c87": "have a useful effect",
+  "c88": "want to know more on a topic",
+  "c89": "do something well",
+  "c90": "feel happy that something will happen",
+  "c91": "in the place of",
+  "c92": "for this reason, before a noun",
+  "c93": "use hours for an activity",
+  "c94": "keep cash and not use it",
+  "c95": "air that moves with a lot of force",
+  "c96": "a lot of water from the sky",
+  "c97": "act in order to fix something",
+  "c98": "find something hard",
+  "c99": "be almost the same",
+  "c100": "not be the same",
+  "c101": "have an illness or a problem",
+  "c102": "be formed by parts",
+  "c103": "give all your attention",
+  "c104": "need and trust",
+  "c105": "manage to do something",
+  "c106": "stop something before it happens",
+  "c107": "keep safe",
+  "c108": "much, with uncountable nouns",
+  "c109": "many, with countable nouns",
+  "c110": "be a main part of something",
+  "c111": "give people what they require",
+  "c112": "accept that something is your duty",
+  "c113": "take part",
+  "c114": "feel worried",
+  "c115": "employ for a purpose",
+  "c116": "change something",
+  "c117": "when we talk of one example",
+  "c118": "on the subject of",
+  "c119": "and also",
+  "c120": "not stopped by",
+  "c121": "a quick increase in size",
+  "c122": "facts that clearly prove something",
+  "c123": "an important gap between two things",
+  "c124": "natural good judgement",
+  "c125": "useful things from the earth",
+  "c126": "do something illegal",
+  "c127": "continue to write or call",
+  "c128": "manage a company",
+  "c129": "start a public plan",
+  "c130": "send a formal request",
+  "c131": "go to a university talk",
+  "c132": "get what you worked for",
+  "c133": "learn new facts",
+  "c134": "have a connection",
+  "c135": "with this speed",
+  "c136": "as an answer or reaction",
+  "c137": "as a normal figure",
+  "c138": "not on purpose",
+  "c139": "for the near future",
+  "c140": "usually do something"
  },
  "why": {
   "fibd1": [
@@ -411,6 +506,42 @@
    "be open about",
    "can + verb: strengthen",
    "do damage"
+  ],
+  "fibd13": [
+   "depend on",
+   "after before, the verb takes -ing",
+   "make decisions",
+   "well worth = very much worth it"
+  ],
+  "fibd14": [
+   "play a role",
+   "be likely to",
+   "after on, verb with -ing",
+   "as ... as"
+  ],
+  "fibd15": [
+   "provide evidence",
+   "compare with",
+   "a major drawback",
+   "when + -ing; draw conclusions"
+  ],
+  "fibd16": [
+   "find it + adjective",
+   "have an impact on",
+   "take steps",
+   "talk about"
+  ],
+  "fibd17": [
+   "carry out an experiment",
+   "until + clause",
+   "lead to (result needs in)",
+   "follow suit = do the same"
+  ],
+  "fibd18": [
+   "under pressure",
+   "in order to",
+   "hold an event",
+   "be willing to"
   ]
  }
 }

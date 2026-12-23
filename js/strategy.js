@@ -60,13 +60,13 @@ export function weave(notes) {
 export const linkers = () => ["The speaker talked about [tema].", "The speaker also mentioned [palabra] and [palabra].", "This was connected with [palabra].", "As a result, [idea].", "In the end, the main idea was [tema]."].map(s => el("p", { class: "en" }, slots(lang2(s))));
 const lang2 = s => s.replace("[tema]", "[" + tr("tema") + "]").replaceAll("[palabra]", "[" + tr("palabra") + "]").replace("[idea]", "[" + tr("idea") + "]");
 
-export const paper = type => el("div", { class: "box paper" }, el("b", null, tr("Usa papel y lápiz. ")), type === "sgd" ? tr("Una oración corta, respira, 3 o 4 palabras sueltas, y otra vez. ") : tr("Anota palabras sueltas. "), el("span", { class: "muted small" }, tr("En el examen te dan un tablero borrable: no se escribe en el teclado.")));
+export const paper = type => el("div", { class: "box paper" }, el("b", null, tr("Usa papel y lápiz. ")), type === "sst" ? tr("Una oración al principio, otra a la mitad y otra al final. En medio, palabras sueltas. ") : type === "sgd" ? tr("Una oración corta, respira, 3 o 4 palabras sueltas, y otra vez. ") : tr("Anota palabras sueltas. "), el("span", { class: "muted small" }, tr("En el examen te dan un tablero borrable: no se escribe en el teclado.")));
 // Marks shared by the two trainers that end with free speech.
 function report(r, x, type, min, source) {
   const key = new Set(keyWords(source)), used = [...new Set(norm(r.text))].filter(w => key.has(w)); if (r.cloud) { P.voice.push({ at: Date.now(), id: x.id, type, acc: r.acc, flu: r.flu, wpm: r.wpm, pauses: r.pauses, low: lowOf(r.words) }); P.voice = P.voice.slice(-200); save(); react(Math.round((Math.min(100, pct(used.length, 8)) + r.flu) / 2)); }
   return el("div", { class: "box" }, r.url ? el("audio", { controls: true, src: r.url }) : null, r.problem ? el("p", { class: "badt" }, r.problem) : null, kit.chips([[tr("segundos"), Math.round(r.secs), r.secs < min ? "bad" : "good"], r.cloud && [tr("palabras clave"), used.length, used.length >= 8 ? "good" : ""], r.cloud && [tr("fluidez*"), r.flu], r.cloud && [tr("pausas largas"), r.pauses, r.pauses > 2 ? "bad" : ""]]), r.cloud ? [el("p", { class: "en" }, r.text), el("p", { class: "muted small" }, tr("*Guía de Azure de 0 a 100. No es un puntaje PTE."))] : null);
 }
-const plainIn = (ph, label) => el("input", { class: "txt en", type: "text", spellcheck: "false", autocomplete: "off", autocorrect: "off", autocapitalize: "off", placeholder: ph, "aria-label": label });
+export const input = (ph, label) => el("input", { class: "txt en", type: "text", spellcheck: "false", autocomplete: "off", autocorrect: "off", autocapitalize: "off", placeholder: ph, "aria-label": label });
 
 export function lecture(items, { show, go }) {
   const x = shuffle(items)[0], ta = el("textarea", { class: "txt notes", rows: 4, spellcheck: "false", autocorrect: "off", autocapitalize: "off", placeholder: "cities, green belt, houses, price up…", "aria-label": tr("Tus palabras del papel") }), step = el("div"), seg = { v: x.v, t: x.t };
@@ -95,14 +95,14 @@ const SENT = ["One speaker said that", "After that, another speaker said that", 
 const ph = s => el("p", { class: "en" }, slots(s));
 export const talkLinks = () => { const o = "[" + tr("tu oración") + "]", w = "[" + tr("palabra") + "]"; return el("div", null, ph("Three people were discussing [" + tr("tema") + "]."), ph(SENT[0] + " " + o + "."), ph(LOOSE[0] + " " + w + ", " + w + " and " + w + "."), ph(SENT[1] + " " + o + "."), ph(LOOSE[1] + " " + w + " and " + w + "."), ph("In the end, " + o + ".")); };
 export const sheet = x => el("div", { class: "sheet en" }, x.sheet.map(l => el("p", { class: Array.isArray(l) ? "loose" : "" }, Array.isArray(l) ? l.join("  ·  ") : l)));
-const they = s => s.trim().replace(/[.!?]+$/, "").replace(/\b(I am|I'm|we are|we're)\b/gi, "they are").replace(/\b(I|we)\b/gi, "they").replace(/\b(my|our)\b/gi, "their").replace(/^[A-Z](?=[a-z]*\b)/, c => c.toLowerCase());
-const and = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0];
+export const they = s => s.trim().replace(/[.!?]+$/, "").replace(/\b(I am|I'm|we are|we're)\b/gi, "they are").replace(/\b(I|we)\b/gi, "they").replace(/\b(my|our)\b/gi, "their").replace(/^[A-Z](?=[a-z]*\b)/, c => c.toLowerCase());
+export const joinWords = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0];
 // rows: [short sentence, loose words] in the order of the paper.
 export function retell(topic, rows) {
   const out = [topic.trim() ? `Three people were discussing ${topic.trim()}.` : "Three people were having a discussion."], full = rows.filter(r => r[0].trim()).length; let s = 0, l = 0;
   rows.forEach(([a, b]) => {
     if (a.trim()) { s++; out.push(`${s === full && s > 1 ? SENT[3] : SENT[Math.min(s - 1, 2)]} ${they(a)}.`); }
-    const w = b.split(/[,;/·]+|\s{2,}/).map(x => x.trim()).filter(Boolean); if (w.length) out.push(`${LOOSE[l++ % 4]} ${and(w)}.`);
+    const w = b.split(/[,;/·]+|\s{2,}/).map(x => x.trim()).filter(Boolean); if (w.length) out.push(`${LOOSE[l++ % 4]} ${joinWords(w)}.`);
   });
   if (topic.trim()) out.push(`So, that was the discussion about ${topic.trim()}.`); return out;
 }
@@ -118,7 +118,7 @@ export function discussion(items, { show, go }) {
     if (ok()) copy();
   };
   const copy = () => {
-    const topic = plainIn("phones in the library", tr("Tema")), rows = [0, 1, 2, 3].map(() => [plainIn("a ban is a good idea", tr("Oración")), plainIn("noise, staff, rule", tr("Palabras"))]);
+    const topic = input("phones in the library", tr("Tema")), rows = [0, 1, 2, 3].map(() => [input("a ban is a good idea", tr("Oración")), input("noise, staff, rule", tr("Palabras"))]);
     if (kept) { topic.value = kept.t; rows.forEach((r, i) => r.forEach((n, k) => { n.value = kept.r[i][k]; })); }
     const make = () => { kept = { t: topic.value, r: rows.map(r => r.map(n => n.value)) }; if (!rows.some(r => r.some(n => n.value.trim()))) { step.prepend(el("p", { class: "box warn" }, tr("Pasa al menos una oración o unas palabras."))); return; } const n = kept.r.filter(r => r[0].trim()).length; react(n >= 3 ? 100 : n ? 70 : 40); read(retell(kept.t, kept.r), n); };
     step.replaceChildren(el("h3", null, tr("Pasa aquí lo que tienes en el papel")), el("p", { class: "muted small" }, tr("Solo para entrenar: en el examen hablas mirando tus notas.")), el("div", { class: "form1" }, el("label", null, tr("¿De qué hablaban? Una a cuatro palabras"), topic), rows.map((r, i) => el("div", { class: "nrow" }, el("label", null, tr`Oración ${i + 1}`, r[0]), el("label", null, tr("Palabras sueltas"), r[1])))),

@@ -1,80 +1,982 @@
-[{"id":"c1","w":1,"t":"make a decision","es":"tomar una decisión","ex":"We need to [make a decision] before Friday."},
-{"id":"c2","w":1,"t":"do research","es":"investigar","ex":"She is [doing research] on water quality."},
-{"id":"c3","w":1,"t":"play a role","es":"desempeñar un papel","ex":"Parents [play a role] in their children's education."},
-{"id":"c4","w":1,"t":"take into account","es":"tener en cuenta","ex":"The report [takes into account] several factors."},
-{"id":"c5","w":1,"t":"have an impact on","es":"tener impacto en","ex":"Tourism [has an impact on] local prices."},
-{"id":"c6","w":1,"t":"as a result","es":"como resultado","ex":"Sales fell and, [as a result], two shops closed."},
-{"id":"c7","w":1,"t":"depend on","es":"depender de","ex":"The answer [depends on] the size of the sample."},
-{"id":"c8","w":1,"t":"be responsible for","es":"ser responsable de","ex":"Managers [are responsible for] safety."},
-{"id":"c9","w":1,"t":"a wide range of","es":"una amplia gama de","ex":"The course covers [a wide range of] topics."},
-{"id":"c10","w":1,"t":"raise awareness","es":"crear conciencia","ex":"The campaign [raised awareness] of the problem."},
-{"id":"c11","w":1,"t":"meet a deadline","es":"cumplir un plazo","ex":"The team worked late to [meet the deadline]."},
-{"id":"c12","w":1,"t":"solve a problem","es":"resolver un problema","ex":"Engineers [solved the problem] in two days."},
-{"id":"c13","w":1,"t":"in contrast","es":"en cambio","ex":"City A grew; [in contrast], City B lost residents."},
-{"id":"c14","w":1,"t":"lead to","es":"llevar a","ex":"Poor sleep can [lead to] mistakes at work."},
-{"id":"c15","w":1,"t":"gather data","es":"reunir datos","ex":"They [gathered data] from three schools."},
-{"id":"c16","w":1,"t":"be likely to","es":"es probable que","ex":"Prices [are likely to] rise next year."},
-{"id":"c17","w":1,"t":"in terms of","es":"en cuanto a","ex":"[In terms of] cost, timber is a good option."},
-{"id":"c18","w":1,"t":"pay attention to","es":"prestar atención a","ex":"Students should [pay attention to] the instructions."},
-{"id":"c19","w":1,"t":"reach an agreement","es":"llegar a un acuerdo","ex":"The two sides [reached an agreement] at last."},
-{"id":"c20","w":1,"t":"draw a conclusion","es":"sacar una conclusión","ex":"It is too early to [draw a conclusion]."},
-{"id":"c21","w":2,"t":"carry out","es":"llevar a cabo","ex":"The university [carried out] a survey of new students."},
-{"id":"c22","w":2,"t":"conduct an experiment","es":"realizar un experimento","ex":"They [conducted an experiment] with forty volunteers."},
-{"id":"c23","w":2,"t":"provide evidence","es":"aportar pruebas","ex":"The study [provides evidence] that exercise helps memory."},
-{"id":"c24","w":2,"t":"a key factor","es":"un factor clave","ex":"Location is [a key factor] in house prices."},
-{"id":"c25","w":2,"t":"rise sharply","es":"subir bruscamente","ex":"The number of visitors [rose sharply] in June."},
-{"id":"c26","w":2,"t":"remain stable","es":"mantenerse estable","ex":"The figure [remained stable] for five years."},
-{"id":"c27","w":2,"t":"account for","es":"representar, explicar","ex":"Cars [account for] almost half of all trips."},
-{"id":"c28","w":2,"t":"be aware of","es":"ser consciente de","ex":"Few people [are aware of] the risk."},
-{"id":"c29","w":2,"t":"gain experience","es":"adquirir experiencia","ex":"Interns [gain experience] in a real workplace."},
-{"id":"c30","w":2,"t":"make progress","es":"progresar","ex":"The project is [making progress] at last."},
-{"id":"c31","w":2,"t":"take advantage of","es":"aprovechar","ex":"Farmers [take advantage of] the winter rain."},
-{"id":"c32","w":2,"t":"in addition to","es":"además de","ex":"[In addition to] classes, there are weekly workshops."},
-{"id":"c33","w":2,"t":"a growing number of","es":"un número creciente de","ex":"[A growing number of] people work from home."},
-{"id":"c34","w":2,"t":"face a challenge","es":"enfrentar un reto","ex":"Small towns [face a challenge] in keeping young people."},
-{"id":"c35","w":2,"t":"be based on","es":"estar basado en","ex":"The film [is based on] a true story."},
-{"id":"c36","w":2,"t":"have access to","es":"tener acceso a","ex":"All students [have access to] the library."},
-{"id":"c37","w":2,"t":"reduce the risk of","es":"reducir el riesgo de","ex":"Helmets [reduce the risk of] serious injury."},
-{"id":"c38","w":2,"t":"the vast majority of","es":"la gran mayoría de","ex":"[The vast majority of] participants agreed."},
-{"id":"c39","w":2,"t":"result in","es":"dar como resultado","ex":"The changes [resulted in] lower costs."},
-{"id":"c40","w":2,"t":"contribute to","es":"contribuir a","ex":"Trees [contribute to] cooler streets."},
-{"id":"c41","w":3,"t":"on the other hand","es":"por otro lado","ex":"Trains are fast; [on the other hand], they are expensive."},
-{"id":"c42","w":3,"t":"be exposed to","es":"estar expuesto a","ex":"Outdoor workers [are exposed to] strong sunlight."},
-{"id":"c43","w":3,"t":"address an issue","es":"abordar un problema","ex":"The council must [address the issue] of parking."},
-{"id":"c44","w":3,"t":"raise a question","es":"plantear una pregunta","ex":"The results [raise a question] about safety."},
-{"id":"c45","w":3,"t":"keep up with","es":"mantenerse al día con","ex":"Schools struggle to [keep up with] new technology."},
-{"id":"c46","w":3,"t":"widely accepted","es":"ampliamente aceptado","ex":"This theory is [widely accepted] today."},
-{"id":"c47","w":3,"t":"closely linked","es":"estrechamente relacionado","ex":"Diet and health are [closely linked]."},
-{"id":"c48","w":3,"t":"at the expense of","es":"a costa de","ex":"Growth came [at the expense of] the environment."},
-{"id":"c49","w":3,"t":"come to terms with","es":"aceptar, asumir","ex":"The town had to [come to terms with] the loss."},
-{"id":"c50","w":3,"t":"put pressure on","es":"presionar","ex":"High demand [puts pressure on] hospitals."},
-{"id":"c51","w":3,"t":"in the long run","es":"a largo plazo","ex":"Good tools save money [in the long run]."},
-{"id":"c52","w":3,"t":"be capable of","es":"ser capaz de","ex":"The machine [is capable of] lifting two tonnes."},
-{"id":"c53","w":3,"t":"make an effort","es":"hacer un esfuerzo","ex":"Everyone [made an effort] to arrive early."},
-{"id":"c54","w":3,"t":"a lack of","es":"una falta de","ex":"The plan failed because of [a lack of] funding."},
-{"id":"c55","w":3,"t":"rather than","es":"en lugar de","ex":"They chose repair [rather than] replacement."},
-{"id":"c56","w":3,"t":"be subject to","es":"estar sujeto a","ex":"All prices [are subject to] change."},
-{"id":"c57","w":3,"t":"highly skilled","es":"altamente calificado","ex":"The industry needs [highly skilled] workers."},
-{"id":"c58","w":3,"t":"set a goal","es":"fijar una meta","ex":"It helps to [set a goal] for each week."},
-{"id":"c59","w":3,"t":"play an active part in","es":"participar activamente en","ex":"Residents [play an active part in] the project."},
-{"id":"c60","w":3,"t":"to some extent","es":"hasta cierto punto","ex":"I agree with this view [to some extent]."},
-{"id":"c61","w":4,"t":"bridge the gap","es":"cerrar la brecha","ex":"The course helps to [bridge the gap] between school and work."},
-{"id":"c62","w":4,"t":"pose a threat to","es":"representar una amenaza para","ex":"Plastic [poses a threat to] sea birds."},
-{"id":"c63","w":4,"t":"outweigh the disadvantages","es":"pesar más que las desventajas","ex":"The benefits clearly [outweigh the disadvantages]."},
-{"id":"c64","w":4,"t":"be in favour of","es":"estar a favor de","ex":"Two speakers [were in favour of] the proposal."},
-{"id":"c65","w":4,"t":"express concern about","es":"expresar preocupación por","ex":"Parents [expressed concern about] road safety."},
-{"id":"c66","w":4,"t":"come up with","es":"idear","ex":"The students [came up with] a simple solution."},
-{"id":"c67","w":4,"t":"reach a peak","es":"alcanzar un máximo","ex":"Sales [reached a peak] in December."},
-{"id":"c68","w":4,"t":"a slight increase","es":"un leve aumento","ex":"There was [a slight increase] in the final year."},
-{"id":"c69","w":4,"t":"overall trend","es":"tendencia general","ex":"The [overall trend] is clearly upward."},
-{"id":"c70","w":4,"t":"twice as many as","es":"el doble que","ex":"There are [twice as many] buses [as] trains."},
-{"id":"c71","w":4,"t":"according to","es":"según","ex":"[According to] the speaker, the policy has failed."},
-{"id":"c72","w":4,"t":"point out","es":"señalar","ex":"Nina [pointed out] that nobody had checked the cost."},
-{"id":"c73","w":4,"t":"be willing to","es":"estar dispuesto a","ex":"He [was willing to] accept a trial period."},
-{"id":"c74","w":4,"t":"find a compromise","es":"encontrar un punto medio","ex":"In the end, they [found a compromise]."},
-{"id":"c75","w":4,"t":"have in common","es":"tener en común","ex":"These cities [have] one thing [in common]."},
-{"id":"c76","w":4,"t":"be known as","es":"ser conocido como","ex":"This effect [is known as] choice overload."},
-{"id":"c77","w":4,"t":"under pressure","es":"bajo presión","ex":"Nurses often work [under pressure]."},
-{"id":"c78","w":4,"t":"in the meantime","es":"mientras tanto","ex":"The road is closed; [in the meantime], use the bridge."},
-{"id":"c79","w":4,"t":"draw attention to","es":"llamar la atención sobre","ex":"The film [draws attention to] a forgotten event."},
-{"id":"c80","w":4,"t":"for the time being","es":"por el momento","ex":"[For the time being], the old rules still apply."}]
+[
+ {
+  "id": "c1",
+  "w": 1,
+  "t": "make a decision",
+  "es": "tomar una decisión",
+  "ex": "We need to [make a decision] before Friday."
+ },
+ {
+  "id": "c2",
+  "w": 1,
+  "t": "do research",
+  "es": "investigar",
+  "ex": "She is [doing research] on water quality."
+ },
+ {
+  "id": "c3",
+  "w": 1,
+  "t": "play a role",
+  "es": "desempeñar un papel",
+  "ex": "Parents [play a role] in their children's education."
+ },
+ {
+  "id": "c4",
+  "w": 1,
+  "t": "take into account",
+  "es": "tener en cuenta",
+  "ex": "The report [takes into account] several factors."
+ },
+ {
+  "id": "c5",
+  "w": 1,
+  "t": "have an impact on",
+  "es": "tener impacto en",
+  "ex": "Tourism [has an impact on] local prices."
+ },
+ {
+  "id": "c6",
+  "w": 1,
+  "t": "as a result",
+  "es": "como resultado",
+  "ex": "Sales fell and, [as a result], two shops closed."
+ },
+ {
+  "id": "c7",
+  "w": 1,
+  "t": "depend on",
+  "es": "depender de",
+  "ex": "The answer [depends on] the size of the sample."
+ },
+ {
+  "id": "c8",
+  "w": 1,
+  "t": "be responsible for",
+  "es": "ser responsable de",
+  "ex": "Managers [are responsible for] safety."
+ },
+ {
+  "id": "c9",
+  "w": 1,
+  "t": "a wide range of",
+  "es": "una amplia gama de",
+  "ex": "The course covers [a wide range of] topics."
+ },
+ {
+  "id": "c10",
+  "w": 1,
+  "t": "raise awareness",
+  "es": "crear conciencia",
+  "ex": "The campaign [raised awareness] of the problem."
+ },
+ {
+  "id": "c11",
+  "w": 1,
+  "t": "meet a deadline",
+  "es": "cumplir un plazo",
+  "ex": "The team worked late to [meet the deadline]."
+ },
+ {
+  "id": "c12",
+  "w": 1,
+  "t": "solve a problem",
+  "es": "resolver un problema",
+  "ex": "Engineers [solved the problem] in two days."
+ },
+ {
+  "id": "c13",
+  "w": 1,
+  "t": "in contrast",
+  "es": "en cambio",
+  "ex": "City A grew; [in contrast], City B lost residents."
+ },
+ {
+  "id": "c14",
+  "w": 1,
+  "t": "lead to",
+  "es": "llevar a",
+  "ex": "Poor sleep can [lead to] mistakes at work."
+ },
+ {
+  "id": "c15",
+  "w": 1,
+  "t": "gather data",
+  "es": "reunir datos",
+  "ex": "They [gathered data] from three schools."
+ },
+ {
+  "id": "c16",
+  "w": 1,
+  "t": "be likely to",
+  "es": "es probable que",
+  "ex": "Prices [are likely to] rise next year."
+ },
+ {
+  "id": "c17",
+  "w": 1,
+  "t": "in terms of",
+  "es": "en cuanto a",
+  "ex": "[In terms of] cost, timber is a good option."
+ },
+ {
+  "id": "c18",
+  "w": 1,
+  "t": "pay attention to",
+  "es": "prestar atención a",
+  "ex": "Students should [pay attention to] the instructions."
+ },
+ {
+  "id": "c19",
+  "w": 1,
+  "t": "reach an agreement",
+  "es": "llegar a un acuerdo",
+  "ex": "The two sides [reached an agreement] at last."
+ },
+ {
+  "id": "c20",
+  "w": 1,
+  "t": "draw a conclusion",
+  "es": "sacar una conclusión",
+  "ex": "It is too early to [draw a conclusion]."
+ },
+ {
+  "id": "c21",
+  "w": 2,
+  "t": "carry out",
+  "es": "llevar a cabo",
+  "ex": "The university [carried out] a survey of new students."
+ },
+ {
+  "id": "c22",
+  "w": 2,
+  "t": "conduct an experiment",
+  "es": "realizar un experimento",
+  "ex": "They [conducted an experiment] with forty volunteers."
+ },
+ {
+  "id": "c23",
+  "w": 2,
+  "t": "provide evidence",
+  "es": "aportar pruebas",
+  "ex": "The study [provides evidence] that exercise helps memory."
+ },
+ {
+  "id": "c24",
+  "w": 2,
+  "t": "a key factor",
+  "es": "un factor clave",
+  "ex": "Location is [a key factor] in house prices."
+ },
+ {
+  "id": "c25",
+  "w": 2,
+  "t": "rise sharply",
+  "es": "subir bruscamente",
+  "ex": "The number of visitors [rose sharply] in June."
+ },
+ {
+  "id": "c26",
+  "w": 2,
+  "t": "remain stable",
+  "es": "mantenerse estable",
+  "ex": "The figure [remained stable] for five years."
+ },
+ {
+  "id": "c27",
+  "w": 2,
+  "t": "account for",
+  "es": "representar, explicar",
+  "ex": "Cars [account for] almost half of all trips."
+ },
+ {
+  "id": "c28",
+  "w": 2,
+  "t": "be aware of",
+  "es": "ser consciente de",
+  "ex": "Few people [are aware of] the risk."
+ },
+ {
+  "id": "c29",
+  "w": 2,
+  "t": "gain experience",
+  "es": "adquirir experiencia",
+  "ex": "Interns [gain experience] in a real workplace."
+ },
+ {
+  "id": "c30",
+  "w": 2,
+  "t": "make progress",
+  "es": "progresar",
+  "ex": "The project is [making progress] at last."
+ },
+ {
+  "id": "c31",
+  "w": 2,
+  "t": "take advantage of",
+  "es": "aprovechar",
+  "ex": "Farmers [take advantage of] the winter rain."
+ },
+ {
+  "id": "c32",
+  "w": 2,
+  "t": "in addition to",
+  "es": "además de",
+  "ex": "[In addition to] classes, there are weekly workshops."
+ },
+ {
+  "id": "c33",
+  "w": 2,
+  "t": "a growing number of",
+  "es": "un número creciente de",
+  "ex": "[A growing number of] people work from home."
+ },
+ {
+  "id": "c34",
+  "w": 2,
+  "t": "face a challenge",
+  "es": "enfrentar un reto",
+  "ex": "Small towns [face a challenge] in keeping young people."
+ },
+ {
+  "id": "c35",
+  "w": 2,
+  "t": "be based on",
+  "es": "estar basado en",
+  "ex": "The film [is based on] a true story."
+ },
+ {
+  "id": "c36",
+  "w": 2,
+  "t": "have access to",
+  "es": "tener acceso a",
+  "ex": "All students [have access to] the library."
+ },
+ {
+  "id": "c37",
+  "w": 2,
+  "t": "reduce the risk of",
+  "es": "reducir el riesgo de",
+  "ex": "Helmets [reduce the risk of] serious injury."
+ },
+ {
+  "id": "c38",
+  "w": 2,
+  "t": "the vast majority of",
+  "es": "la gran mayoría de",
+  "ex": "[The vast majority of] participants agreed."
+ },
+ {
+  "id": "c39",
+  "w": 2,
+  "t": "result in",
+  "es": "dar como resultado",
+  "ex": "The changes [resulted in] lower costs."
+ },
+ {
+  "id": "c40",
+  "w": 2,
+  "t": "contribute to",
+  "es": "contribuir a",
+  "ex": "Trees [contribute to] cooler streets."
+ },
+ {
+  "id": "c41",
+  "w": 3,
+  "t": "on the other hand",
+  "es": "por otro lado",
+  "ex": "Trains are fast; [on the other hand], they are expensive."
+ },
+ {
+  "id": "c42",
+  "w": 3,
+  "t": "be exposed to",
+  "es": "estar expuesto a",
+  "ex": "Outdoor workers [are exposed to] strong sunlight."
+ },
+ {
+  "id": "c43",
+  "w": 3,
+  "t": "address an issue",
+  "es": "abordar un problema",
+  "ex": "The council must [address the issue] of parking."
+ },
+ {
+  "id": "c44",
+  "w": 3,
+  "t": "raise a question",
+  "es": "plantear una pregunta",
+  "ex": "The results [raise a question] about safety."
+ },
+ {
+  "id": "c45",
+  "w": 3,
+  "t": "keep up with",
+  "es": "mantenerse al día con",
+  "ex": "Schools struggle to [keep up with] new technology."
+ },
+ {
+  "id": "c46",
+  "w": 3,
+  "t": "widely accepted",
+  "es": "ampliamente aceptado",
+  "ex": "This theory is [widely accepted] today."
+ },
+ {
+  "id": "c47",
+  "w": 3,
+  "t": "closely linked",
+  "es": "estrechamente relacionado",
+  "ex": "Diet and health are [closely linked]."
+ },
+ {
+  "id": "c48",
+  "w": 3,
+  "t": "at the expense of",
+  "es": "a costa de",
+  "ex": "Growth came [at the expense of] the environment."
+ },
+ {
+  "id": "c49",
+  "w": 3,
+  "t": "come to terms with",
+  "es": "aceptar, asumir",
+  "ex": "The town had to [come to terms with] the loss."
+ },
+ {
+  "id": "c50",
+  "w": 3,
+  "t": "put pressure on",
+  "es": "presionar",
+  "ex": "High demand [puts pressure on] hospitals."
+ },
+ {
+  "id": "c51",
+  "w": 3,
+  "t": "in the long run",
+  "es": "a largo plazo",
+  "ex": "Good tools save money [in the long run]."
+ },
+ {
+  "id": "c52",
+  "w": 3,
+  "t": "be capable of",
+  "es": "ser capaz de",
+  "ex": "The machine [is capable of] lifting two tonnes."
+ },
+ {
+  "id": "c53",
+  "w": 3,
+  "t": "make an effort",
+  "es": "hacer un esfuerzo",
+  "ex": "Everyone [made an effort] to arrive early."
+ },
+ {
+  "id": "c54",
+  "w": 3,
+  "t": "a lack of",
+  "es": "una falta de",
+  "ex": "The plan failed because of [a lack of] funding."
+ },
+ {
+  "id": "c55",
+  "w": 3,
+  "t": "rather than",
+  "es": "en lugar de",
+  "ex": "They chose repair [rather than] replacement."
+ },
+ {
+  "id": "c56",
+  "w": 3,
+  "t": "be subject to",
+  "es": "estar sujeto a",
+  "ex": "All prices [are subject to] change."
+ },
+ {
+  "id": "c57",
+  "w": 3,
+  "t": "highly skilled",
+  "es": "altamente calificado",
+  "ex": "The industry needs [highly skilled] workers."
+ },
+ {
+  "id": "c58",
+  "w": 3,
+  "t": "set a goal",
+  "es": "fijar una meta",
+  "ex": "It helps to [set a goal] for each week."
+ },
+ {
+  "id": "c59",
+  "w": 3,
+  "t": "play an active part in",
+  "es": "participar activamente en",
+  "ex": "Residents [play an active part in] the project."
+ },
+ {
+  "id": "c60",
+  "w": 3,
+  "t": "to some extent",
+  "es": "hasta cierto punto",
+  "ex": "I agree with this view [to some extent]."
+ },
+ {
+  "id": "c61",
+  "w": 4,
+  "t": "bridge the gap",
+  "es": "cerrar la brecha",
+  "ex": "The course helps to [bridge the gap] between school and work."
+ },
+ {
+  "id": "c62",
+  "w": 4,
+  "t": "pose a threat to",
+  "es": "representar una amenaza para",
+  "ex": "Plastic [poses a threat to] sea birds."
+ },
+ {
+  "id": "c63",
+  "w": 4,
+  "t": "outweigh the disadvantages",
+  "es": "pesar más que las desventajas",
+  "ex": "The benefits clearly [outweigh the disadvantages]."
+ },
+ {
+  "id": "c64",
+  "w": 4,
+  "t": "be in favour of",
+  "es": "estar a favor de",
+  "ex": "Two speakers [were in favour of] the proposal."
+ },
+ {
+  "id": "c65",
+  "w": 4,
+  "t": "express concern about",
+  "es": "expresar preocupación por",
+  "ex": "Parents [expressed concern about] road safety."
+ },
+ {
+  "id": "c66",
+  "w": 4,
+  "t": "come up with",
+  "es": "idear",
+  "ex": "The students [came up with] a simple solution."
+ },
+ {
+  "id": "c67",
+  "w": 4,
+  "t": "reach a peak",
+  "es": "alcanzar un máximo",
+  "ex": "Sales [reached a peak] in December."
+ },
+ {
+  "id": "c68",
+  "w": 4,
+  "t": "a slight increase",
+  "es": "un leve aumento",
+  "ex": "There was [a slight increase] in the final year."
+ },
+ {
+  "id": "c69",
+  "w": 4,
+  "t": "overall trend",
+  "es": "tendencia general",
+  "ex": "The [overall trend] is clearly upward."
+ },
+ {
+  "id": "c70",
+  "w": 4,
+  "t": "twice as many as",
+  "es": "el doble que",
+  "ex": "There are [twice as many] buses [as] trains."
+ },
+ {
+  "id": "c71",
+  "w": 4,
+  "t": "according to",
+  "es": "según",
+  "ex": "[According to] the speaker, the policy has failed."
+ },
+ {
+  "id": "c72",
+  "w": 4,
+  "t": "point out",
+  "es": "señalar",
+  "ex": "Nina [pointed out] that nobody had checked the cost."
+ },
+ {
+  "id": "c73",
+  "w": 4,
+  "t": "be willing to",
+  "es": "estar dispuesto a",
+  "ex": "He [was willing to] accept a trial period."
+ },
+ {
+  "id": "c74",
+  "w": 4,
+  "t": "find a compromise",
+  "es": "encontrar un punto medio",
+  "ex": "In the end, they [found a compromise]."
+ },
+ {
+  "id": "c75",
+  "w": 4,
+  "t": "have in common",
+  "es": "tener en común",
+  "ex": "These cities [have] one thing [in common]."
+ },
+ {
+  "id": "c76",
+  "w": 4,
+  "t": "be known as",
+  "es": "ser conocido como",
+  "ex": "This effect [is known as] choice overload."
+ },
+ {
+  "id": "c77",
+  "w": 4,
+  "t": "under pressure",
+  "es": "bajo presión",
+  "ex": "Nurses often work [under pressure]."
+ },
+ {
+  "id": "c78",
+  "w": 4,
+  "t": "in the meantime",
+  "es": "mientras tanto",
+  "ex": "The road is closed; [in the meantime], use the bridge."
+ },
+ {
+  "id": "c79",
+  "w": 4,
+  "t": "draw attention to",
+  "es": "llamar la atención sobre",
+  "ex": "The film [draws attention to] a forgotten event."
+ },
+ {
+  "id": "c80",
+  "w": 4,
+  "t": "for the time being",
+  "es": "por el momento",
+  "ex": "[For the time being], the old rules still apply."
+ },
+ {
+  "id": "c81",
+  "w": 1,
+  "t": "take place",
+  "es": "ocurrir, celebrarse",
+  "ex": "The meeting [takes place] every Monday."
+ },
+ {
+  "id": "c82",
+  "w": 1,
+  "t": "make a mistake",
+  "es": "cometer un error",
+  "ex": "I [made a mistake] in the second question."
+ },
+ {
+  "id": "c83",
+  "w": 1,
+  "t": "take a break",
+  "es": "tomar un descanso",
+  "ex": "Let's [take a break] at eleven."
+ },
+ {
+  "id": "c84",
+  "w": 1,
+  "t": "pay a fine",
+  "es": "pagar una multa",
+  "ex": "Drivers who park here [pay a fine]."
+ },
+ {
+  "id": "c85",
+  "w": 1,
+  "t": "catch a cold",
+  "es": "resfriarse",
+  "ex": "He [caught a cold] after the trip."
+ },
+ {
+  "id": "c86",
+  "w": 1,
+  "t": "do homework",
+  "es": "hacer tareas",
+  "ex": "They [do homework] before dinner."
+ },
+ {
+  "id": "c87",
+  "w": 1,
+  "t": "make a difference",
+  "es": "marcar una diferencia",
+  "ex": "A small change can [make a difference]."
+ },
+ {
+  "id": "c88",
+  "w": 1,
+  "t": "be interested in",
+  "es": "estar interesado en",
+  "ex": "She [is interested in] modern art."
+ },
+ {
+  "id": "c89",
+  "w": 1,
+  "t": "be good at",
+  "es": "ser bueno en",
+  "ex": "He [is good at] solving puzzles."
+ },
+ {
+  "id": "c90",
+  "w": 1,
+  "t": "look forward to",
+  "es": "esperar con ganas",
+  "ex": "We [look forward to] meeting you."
+ },
+ {
+  "id": "c91",
+  "w": 1,
+  "t": "instead of",
+  "es": "en lugar de",
+  "ex": "Take the stairs [instead of] the lift."
+ },
+ {
+  "id": "c92",
+  "w": 1,
+  "t": "because of",
+  "es": "a causa de",
+  "ex": "The match was cancelled [because of] rain."
+ },
+ {
+  "id": "c93",
+  "w": 1,
+  "t": "spend time on",
+  "es": "dedicar tiempo a",
+  "ex": "Students [spend time on] group projects."
+ },
+ {
+  "id": "c94",
+  "w": 1,
+  "t": "save money",
+  "es": "ahorrar dinero",
+  "ex": "They cook at home to [save money]."
+ },
+ {
+  "id": "c95",
+  "w": 1,
+  "t": "strong wind",
+  "es": "viento fuerte",
+  "ex": "[Strong winds] damaged the roof."
+ },
+ {
+  "id": "c96",
+  "w": 2,
+  "t": "heavy rain",
+  "es": "lluvia intensa",
+  "ex": "[Heavy rain] caused floods in the north."
+ },
+ {
+  "id": "c97",
+  "w": 2,
+  "t": "take steps to",
+  "es": "tomar medidas para",
+  "ex": "The city will [take steps to] reduce noise."
+ },
+ {
+  "id": "c98",
+  "w": 2,
+  "t": "have difficulty in",
+  "es": "tener dificultad en",
+  "ex": "Some students [have difficulty in] writing."
+ },
+ {
+  "id": "c99",
+  "w": 2,
+  "t": "be similar to",
+  "es": "ser parecido a",
+  "ex": "The new model [is similar to] the old one."
+ },
+ {
+  "id": "c100",
+  "w": 2,
+  "t": "be different from",
+  "es": "ser distinto de",
+  "ex": "Her result [is different from] mine."
+ },
+ {
+  "id": "c101",
+  "w": 2,
+  "t": "suffer from",
+  "es": "padecer",
+  "ex": "Many workers [suffer from] back pain."
+ },
+ {
+  "id": "c102",
+  "w": 2,
+  "t": "consist of",
+  "es": "estar compuesto de",
+  "ex": "The course [consists of] six units."
+ },
+ {
+  "id": "c103",
+  "w": 2,
+  "t": "concentrate on",
+  "es": "concentrarse en",
+  "ex": "Turn off the radio and [concentrate on] the text."
+ },
+ {
+  "id": "c104",
+  "w": 2,
+  "t": "rely on",
+  "es": "confiar en, depender de",
+  "ex": "Many villages [rely on] tourism."
+ },
+ {
+  "id": "c105",
+  "w": 2,
+  "t": "succeed in",
+  "es": "lograr",
+  "ex": "She [succeeded in] finding a job."
+ },
+ {
+  "id": "c106",
+  "w": 2,
+  "t": "prevent from",
+  "es": "impedir que",
+  "ex": "The fence [prevents] animals [from] entering."
+ },
+ {
+  "id": "c107",
+  "w": 2,
+  "t": "protect from",
+  "es": "proteger de",
+  "ex": "This cream [protects] the skin [from] the sun."
+ },
+ {
+  "id": "c108",
+  "w": 2,
+  "t": "a large amount of",
+  "es": "una gran cantidad de (incontable)",
+  "ex": "The factory uses [a large amount of] water."
+ },
+ {
+  "id": "c109",
+  "w": 2,
+  "t": "a large number of",
+  "es": "un gran número de (contable)",
+  "ex": "[A large number of] students live here."
+ },
+ {
+  "id": "c110",
+  "w": 2,
+  "t": "play an important role",
+  "es": "cumplir un papel importante",
+  "ex": "Bees [play an important role] in farming."
+ },
+ {
+  "id": "c111",
+  "w": 3,
+  "t": "meet the needs of",
+  "es": "satisfacer las necesidades de",
+  "ex": "The bus must [meet the needs of] older people."
+ },
+ {
+  "id": "c112",
+  "w": 3,
+  "t": "take responsibility for",
+  "es": "asumir la responsabilidad de",
+  "ex": "Nobody [took responsibility for] the error."
+ },
+ {
+  "id": "c113",
+  "w": 3,
+  "t": "be involved in",
+  "es": "participar en",
+  "ex": "Parents [are involved in] the school."
+ },
+ {
+  "id": "c114",
+  "w": 3,
+  "t": "be concerned about",
+  "es": "estar preocupado por",
+  "ex": "Doctors [are concerned about] the new virus."
+ },
+ {
+  "id": "c115",
+  "w": 3,
+  "t": "make use of",
+  "es": "hacer uso de",
+  "ex": "The house [makes use of] solar energy."
+ },
+ {
+  "id": "c116",
+  "w": 3,
+  "t": "have an effect on",
+  "es": "tener efecto en",
+  "ex": "Light [has an effect on] our mood."
+ },
+ {
+  "id": "c117",
+  "w": 3,
+  "t": "in the case of",
+  "es": "en el caso de",
+  "ex": "[In the case of] small firms, tax is lower."
+ },
+ {
+  "id": "c118",
+  "w": 3,
+  "t": "with regard to",
+  "es": "con respecto a",
+  "ex": "I am writing [with regard to] your order."
+ },
+ {
+  "id": "c119",
+  "w": 3,
+  "t": "as well as",
+  "es": "así como, además de",
+  "ex": "The gym has a pool [as well as] a cafe."
+ },
+ {
+  "id": "c120",
+  "w": 3,
+  "t": "in spite of",
+  "es": "a pesar de",
+  "ex": "[In spite of] the rain, the event went ahead."
+ },
+ {
+  "id": "c121",
+  "w": 3,
+  "t": "rapid growth",
+  "es": "crecimiento rápido",
+  "ex": "The town had a period of [rapid growth]."
+ },
+ {
+  "id": "c122",
+  "w": 3,
+  "t": "strong evidence",
+  "es": "pruebas sólidas",
+  "ex": "There is [strong evidence] for this theory."
+ },
+ {
+  "id": "c123",
+  "w": 3,
+  "t": "significant difference",
+  "es": "diferencia significativa",
+  "ex": "We found a [significant difference] between the groups."
+ },
+ {
+  "id": "c124",
+  "w": 3,
+  "t": "common sense",
+  "es": "sentido común",
+  "ex": "Safety is often a question of [common sense]."
+ },
+ {
+  "id": "c125",
+  "w": 3,
+  "t": "natural resources",
+  "es": "recursos naturales",
+  "ex": "Water is one of our main [natural resources]."
+ },
+ {
+  "id": "c126",
+  "w": 4,
+  "t": "break the law",
+  "es": "infringir la ley",
+  "ex": "Companies that [break the law] must pay."
+ },
+ {
+  "id": "c127",
+  "w": 4,
+  "t": "keep in touch",
+  "es": "mantener contacto",
+  "ex": "Old friends [keep in touch] online."
+ },
+ {
+  "id": "c128",
+  "w": 4,
+  "t": "run a business",
+  "es": "dirigir un negocio",
+  "ex": "Her parents [run a business] in Perth."
+ },
+ {
+  "id": "c129",
+  "w": 4,
+  "t": "launch a campaign",
+  "es": "lanzar una campaña",
+  "ex": "The charity [launched a campaign] last week."
+ },
+ {
+  "id": "c130",
+  "w": 4,
+  "t": "submit an application",
+  "es": "presentar una solicitud",
+  "ex": "You must [submit an application] by May."
+ },
+ {
+  "id": "c131",
+  "w": 4,
+  "t": "attend a lecture",
+  "es": "asistir a una clase magistral",
+  "ex": "Over a hundred people [attended the lecture]."
+ },
+ {
+  "id": "c132",
+  "w": 4,
+  "t": "achieve a goal",
+  "es": "alcanzar una meta",
+  "ex": "The team [achieved its goal] in June."
+ },
+ {
+  "id": "c133",
+  "w": 4,
+  "t": "gain knowledge",
+  "es": "adquirir conocimiento",
+  "ex": "Travel helps us to [gain knowledge]."
+ },
+ {
+  "id": "c134",
+  "w": 4,
+  "t": "be associated with",
+  "es": "estar asociado con",
+  "ex": "Smoking [is associated with] many diseases."
+ },
+ {
+  "id": "c135",
+  "w": 4,
+  "t": "at a rate of",
+  "es": "a un ritmo de",
+  "ex": "The ice melts [at a rate of] two metres a year."
+ },
+ {
+  "id": "c136",
+  "w": 4,
+  "t": "in response to",
+  "es": "en respuesta a",
+  "ex": "Prices rose [in response to] demand."
+ },
+ {
+  "id": "c137",
+  "w": 4,
+  "t": "on average",
+  "es": "en promedio",
+  "ex": "[On average], people sleep seven hours."
+ },
+ {
+  "id": "c138",
+  "w": 4,
+  "t": "by accident",
+  "es": "por casualidad",
+  "ex": "The drug was discovered [by accident]."
+ },
+ {
+  "id": "c139",
+  "w": 4,
+  "t": "in the short term",
+  "es": "a corto plazo",
+  "ex": "[In the short term], costs will go up."
+ },
+ {
+  "id": "c140",
+  "w": 4,
+  "t": "have a tendency to",
+  "es": "tener tendencia a",
+  "ex": "Old walls [have a tendency to] crack."
+ }
+]

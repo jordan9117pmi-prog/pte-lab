@@ -199,6 +199,27 @@
   ]
  },
  {
+  "id": "l-ro",
+  "w": 2,
+  "type": "ro",
+  "title": "Reorder Paragraph: sigue las conexiones",
+  "min": 5,
+  "body": [
+   "Suma a Reading. Se gana 1 punto por cada par de frases seguidas en el orden correcto.",
+   "#La primera",
+   "*Presenta el tema y se entiende sola.",
+   "*No empieza con this, they, it, however, also.",
+   "#Las siguientes",
+   "***this, these, such** repiten una idea de la frase anterior.",
+   "***they, it, them** necesitan un nombre antes.",
+   "***a** bridge aparece antes que **the** bridge.",
+   "***however, but** contradicen lo anterior; **as a result** es su efecto.",
+   "#La última",
+   "*Suele cerrar con today, now, for these reasons o therefore.",
+   "La mayúscula no ayuda: cuenta con que todas las frases la tengan."
+  ]
+ },
+ {
   "id": "l-hiw",
   "w": 3,
   "type": "hiw",
@@ -240,6 +261,28 @@
    "***because / so** para causa y consecuencia, solo uno a la vez.",
    "***-ing** para el resultado: «The plan failed, **leaving** the town without water».",
    "Revisa que cada sujeto tenga su verbo y que concuerden: «The number of trees **is**»."
+  ]
+ },
+ {
+  "id": "l-sst",
+  "w": 3,
+  "type": "sst",
+  "title": "Summarize Spoken Text: tres oraciones",
+  "min": 6,
+  "body": [
+   "Suma a Listening y a Writing. El audio dura de 60 a 90 segundos y tienes 10 minutos para escribir de 50 a 70 palabras.",
+   "#En papel",
+   "*Una oración corta al principio.",
+   "*Dos palabras sueltas.",
+   "*Otra oración a la mitad.",
+   "*Dos palabras sueltas.",
+   "*Una oración al final: suele ser la conclusión.",
+   "#Al escribir",
+   "*The speaker explained that + primera oración.",
+   "*The talk also mentions the importance of + palabra + and + palabra.",
+   "*In conclusion, + última oración.",
+   "#Antes de enviar",
+   "Cuenta las palabras y revisa la ortografía: con más de un error, vale 0 de 2."
   ]
  },
  {

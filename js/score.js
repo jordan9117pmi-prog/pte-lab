@@ -40,6 +40,16 @@ export function formEssay(s) {
   if (caps) issues.push(tr("Está todo en mayúsculas.")); if (none) issues.push(tr("No tiene puntuación."));
   return { pts, n, issues };
 }
+// Summarize Spoken Text form: 50 to 70 words is worth 2, 40 to 49 or 71 to 100 is worth 1, anything else 0.
+export function formTalk(s) {
+  const n = wordCount(s), caps = /[A-Z]/.test(s) && !/[a-z]/.test(s), none = n > 0 && !/[.!?]/.test(s), issues = [];
+  const pts = caps || none ? 0 : n >= 50 && n <= 70 ? 2 : n >= 40 && n <= 100 ? 1 : 0;
+  if (n < 50) issues.push(n < 40 ? tr("Menos de 40 palabras: la forma vale 0.") : tr("Menos de 50 palabras: la forma vale 1 de 2.")); if (n > 70) issues.push(n > 100 ? tr("Más de 100 palabras: la forma vale 0.") : tr("Más de 70 palabras: la forma vale 1 de 2."));
+  if (caps) issues.push(tr("Está todo en mayúsculas.")); if (none) issues.push(tr("No tiene puntuación."));
+  return { pts, n, issues };
+}
+// Reorder Paragraph: 1 for each pair of neighbours in the right order. order holds the original positions.
+export const scoreOrder = order => order.filter((x, i) => i && x === order[i - 1] + 1).length;
 // Share of the answer, in %, that repeats five or more words in a row from the source.
 export function copied(answer, source) {
   const a = norm(answer), src = " " + norm(source).join(" ") + " ", hit = new Set();

@@ -3,11 +3,12 @@
 import { el, shuffle, mmss } from "./util.js";
 import { S, P, save, missWord } from "./store.js";
 import { play, stop, record, cancelRecording, beep, hasAzure } from "./speech.js";
-import { hasCoach, reviewSummary, reviewSpoken, reviewEssay } from "./coach.js";
-import { wordCount, formSWT, formEssay, scoreDictation, scoreHIW, repeatContent, flow, parseDropdown, parseBank, parseHIW, pct } from "./score.js";
+import { hasCoach, reviewSummary, reviewSpoken, reviewEssay, reviewTalk } from "./coach.js";
+import { wordCount, formSWT, formEssay, formTalk, scoreOrder, scoreDictation, scoreHIW, repeatContent, flow, parseDropdown, parseBank, parseHIW, pct } from "./score.js";
 import { chart } from "./chart.js";
 import { skeleton, linkers, talkLinks, planST, paper, sheet } from "./strategy.js";
 import { essayPlan } from "./writing.js";
+import { chain } from "./puzzles.js";
 import { react } from "./fun.js";
 import { aloud, flowDrill } from "./aloud.js";
 import { tr, lang } from "./i18n.js";
@@ -22,6 +23,8 @@ export const TYPES = {
   rl: { name: "Retell Lecture", w: { l: 13, s: 13 }, secs: 40, prep: 10, sk: "Listening 13% · Speaking 13%", group: "speak", how: tr("Escucha, toma notas en papel y cuenta la conferencia en 40 segundos.") },
   sgd: { name: "Summarize Group Discussion", w: { l: 20, s: 19 }, secs: 120, prep: 10, sk: "Listening 20% · Speaking 19%", group: "speak", how: tr("Escucha la discusión, toma notas en papel y resúmela en máximo 2 minutos.") },
   es: { name: "Write Essay", w: { w: 31 }, secs: 1200, sk: "Writing 31%", group: "read", how: tr("Escribe un ensayo de 200 a 300 palabras en 20 minutos.") },
+  ro: { name: "Reorder Paragraph", w: { r: 9 }, secs: 100, sk: "Reading 9%", group: "read", how: tr("Toca las frases en el orden correcto. Cada par seguido vale 1 punto.") },
+  sst: { name: "Summarize Spoken Text", w: { l: 10, w: 18 }, secs: 600, sk: "Listening 10% · Writing 18%", group: "listen", how: tr("Escucha una vez, toma notas en papel y escribe un resumen de 50 a 70 palabras.") },
   st: { name: "Respond to a Situation", w: { s: 13 }, secs: 40, prep: 10, sk: "Speaking 13%", group: "speak", how: tr("Lee y escucha la situación, prepárate 10 segundos y responde en 40, como si hablaras con esa persona.") },
   rs: { name: "Repeat Sentence", w: { l: 17, s: 16 }, secs: 15, sk: "Listening 17% · Speaking 16%", group: "speak", how: tr("Escucha una oración una sola vez y repítela de corrido.") },
   ra: { name: "Read Aloud", w: { s: 9 }, secs: 40, prep: 35, sk: "Speaking 9%", group: "speak", how: tr("Prepárate 35 segundos y lee el texto en voz alta, de corrido, en 40.") }
@@ -90,6 +93,34 @@ function es(stage, it, { exam }, end) {
     else out.push(hasCoach() ? coachBox(() => reviewEssay(it, a), () => selfCheck(it.points, sv), r => { sv(pct(r.content ? r.content + r.structure + r.range + r.grammar + r.vocab + r.spelling + f.pts : 0, 26), { src: "ai" }); return essayMarks(r, f); }) : selfCheck(it.points, sv));
     out.push(model(it.model)); return out;
   };
+}
+
+/* ---- Reorder Paragraph ---- */
+function ro(stage, it, { exam, until }, end) {
+  const pool = shuffle(it.s.map((_, i) => i)); if (pool.every((x, i) => x === i)) pool.reverse(); const got = [], src = el("div", { class: "opts" }), dst = el("ol", { class: "opts ordered" });
+  const go = () => { c.off(); const n = scoreOrder(got); end({ pct: pct(n, it.s.length - 1), secs: c.used(), ans: got.join("|"), review: () => [chips([[tr("pares correctos"), n + "/" + (it.s.length - 1), n === it.s.length - 1 ? "good" : "bad"]]), el("p", { class: "small" }, tr`Tu orden: ${got.map(x => x + 1).join(", ") || "—"}`), el("h3", null, tr("El orden y sus conexiones")), chain(it)] }); };
+  const c = clock(100, go, { up: !exam, until: exam ? until : 0 }), send = btn(tr("Enviar"), go, "primary"); top(stage, "ro", c, exam ? "" : it.title);
+  const draw = () => { src.replaceChildren(...pool.filter(x => !got.includes(x)).map(x => btn(it.s[x], () => { got.push(x); draw(); }, "opt en"))); dst.replaceChildren(...got.map((x, i) => el("li", null, btn(it.s[x], () => { got.splice(i, 1); draw(); }, "opt en")))); };
+  stage.append(src, el("h3", null, tr("Tu orden")), dst, el("div", { class: "row between" }, el("span", { class: "muted small" }, tr("Toca una frase de tu orden para sacarla.")), send)); draw();
+}
+
+/* ---- Summarize Spoken Text ---- */
+const talkMarks = (r, f) => { const p = r.content ? r.content + r.grammar + r.vocab + r.spelling + f.pts : 0; return [el("h3", null, tr`Guía del coach: ${p} de 12`), chips([[tr("Contenido"), r.content + "/4"], [tr("Forma"), f.pts + "/2"], [tr("Gramática"), r.grammar + "/2"], [tr("Vocabulario"), r.vocab + "/2"], [tr("Ortografía"), r.spelling + "/2"]]), fixes(r)]; };
+function sst(stage, it, { exam }, end) {
+  const ok = alive(), body = el("div"), segs = it.parts.map(t => ({ v: it.v, t })); top(stage, "sst", null, exam ? "" : it.title); stage.append(body);
+  const write = () => {
+    const go = () => { c.off(); end({ pct: null, ans: ta.value, secs: c.used(), review: rev(ta.value) }); }, c = clock(600, go, { up: !exam }), cnt = el("span", null, tr("0 palabras"));
+    const ta = el("textarea", { class: "txt", rows: 7, spellcheck: "false", autocorrect: "off", placeholder: "Write your summary…", "aria-label": tr("Tu resumen"), oninput: () => { const n = wordCount(ta.value); cnt.textContent = tr`${n} palabras`; cnt.className = n >= 50 && n <= 70 ? "good" : n > 70 ? "bad" : ""; } });
+    body.replaceChildren(el("p", { class: "row between" }, el("span", null, tr("Usa las notas de tu papel.")), c.node), ta, el("div", { class: "row between" }, cnt, btn(tr("Enviar"), go, "primary"))); ta.focus({ preventScroll: true });
+  };
+  const hear = async () => { body.replaceChildren(el("p", { class: "big" }, tr("Escuchando…")), paper("sst"), exam ? "" : btn(tr("Pasar a escribir"), () => stop())); try { await play(segs); } catch (e) { body.replaceChildren(el("p", null, tr`No hay audio disponible: ${e.message}`)); return; } if (ok()) write(); };
+  const rev = a => sv => {
+    const f = formTalk(a), out = [el("div", { class: "box" }, el("p", { class: "en" }, a || tr("(sin respuesta)")), chips([[tr("Forma"), f.pts + "/2", f.pts === 2 ? "good" : "bad"], [tr("palabras"), f.n]]), f.issues.map(x => el("p", { class: "small" }, x)))];
+    if (!f.pts) { sv(0, { src: "rules" }); out.push(el("p", { class: "box badb" }, tr("Con la forma en 0, el examen da 0 a toda la respuesta. Corrige eso primero."))); }
+    else out.push(hasCoach() ? coachBox(() => reviewTalk(it, a), () => selfCheck(it.points, sv), r => { sv(pct(r.content ? r.content + r.grammar + r.vocab + r.spelling + f.pts : 0, 12), { src: "ai" }); return talkMarks(r, f); }) : selfCheck(it.points, sv));
+    out.push(model(it.model), el("details", { class: "box" }, el("summary", null, tr("Ver el texto del audio")), el("p", { class: "en" }, it.parts.join(" ")), btn(tr("▶ Oír otra vez"), () => play(segs)))); return out;
+  };
+  if (exam) hear(); else body.append(paper("sst"), btn(tr("▶ Escuchar"), hear, "primary"));
 }
 
 /* ---- speaking tasks ---- */
@@ -207,6 +238,7 @@ function wfd(stage, it, { exam }, end) {
   };
   top(stage, "wfd"); const slot = el("div", { class: "row" });
   const hear = async () => { slot.replaceChildren(el("span", null, tr("Escuchando…"))); inp.focus({ preventScroll: true }); try { await play(seg); } catch (e) { slot.replaceChildren(tr("No hay audio disponible.")); return; } if (!ok() || sent) return; if (exam) { c = clock(45, go); slot.replaceChildren(c.node); } else slot.replaceChildren(btn(tr("▶ Oír otra vez"), hear)); };
+  if (!exam) stage.append(el("p", { class: "small muted" }, tr("Si dudas de una palabra, escribe sus variantes juntas: talk talks talked.")));
   stage.append(slot, inp, el("div", { class: "row end" }, btn(tr("Enviar"), go, "primary")));
   if (exam) hear(); else slot.append(btn(tr("▶ Escuchar"), hear, "primary"));
 }
@@ -224,12 +256,12 @@ function hiw(stage, it, { exam }, end) {
   if (exam) { const c = clock(10, () => { slot.replaceChildren(); hear(); }); slot.append(tr("El audio empieza en "), c.node); } else slot.append(btn(tr("▶ Escuchar"), hear, "primary"));
 }
 
-export const kit = { top, clock, alive, btn, chips, recorder, coachBox, fixes, model, essayMarks };
+export const kit = { top, clock, alive, btn, chips, recorder, coachBox, fixes, model, essayMarks, talkMarks };
 export function flowTraining(stage, items, done) {
   const run = (it, box, mode, end) => { leave(); aloud(box, it, { mini: true, mode }, r => { leave(); end(r); }, kit); };
   run.btn = btn; run.score = p => react(p); flowDrill(stage, items, run, done);
 }
-const RUN = { rs, es, st: (...a) => speak("st", ...a), ra: (st, it, o, end) => aloud(st, it, o, end, kit), swt, fibd, fibw, wfd, hiw, di: (...a) => speak("di", ...a), rl: (...a) => speak("rl", ...a), sgd: (...a) => speak("sgd", ...a) };
+const RUN = { rs, es, ro, sst, st: (...a) => speak("st", ...a), ra: (st, it, o, end) => aloud(st, it, o, end, kit), swt, fibd, fibw, wfd, hiw, di: (...a) => speak("di", ...a), rl: (...a) => speak("rl", ...a), sgd: (...a) => speak("sgd", ...a) };
 export function runTask(type, item, stage, opts, end) { leave(); stage.replaceChildren(); let done = false; RUN[type](stage, item, opts, r => { if (done) return; done = true; leave(); end(r); }); }
 
 /* ---- pronunciation drills ---- */

@@ -48,7 +48,6 @@ export const secOn = k => sum(P.time[k]);
 
 // Days in a row with at least 10 minutes. Today only adds; it never breaks the count.
 export function streak() { let n = secOn(todayKey()) >= 600 ? 1 : 0; for (let i = 1; secOn(addDays(todayKey(), -i)) >= 600; i++) n++; return n; }
-export function setName(name) { P.me = { name: name.trim().slice(0, 40), at: Date.now() }; save(); }
 
 /* paid use this month, all devices */
 const ym = () => todayKey().slice(0, 7);
