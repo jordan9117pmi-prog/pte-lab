@@ -35,7 +35,7 @@ export function confetti(n = 36) {
 }
 
 // Phrases of the house. They stay the same in both languages.
-const GOOD = ["Perfect!", "¡Obvio!", "¡Eso sí es verdad!"], MISS = ["Brutico", "¡Jaaaaa!", "¡Pero para tomar, llámenlo!", "¡Lo llaman pa' bobo y está ocupado!"];
+const GOOD = ["Perfect!", "¡Obvio!", "¡Eso sí es verdad!", "¡Monstruo!"], MISS = ["Brutico", "¡Jaaaaa!", "¡Pero para tomar, llámenlo!", "¡Lo llaman pa' bobo y está ocupado!", "¡Mucho chucho!"];
 let combo = 0, misses = 0, last = null, said = "";
 const say = list => said = shuffle(list.filter(x => x !== said))[0];
 export const comboNow = () => combo;
