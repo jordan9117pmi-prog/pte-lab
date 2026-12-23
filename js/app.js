@@ -78,7 +78,7 @@ function B2(id, min, t, mix, dr) {
   const names = mix.map(([k, n]) => n + " " + TYPES[k].name).join(" · ") + (dr ? tr` · sonido: ${dr.title}` : "");
   return { id, min: Math.max(5, min), t, s: names, go: () => { const list = mix.flatMap(([k, n]) => pick(k, n)); runSet(list, { title: t, onEnd: () => { if (!dr) mark(id); }, then: dr ? () => { show(); drill(app, dr, () => { mark(id); route(); }); } : null }); } };
 }
-const hello = () => el("h1", null, "Welcome negro!");
+const hello = () => el("h1", null, "Welcome Negro!");
 // Share of today's session: finished blocks (plus the part done of the current one) or minutes, whichever is higher.
 function dayShare(extra = 0) { if (!P.start || P.start > todayKey()) return 0; const p = plan(), dn = P.done[todayKey()] || {}, n = p.filter(b => dn[b.id]).length; return Math.min(1, Math.max((n + (n < p.length ? extra : 0)) / p.length, secOn(todayKey()) / 60 / (weekend() ? 90 : 60))); }
 function weekDots() { const d = (new Date().getDay() + 6) % 7, mon = addDays(todayKey(), -d); return el("div", { class: "dots", role: "img", "aria-label": tr("Días practicados esta semana") }, [0, 1, 2, 3, 4, 5, 6].map(i => el("span", { class: (secOn(addDays(mon, i)) >= 600 ? "on" : "") + (i === d ? " now" : "") }, (lang === "en" ? "MTWTFSS" : "LMMJVSD")[i]))); }
