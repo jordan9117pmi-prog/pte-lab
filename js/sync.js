@@ -38,5 +38,6 @@ const later = debounce(pull, 20000);
 export function initSync() {
   onSave(() => S.ghToken && later());
   document.addEventListener("visibilitychange", () => { if (S.ghToken) pull(); });
+  addEventListener("online", () => { if (S.ghToken) pull(); });
   pull();
 }

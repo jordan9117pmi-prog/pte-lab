@@ -6,7 +6,7 @@ Dirección: `https://jordan9117pmi-prog.github.io/pte-lab/`
 
 ## Qué trae esta versión
 
-Semanas 1 a 4 de un plan de 12: Summarize Written Text, Describe Image, Fill in the Blanks (los dos tipos de Reading), Write from Dictation, Highlight Incorrect Words, Retell Lecture y Summarize Group Discussion. Incluye lecciones, collocations con repaso espaciado, sonidos, modo examen y un tablero contra los cuatro mínimos.
+Curso completo de 12 semanas, una hora de lunes a viernes y hora y media sábado y domingo. Trae las 22 tareas del examen (14 a fondo y 8 cortas), lecciones, expresiones con repaso espaciado, sonidos, trucos por tarea, modo examen y simulacros. Avance muestra el porcentaje del curso y un estimado por componente, que es un cálculo de la app y no un puntaje PTE.
 
 Todas las preguntas y los datos de las gráficas son originales. Los aciertos de la app y la guía de Azure **no son puntajes PTE**. Este proyecto no está afiliado a Pearson.
 

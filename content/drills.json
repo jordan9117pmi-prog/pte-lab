@@ -226,5 +226,157 @@
    "The lecture was about the history of the city.",
    "In contrast, the figure for the second group fell."
   ]
+ },
+ {
+  "id": "sh",
+  "w": 5,
+  "title": "sh / ch",
+  "tip": "«sh» es aire continuo, como pedir silencio: share. «ch» empieza con un golpe: chair.",
+  "pairs": [
+   [
+    "share",
+    "chair"
+   ],
+   [
+    "ship",
+    "chip"
+   ],
+   [
+    "wash",
+    "watch"
+   ],
+   [
+    "cash",
+    "catch"
+   ],
+   [
+    "shoes",
+    "choose"
+   ],
+   [
+    "sheep",
+    "cheap"
+   ]
+  ],
+  "lines": [
+   "She chose cheap shoes in the shop.",
+   "The chart shows the share of each country.",
+   "Children watch the ships near the beach.",
+   "Much of the research was published in March."
+  ]
+ },
+ {
+  "id": "jy",
+  "w": 6,
+  "title": "j / y",
+  "tip": "«y» es suave, casi una i: year. «j» empieza con la lengua tocando arriba: job.",
+  "pairs": [
+   [
+    "year",
+    "jeer"
+   ],
+   [
+    "yet",
+    "jet"
+   ],
+   [
+    "yolk",
+    "joke"
+   ],
+   [
+    "use",
+    "juice"
+   ],
+   [
+    "yam",
+    "jam"
+   ],
+   [
+    "your",
+    "jaw"
+   ]
+  ],
+  "lines": [
+   "Young people use the internet every year.",
+   "The project began in July last year.",
+   "You need a job and a year of experience.",
+   "The major change was in the energy budget."
+  ]
+ },
+ {
+  "id": "final",
+  "w": 7,
+  "title": "Consonante final",
+  "tip": "No te comas la última consonante. Déjala corta pero audible: cost, world, and.",
+  "pairs": [
+   [
+    "star",
+    "start"
+   ],
+   [
+    "car",
+    "card"
+   ],
+   [
+    "wall",
+    "world"
+   ],
+   [
+    "plan",
+    "plant"
+   ],
+   [
+    "buy",
+    "bite"
+   ],
+   [
+    "for",
+    "fort"
+   ]
+  ],
+  "lines": [
+   "The last test was about plant growth.",
+   "Most students work hard and arrive first.",
+   "The cost of land went up in the east.",
+   "It is a fact that the world must adapt."
+  ]
+ },
+ {
+  "id": "th",
+  "w": 8,
+  "title": "th",
+  "tip": "Saca un poco la lengua entre los dientes. En think sale solo aire; en this suena la voz.",
+  "pairs": [
+   [
+    "think",
+    "sink"
+   ],
+   [
+    "three",
+    "tree"
+   ],
+   [
+    "thank",
+    "tank"
+   ],
+   [
+    "they",
+    "day"
+   ],
+   [
+    "then",
+    "den"
+   ],
+   [
+    "mouth",
+    "mouse"
+   ]
+  ],
+  "lines": [
+   "They think that this is the third month.",
+   "The weather in the north is healthy.",
+   "There are three things in both graphs.",
+   "The other method is cheaper than this one."
+  ]
  }
 ]

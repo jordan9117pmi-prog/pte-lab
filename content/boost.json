@@ -1046,7 +1046,8 @@
    "why": [
     "No resta",
     "No penalty"
-   ]
+   ],
+   "go": "as"
   },
   {
    "n": "Multiple Choice, Multiple Answers",
@@ -1057,7 +1058,8 @@
    "why": [
     "Cada error resta 1",
     "Each mistake takes 1 away"
-   ]
+   ],
+   "go": "lm"
   },
   {
    "n": "Multiple Choice, Single Answer",
@@ -1068,7 +1070,8 @@
    "why": [
     "No resta",
     "No penalty"
-   ]
+   ],
+   "go": "ls"
   },
   {
    "n": "Highlight Correct Summary",
@@ -1079,7 +1082,8 @@
    "why": [
     "No resta",
     "No penalty"
-   ]
+   ],
+   "go": "hc"
   },
   {
    "n": "Select Missing Word",
@@ -1090,7 +1094,8 @@
    "why": [
     "No resta",
     "No penalty"
-   ]
+   ],
+   "go": "sm"
   },
   {
    "n": "Fill in the Blanks (Type In)",
@@ -1101,7 +1106,8 @@
    "why": [
     "1 punto por palabra bien escrita",
     "1 point per word spelled correctly"
-   ]
+   ],
+   "go": "lf"
   }
  ],
  "variants": [

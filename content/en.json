@@ -264,6 +264,191 @@
     "#Before you submit",
     "Count the words and check the spelling: with more than one mistake it is worth 0 of 2."
    ]
+  },
+  "l-meta": {
+   "title": "The goal: 60 with the English you already have",
+   "body": [
+    "You do not need perfect English. This course is not about a 90: it is about getting more points with what you know.",
+    "#What you control from today",
+    "*Speaking without stopping. If you miss a word, go on.",
+    "*Saying the endings: the -s in costs, the -ed in worked.",
+    "*Keeping a calm rhythm and lowering your voice at the end of the sentence.",
+    "*Using a simple structure for each task.",
+    "#How to use the answers in the app",
+    "*They are short on purpose: you can say them tomorrow.",
+    "*Do not memorise them. Copy the structure and change the ideas.",
+    "A short sentence said with confidence is worth more than a difficult one left in the middle."
+   ]
+  },
+  "l-reloj": {
+   "title": "Speaking against the clock",
+   "body": [
+    "In the exam the microphone closes after about 3 seconds of silence. The important thing is to start and not stop.",
+    "#Before you speak",
+    "*Breathe and decide only your first sentence.",
+    "*Wait for the tone and start at once.",
+    "#While you speak",
+    "*Sentences of 8 to 12 words. One idea per sentence.",
+    "*A short pause after each full stop, never in the middle.",
+    "*If you make a mistake, do not correct it. Go on.",
+    "Practise with exam mode on to get used to the clock."
+   ]
+  },
+  "l-finales": {
+   "title": "The final -s and -ed",
+   "body": [
+    "If you drop the last letter, the word changes and you lose content and pronunciation at the same time.",
+    "#The -s",
+    "*It always sounds, even if it is soft: costs, students, months.",
+    "*After s, sh, ch or x it adds a syllable: houses, boxes.",
+    "#The -ed",
+    "*Only one syllable in worked and planned. Do not say \"work-ed\".",
+    "*Two syllables only after t or d: started, needed.",
+    "#Trick",
+    "Link the ending to the next word: costs‿a lot, worked‿in. That way it sounds without effort."
+   ]
+  },
+  "l-tiempo-r": {
+   "title": "Share out your time in Reading",
+   "body": [
+    "Reading has one clock for the whole part: 23 to 30 minutes. Spending 5 minutes on one question takes points from two others.",
+    "#Times suggested by this app",
+    "*Dropdown: about 2 minutes each.",
+    "*Drag and Drop: a little more than 1 minute.",
+    "*Reorder Paragraph: a minute and a half.",
+    "*Multiple choice: choose quickly and go on.",
+    "#Rule for the gaps",
+    "Never leave a gap empty: it does not take points away. Put your best option and go on."
+   ]
+  },
+  "l-sim": {
+   "title": "How to use a practice test",
+   "body": [
+    "An official Pearson practice test is the only measure you can compare with the exam. It is optional and you pay for it separately.",
+    "#On the day",
+    "*Do it all at once, on a computer, with headphones and no breaks.",
+    "*Use your structures, even if they seem simple.",
+    "#After it",
+    "*Add the four scores in Progress. The app uses them to adjust your estimate.",
+    "*See which one is furthest from the minimum: that is where the extra time goes.",
+    "A low score in a practice test is not a failure. It tells you what to practise."
+   ]
+  },
+  "l-ensayo2": {
+   "title": "An essay in 20 minutes",
+   "body": [
+    "You do not need difficult words. You need four paragraphs, finished sentences and few spelling mistakes.",
+    "#Share out the time",
+    "*4 minutes: choose your opinion and two reasons with an example.",
+    "*13 minutes: write. About 60 words per paragraph.",
+    "*3 minutes: check the -s, the verbs and the spelling.",
+    "#If you go blank",
+    "*Think of someone you know: your family, your job, your city.",
+    "*Write For example, a person who… and say what happens to them.",
+    "If you are not sure how to spell a word, use an easier one."
+   ]
+  },
+  "l-orto": {
+   "title": "Spelling and full stops: easy points",
+   "body": [
+    "In summaries and the essay, spelling is worth 2 points: one mistake leaves 1 and more than one leaves 0.",
+    "#Always check",
+    "*A capital letter at the start and a full stop at the end.",
+    "*The -s of the plural and of he, she, it.",
+    "*Similar words: their and there, then and than.",
+    "#Words that are different from Spanish",
+    "*Double consonant: different, possible, necessary.",
+    "*With ph or th: photograph, theatre.",
+    "Choose one style, British or American, and do not mix them."
+   ]
+  },
+  "l-ritmo": {
+   "title": "Rhythm and intonation",
+   "body": [
+    "Speaking with rhythm is not speaking fast. It is making the important words long and going softly over the small ones.",
+    "#Where the strength goes",
+    "*Strong: nouns, verbs, numbers. The PRICE of HOUSES went UP.",
+    "*Soft: the, of, to, and, a.",
+    "#The voice",
+    "*Go up a little at the comma and down at the full stop.",
+    "*That way it is clear that you finished the idea, and you sound sure.",
+    "#One minute practice",
+    "Listen to a sentence, tap the table on each strong word and repeat it with the same beat."
+   ]
+  },
+  "l-unir": {
+   "title": "Three connectors are enough",
+   "body": [
+    "With although, because and so you can join almost any two ideas. It is better to use them well than to know twenty.",
+    "*Because gives the reason: People stay at home because it is cold.",
+    "*So gives the result: It is cold, so people stay at home.",
+    "*Although gives the contrast: People go out, although it is cold.",
+    "#Quick test",
+    "Is the second idea the reason, the result or the opposite? Then you know which one to use."
+   ]
+  },
+  "l-cortas": {
+   "title": "The eight short tasks",
+   "body": [
+    "They count little, so do not study them much. Learn the format, answer and save energy for the ones that count.",
+    "#No penalty: always answer",
+    "*Multiple choice with one answer, in Reading and in Listening.",
+    "*Highlight Correct Summary and Select Missing Word.",
+    "*Fill in the Blanks (Type In): write what you heard.",
+    "*Answer Short Question: one or two words.",
+    "#With penalty",
+    "*Multiple choice with several answers: choose only the surest one.",
+    "*Highlight Incorrect Words: mark only what sounded different."
+   ]
+  },
+  "l-errores": {
+   "title": "Fix your repeated mistakes",
+   "body": [
+    "At this point you do not need new topics. You need to stop repeating the same three mistakes.",
+    "#This week",
+    "*Look at your three lowest tasks in Progress. The session already gives them more time.",
+    "*Read the coach's corrections and write on paper the ones that repeat.",
+    "*Visit \"My weak words\" in the lab.",
+    "#One rule",
+    "Fix one thing at a time. Today only the -s, tomorrow only the pauses."
+   ]
+  },
+  "l-reservar": {
+   "title": "Book the exam or wait?",
+   "body": [
+    "The decision comes from the four scores, not from the average. The four minimums count together.",
+    "*If you pass all four in an official practice test with a few points to spare, book it.",
+    "*If one is below, give two weeks to that skill and measure again.",
+    "*The app's estimate is there to encourage you and show the direction. Do not decide with it alone.",
+    "Waiting two weeks costs less than repeating the exam."
+   ]
+  },
+  "l-secciones": {
+   "title": "Full sections and energy",
+   "body": [
+    "The exam takes about two hours. The tasks that count most in Listening come at the end, when you are tired.",
+    "#Train your energy",
+    "*Do the practice tests at the same time as your exam.",
+    "*Eat something light before and bring water for the break.",
+    "*Save time for Write from Dictation: it counts for Listening and Writing.",
+    "#If one task goes wrong",
+    "Breathe and forget it. The next one starts from zero."
+   ]
+  },
+  "l-ultima": {
+   "title": "The last week",
+   "body": [
+    "You have done the work. This week is for arriving calm and rested.",
+    "#Do",
+    "*Short sessions with tasks you already do well.",
+    "*Say your structures out loud, once a day.",
+    "*Sleep well on the two nights before.",
+    "#Do not",
+    "*New topics or long lists of words.",
+    "*Practice tests the day before.",
+    "#On the day",
+    "Take your ID, arrive early and speak as you practised: short sentences, clear endings, no stopping."
+   ]
   }
  },
  "drills": {
@@ -290,6 +475,22 @@
   "stress": {
    "title": "Stress and rhythm",
    "tip": "Make the important words longer and go quickly over the small ones (of, the, to, and). Think of the strong words as if they were in capital letters."
+  },
+  "sh": {
+   "title": "sh / ch",
+   "tip": "\"sh\" is continuous air, like asking for silence: share. \"ch\" starts with a tap: chair."
+  },
+  "jy": {
+   "title": "j / y",
+   "tip": "\"y\" is soft, almost like the Spanish i: year. \"j\" starts with the tongue touching the top: job."
+  },
+  "final": {
+   "title": "Final consonant",
+   "tip": "Do not drop the last consonant. Make it short but clear: cost, world, and."
+  },
+  "th": {
+   "title": "th",
+   "tip": "Put your tongue a little between your teeth. In think there is only air; in this the voice sounds."
   }
  },
  "cards": {
@@ -432,7 +633,171 @@
   "c137": "as a normal figure",
   "c138": "not on purpose",
   "c139": "for the near future",
-  "c140": "usually do something"
+  "c140": "usually do something",
+  "c141": "to ask for a job or a place",
+  "c142": "to pay or ask to keep a place for you",
+  "c143": "to give work to a teacher",
+  "c144": "to have no more of something",
+  "c145": "to get some information",
+  "c146": "to start a business or system",
+  "c147": "to make quieter, or to say no",
+  "c148": "to take action about a problem",
+  "c149": "to throw away or remove",
+  "c150": "to take care of someone or something",
+  "c151": "to come at the correct hour",
+  "c152": "to say that you need somebody",
+  "c153": "to have a certain material",
+  "c154": "to find something normal",
+  "c155": "to take something and give it back later",
+  "c156": "to give something for a short time",
+  "c157": "to be owned by",
+  "c158": "to have the same opinion as someone",
+  "c159": "to pay attention to a sound",
+  "c160": "to stay until something happens",
+  "c161": "before the moment when you need it",
+  "c162": "most of the time",
+  "c163": "especially",
+  "c164": "really",
+  "c165": "when you add everything",
+  "c166": "not less than",
+  "c167": "not more than",
+  "c168": "together, in one moment",
+  "c169": "in the beginning",
+  "c170": "when something finishes",
+  "c171": "not later than the last part of",
+  "c172": "because you wanted to do it",
+  "c173": "walking",
+  "c174": "not late",
+  "c175": "words that introduce one case",
+  "c176": "like, when you name some cases",
+  "c177": "because of, in a formal text",
+  "c178": "not including",
+  "c179": "as people wanted",
+  "c180": "not now, but before yes",
+  "c181": "to have a wrong idea of something",
+  "c182": "to offer an idea",
+  "c183": "to check that something is true",
+  "c184": "to decide what to do later",
+  "c185": "to earn",
+  "c186": "to write things one under another",
+  "c187": "to study one subject for some time",
+  "c188": "to move your body for your health",
+  "c189": "to help someone in a small way",
+  "c190": "to try as hard as you can",
+  "c191": "to break or hurt",
+  "c192": "to write the important words",
+  "c193": "to use a camera",
+  "c194": "first one person, then the other",
+  "c195": "to need many hours or days",
+  "c196": "to give what a person or animal needs",
+  "c197": "to do a test",
+  "c198": "something is wrong and you must solve it",
+  "c199": "to talk with somebody",
+  "c200": "to see something quickly",
+  "c201": "very good",
+  "c202": "cheap",
+  "c203": "far",
+  "c204": "not much time",
+  "c205": "many cars on the road",
+  "c206": "a lot of effort",
+  "c207": "the most important cause",
+  "c208": "a very important part",
+  "c209": "many different kinds",
+  "c210": "a lot of, in a formal text",
+  "c211": "buses and trains for everybody",
+  "c212": "the world is getting warmer",
+  "c213": "the money you need for food and rent",
+  "c214": "the hours when you do not work",
+  "c215": "normal days",
+  "c216": "those who live in the area",
+  "c217": "teenagers and people in their twenties",
+  "c218": "things that make you ill",
+  "c219": "a second result that you do not want",
+  "c220": "the busy time on the road",
+  "c221": "to become an adult",
+  "c222": "to stop trying",
+  "c223": "to continue",
+  "c224": "to stop working, for a machine",
+  "c225": "to mention, or to raise a child",
+  "c226": "to eat or use less",
+  "c227": "to write your information on a paper",
+  "c228": "to increase",
+  "c229": "to decrease",
+  "c230": "to go less fast",
+  "c231": "to make faster",
+  "c232": "to put in the rubbish",
+  "c233": "to become",
+  "c234": "to calculate or solve",
+  "c235": "to leave for a later date",
+  "c236": "the way a person sees something",
+  "c237": "good points and bad points",
+  "c238": "before the other points",
+  "c239": "the final point, also important",
+  "c240": "words before a short ending",
+  "c241": "words for the first side of an idea",
+  "c242": "a strong way to say although",
+  "c243": "with the purpose that",
+  "c244": "only if",
+  "c245": "immediately when",
+  "c246": "because something may happen",
+  "c247": "if not",
+  "c248": "a word for two possible answers",
+  "c249": "during the time that; also shows contrast",
+  "c250": "for that reason",
+  "c251": "and one more thing, in a formal text",
+  "c252": "to feel fear about",
+  "c253": "to be known by many people because of",
+  "c254": "to have no more space because there is so much",
+  "c255": "to be prepared",
+  "c256": "to have to explain your actions to a boss",
+  "c257": "to not want something any more",
+  "c258": "to think that something bad can happen",
+  "c259": "to feel happy about something you did",
+  "c260": "people must do it",
+  "c261": "to be almost the same on one point",
+  "c262": "to use your mind on a topic",
+  "c263": "to have as a topic",
+  "c264": "to get knowledge thanks to",
+  "c265": "to have as an origin",
+  "c266": "to give money and get a thing",
+  "c267": "to try to find",
+  "c268": "to have the same appearance as",
+  "c269": "to have a new opinion",
+  "c270": "to become thinner",
+  "c271": "to waste minutes",
+  "c272": "to need fewer minutes",
+  "c273": "to spend badly",
+  "c274": "to get the income you need",
+  "c275": "to get better at doing things",
+  "c276": "to show one case",
+  "c277": "to tell people what they should do",
+  "c278": "to speak to a group on a topic",
+  "c279": "to improve",
+  "c280": "to become more bad",
+  "c281": "to start to feel something is normal",
+  "c282": "to not get nervous",
+  "c283": "to not stop",
+  "c284": "to write and save information",
+  "c285": "to decide after thinking",
+  "c286": "to get what you worked for",
+  "c287": "to reply when someone asks",
+  "c288": "to do what is allowed",
+  "c289": "to pay for things of one type",
+  "c290": "to tell others what you think",
+  "c291": "to give a way to fix a problem",
+  "c292": "to make something late",
+  "c293": "to make cheaper",
+  "c294": "to have more things or people",
+  "c295": "to take care of nature",
+  "c296": "to start to be liked by many",
+  "c297": "to not get ill",
+  "c298": "to join an activity",
+  "c299": "sometimes",
+  "c300": "a number that is growing",
+  "c301": "slowly, one part after another",
+  "c302": "finally, after everything",
+  "c303": "words to say what you think",
+  "c304": "to have as its subject"
  },
  "why": {
   "fibd1": [
@@ -542,6 +907,306 @@
    "in order to",
    "hold an event",
    "be willing to"
+  ],
+  "fibd19": [
+   "rely on something",
+   "preserve food = keep it from going bad",
+   "carry goods",
+   "hardly = almost not"
+  ],
+  "fibd20": [
+   "depend on",
+   "which refers to the idea before it",
+   "turn into",
+   "because + subject + verb"
+  ],
+  "fibd21": [
+   "have an effect on",
+   "be introduced to someone",
+   "be left alone",
+   "something costs nothing"
+  ],
+  "fibd22": [
+   "one of the + superlative",
+   "whereas = contrast",
+   "value something for",
+   "cause damage"
+  ],
+  "fibd23": [
+   "more + adjective",
+   "measurements (that are) taken by",
+   "predict something",
+   "in terms of"
+  ],
+  "fibd24": [
+   "rent by the hour",
+   "invest in",
+   "know whether (yes or no)",
+   "learn from each other"
+  ],
+  "fibd25": [
+   "influence something",
+   "describe something as",
+   "contain something",
+   "results suggest that"
+  ],
+  "fibd26": [
+   "expect someone to do",
+   "gradually = little by little",
+   "take advantage of",
+   "along a line"
+  ],
+  "fibd27": [
+   "a base for",
+   "more of it",
+   "remove = take away",
+   "make something cheaper"
+  ],
+  "fibd28": [
+   "thousands of",
+   "fail to do",
+   "little + uncountable noun",
+   "link something to"
+  ],
+  "fibd29": [
+   "plant with",
+   "collect water",
+   "prevent something from doing",
+   "moreover adds an idea"
+  ],
+  "fibd30": [
+   "face a problem",
+   "deal with",
+   "set your own pace",
+   "at first"
+  ],
+  "fibd31": [
+   "more than",
+   "widely used",
+   "demand rises (no object)",
+   "obtain = get"
+  ],
+  "fibd32": [
+   "a great deal",
+   "such as",
+   "tell the truth",
+   "want to do"
+  ],
+  "fibd33": [
+   "easy to do",
+   "a steady supply of",
+   "withstand = resist",
+   "adjective + enough to"
+  ],
+  "fibd34": [
+   "improve the atmosphere",
+   "say that",
+   "less + adjective",
+   "object to"
+  ],
+  "fibd35": [
+   "because of + noun",
+   "feed on",
+   "speed up",
+   "be in a hurry"
+  ],
+  "fibd36": [
+   "be known as",
+   "long ago",
+   "keep a record of",
+   "be aware of"
+  ],
+  "fibd37": [
+   "far more + adjective",
+   "every time it is touched (passive)",
+   "exactly the same",
+   "learn from examples"
+  ],
+  "fibd38": [
+   "suffer from",
+   "in advance",
+   "during + noun",
+   "despite + noun"
+  ],
+  "fibd39": [
+   "without + -ing",
+   "require something",
+   "for this reason",
+   "as long as = only if"
+  ],
+  "fibd40": [
+   "annoy someone",
+   "issue a permit",
+   "feelings about",
+   "while = contrast"
+  ],
+  "fibd41": [
+   "be reluctant to do",
+   "rich in",
+   "accept easily (adverb)",
+   "add to"
+  ],
+  "fibd42": [
+   "in case = to be ready if",
+   "keep at a temperature",
+   "check whether",
+   "benefit from"
+  ],
+  "fibd43": [
+   "employ = give a job to",
+   "reveal a pattern",
+   "replace something",
+   "worried about"
+  ],
+  "fibd44": [
+   "at a time when",
+   "fall into disuse",
+   "used for leisure",
+   "as a result"
+  ],
+  "fibd45": [
+   "spend time doing",
+   "therefore = for this reason",
+   "how much",
+   "by + -ing"
+  ],
+  "fibd46": [
+   "travel through",
+   "as thick as",
+   "is damaged by (passive)",
+   "take several days"
+  ],
+  "fibd47": [
+   "put to good use",
+   "turn into",
+   "since = because",
+   "by + -ing"
+  ],
+  "fibd48": [
+   "follow something",
+   "gather on",
+   "be released into",
+   "sensitive to"
+  ],
+  "fibd49": [
+   "debate a question",
+   "encourage someone to do",
+   "on the other hand",
+   "pay for"
+  ],
+  "fibd50": [
+   "high tide",
+   "by + -ing",
+   "be regarded as",
+   "since then"
+  ],
+  "fibd51": [
+   "halfway through",
+   "in search of",
+   "seldom = almost never",
+   "beforehand = earlier"
+  ],
+  "fibd52": [
+   "sound + adjective",
+   "instead of + -ing",
+   "is lost (passive)",
+   "similar principles"
+  ],
+  "fibd53": [
+   "have to do",
+   "come together",
+   "remain + adjective",
+   "serve as"
+  ],
+  "fibd54": [
+   "by + -ing",
+   "measure how",
+   "become + adjective",
+   "does not + verb"
+  ],
+  "fibd55": [
+   "one in ten",
+   "be designed for",
+   "be forced to do",
+   "no longer"
+  ],
+  "fibd56": [
+   "grow in popularity",
+   "improve your mood",
+   "swim alone",
+   "may + base verb"
+  ],
+  "fibd57": [
+   "expect something to do",
+   "fairly = quite",
+   "easy on the eyes",
+   "meanwhile = at the same time"
+  ],
+  "fibd58": [
+   "warn someone of",
+   "avoid something",
+   "take advantage of",
+   "be outnumbered by"
+  ],
+  "fibd59": [
+   "even if",
+   "produce (verb)",
+   "be prepared to do",
+   "number of + plural noun"
+  ],
+  "fibd60": [
+   "have difficulty doing",
+   "stored in",
+   "make use of",
+   "a chance to + verb"
+  ],
+  "fibd61": [
+   "not merely = not only",
+   "close to",
+   "bring about = cause",
+   "most affected"
+  ],
+  "fibd62": [
+   "under trees",
+   "of better quality",
+   "provide something for",
+   "reduce something"
+  ],
+  "fibd63": [
+   "be of great help",
+   "work out = calculate",
+   "allow someone to do",
+   "unless = if not"
+  ],
+  "fibd64": [
+   "play a role in",
+   "take turns",
+   "whether ... or",
+   "what counts = what is important"
+  ],
+  "fibd65": [
+   "seem + adjective",
+   "lower the output",
+   "consume water",
+   "clean with a tool"
+  ],
+  "fibd66": [
+   "a year = every year",
+   "borrow = take for a time",
+   "use safely (adverb)",
+   "get to know"
+  ],
+  "fibd67": [
+   "ring, rang, rung",
+   "gain or lose time",
+   "nevertheless = in spite of that",
+   "hold a meeting"
+  ],
+  "fibd68": [
+   "guilty about + -ing",
+   "while + subject + verb",
+   "increase the risk of",
+   "apply to"
   ]
  }
 }

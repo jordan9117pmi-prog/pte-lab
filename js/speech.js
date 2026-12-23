@@ -16,7 +16,13 @@ let unlocked = false;
 function silent() { const n = 400, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, s) => [...s].forEach((c, i) => b[o + i] = c.charCodeAt(0));
   w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true); b.fill(128, 44); return URL.createObjectURL(new Blob([b], { type: "audio/wav" })); }
 // iPhone only lets a page play sound later if it played something during a tap first.
-addEventListener("pointerdown", () => { if (unlocked) return; unlocked = true; if (player.src) return; player.src = silent(); player.play().catch(() => {}); }, { passive: true });
+// Safari counts the end of a tap, not its start, so this waits for touchend or click and retries until it works.
+["touchend", "click", "keydown"].forEach(e => addEventListener(e, () => { if (unlocked) return; if (player.src && !player.paused) { unlocked = true; return; } if (!player.src) player.src = silent(); player.play().then(() => { unlocked = true; }, () => {}); }, { capture: true, passive: true }));
+// iPhone: play through the speaker even in silent mode, and switch only while the microphone is open.
+const audioMode = type => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) {} };
+audioMode("playback");
+// Keeps the screen on during a long audio or recording.
+let lock = null; export async function awake(on) { try { if (on && !lock) { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); } else if (!on && lock) { await lock.release(); lock = null; } } catch (e) {} }
 
 const live = new Map();
 async function liveTTS(text, v) {
@@ -71,7 +77,8 @@ export const cancelRecording = () => { if (current) current.abort(); };
 export async function record({ max, ref = "", against = "", onTick }) {
   cancelRecording(); stop();
   if (!navigator.mediaDevices?.getUserMedia) throw new Error(tr("este navegador no permite grabar"));
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  audioMode("play-and-record"); let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { audioMode("playback"); throw e; }
   const chunks = []; let mr = null;
   if (window.MediaRecorder) { try { mr = new MediaRecorder(stream); mr.ondataavailable = e => e.data.size && chunks.push(e.data); mr.start(1000); } catch (e) { mr = null; } }
   const segs = []; let rec = null, problem = "", over = false;
@@ -98,7 +105,7 @@ export async function record({ max, ref = "", against = "", onTick }) {
       await Promise.race([new Promise(r => rec.stopContinuousRecognitionAsync(r, r)), new Promise(r => setTimeout(r, 6000))]);
       try { rec.close(); } catch (e) {} addUse("mic", Math.round(secs));
     }
-    stream.getTracks().forEach(t => t.stop());
+    stream.getTracks().forEach(t => t.stop()); audioMode("playback");
     if (aborted) return resolve(null);
     const url = chunks.length ? URL.createObjectURL(new Blob(chunks, { type: chunks[0].type })) : null;
     resolve({ secs, url, problem, ...read(segs, ref || against), cloud: !!rec && segs.length > 0 });
@@ -113,7 +120,7 @@ export function read(segs, ref) {
     const b = j.NBest?.[0] || {}, pa = b.PronunciationAssessment || b; text.push(j.DisplayText || b.Display || "");
     const W = (b.Words || []).filter(w => !/Omission/.test((w.PronunciationAssessment || w).ErrorType || ""));
     if (pa.FluencyScore != null) { flu += pa.FluencyScore * W.length; n += W.length; }
-    for (const w of W) ws.push({ w: w.Word, acc: Math.round((w.PronunciationAssessment || w).AccuracyScore ?? 0), start: (w.Offset || 0) / 1e7, end: ((w.Offset || 0) + (w.Duration || 0)) / 1e7 });
+    for (const w of W) { const ph = w.Phonemes?.[w.Phonemes.length - 1], fin = ph && (ph.PronunciationAssessment || ph).AccuracyScore; ws.push({ w: w.Word, ...(fin == null ? {} : { fin: Math.round(fin) }), acc: Math.round((w.PronunciationAssessment || w).AccuracyScore ?? 0), start: (w.Offset || 0) / 1e7, end: ((w.Offset || 0) + (w.Duration || 0)) / 1e7 }); }
   }
   const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
   const out = { text: text.join(" ").trim(), words: ws, acc: avg(ws.map(w => w.acc)), flu: n ? Math.round(flu / n) : null, ...delivery(ws) };

@@ -1,5 +1,24 @@
 [
  {
+  "id": "l-meta",
+  "w": 1,
+  "type": "di",
+  "min": 4,
+  "title": "La meta: 60 con el inglés que ya tienes",
+  "body": [
+   "No tienes que hablar inglés perfecto. Este curso no busca un 90: busca que saques más puntos con lo que ya sabes.",
+   "#Lo que sí controlas desde hoy",
+   "*Hablar de corrido. Si te falla una palabra, sigue.",
+   "*Pronunciar los finales: la -s de costs, la -ed de worked.",
+   "*Llevar un ritmo tranquilo y bajar la voz al terminar la frase.",
+   "*Usar una estructura sencilla para cada tarea.",
+   "#Cómo usar las respuestas de la app",
+   "*Son cortas a propósito: puedes decirlas mañana mismo.",
+   "*No las memorices. Copia la estructura y cambia las ideas.",
+   "Una frase corta dicha con seguridad vale más que una frase difícil a medias."
+  ]
+ },
+ {
   "id": "l-forma",
   "w": 1,
   "type": "swt",
@@ -338,6 +357,228 @@
    "*After that, another speaker said that + tu oración.",
    "*In the end + la última idea que anotaste.",
    "La frase de transición te da tiempo para mirar el papel. Dila sin prisa, pero sin parar."
+  ]
+ },
+ {
+  "id": "l-reloj",
+  "w": 5,
+  "type": "rs",
+  "min": 5,
+  "title": "Speaking con reloj",
+  "body": [
+   "En el examen el micrófono se cierra después de unos 3 segundos de silencio. Lo importante es empezar y no parar.",
+   "#Antes de hablar",
+   "*Respira y decide solo tu primera frase.",
+   "*Espera el tono y empieza enseguida.",
+   "#Mientras hablas",
+   "*Frases de 8 a 12 palabras. Una idea por frase.",
+   "*Una pausa corta después de cada punto, nunca en la mitad.",
+   "*Si te equivocas, no te corrijas. Sigue.",
+   "Practica con el modo examen activado para acostumbrarte al reloj."
+  ]
+ },
+ {
+  "id": "l-finales",
+  "w": 5,
+  "type": "ra",
+  "min": 6,
+  "title": "La -s y la -ed del final",
+  "body": [
+   "Si te comes la última letra, la palabra cambia y pierdes contenido y pronunciación a la vez.",
+   "#La -s",
+   "*Suena siempre, aunque sea suave: costs, students, months.",
+   "*Después de s, sh, ch o x añade una sílaba: houses, boxes.",
+   "#La -ed",
+   "*Una sola sílaba en worked y planned. No digas «work-ed».",
+   "*Dos sílabas solo después de t o d: started, needed.",
+   "#Truco",
+   "Une el final con la palabra que sigue: costs‿a lot, worked‿in. Así suena sin esfuerzo."
+  ]
+ },
+ {
+  "id": "l-tiempo-r",
+  "w": 6,
+  "type": "fibd",
+  "min": 5,
+  "title": "Reparte tu tiempo en Reading",
+  "body": [
+   "Reading tiene un solo reloj para toda la parte: de 23 a 30 minutos. Gastar 5 minutos en una pregunta le quita puntos a otras dos.",
+   "#Tiempos sugeridos por esta app",
+   "*Dropdown: unos 2 minutos cada una.",
+   "*Drag and Drop: poco más de 1 minuto.",
+   "*Reorder Paragraph: 1 minuto y medio.",
+   "*Opción múltiple: marca rápido y sigue.",
+   "#Regla de los huecos",
+   "Nunca dejes un hueco vacío: no resta puntos. Pon tu mejor opción y sigue."
+  ]
+ },
+ {
+  "id": "l-sim",
+  "w": 6,
+  "type": "di",
+  "min": 5,
+  "title": "Cómo aprovechar un simulacro",
+  "body": [
+   "Un simulacro oficial de Pearson es la única medida comparable con el examen. Es opcional y se paga aparte.",
+   "#El día del simulacro",
+   "*Hazlo completo, en computador, con audífonos y sin pausas.",
+   "*Usa tus estructuras, aunque te parezcan simples.",
+   "#Después",
+   "*Agrega los cuatro puntajes en Avance. Con eso la app ajusta tu estimado.",
+   "*Mira cuál quedó más lejos del mínimo: ahí va el tiempo extra.",
+   "Un puntaje bajo en un simulacro no es un fracaso. Te dice qué practicar."
+  ]
+ },
+ {
+  "id": "l-ensayo2",
+  "w": 7,
+  "type": "es",
+  "min": 6,
+  "title": "Ensayo en 20 minutos",
+  "body": [
+   "No necesitas palabras difíciles. Necesitas cuatro párrafos, frases terminadas y pocas faltas de ortografía.",
+   "#Reparte el tiempo",
+   "*4 minutos: elige tu opinión y dos razones con ejemplo.",
+   "*13 minutos: escribe. Unas 60 palabras por párrafo.",
+   "*3 minutos: revisa las -s, los verbos y la ortografía.",
+   "#Si te quedas en blanco",
+   "*Piensa en alguien que conoces: tu familia, tu trabajo, tu ciudad.",
+   "*Escribe For example, a person who… y cuenta qué le pasa.",
+   "Si dudas de cómo se escribe una palabra, usa otra más fácil."
+  ]
+ },
+ {
+  "id": "l-orto",
+  "w": 7,
+  "type": "sst",
+  "min": 5,
+  "title": "Ortografía y puntos: puntos fáciles",
+  "body": [
+   "En los resúmenes y el ensayo la ortografía vale 2 puntos: un error deja 1 y más de uno deja 0.",
+   "#Revisa siempre",
+   "*Mayúscula al empezar y punto al final.",
+   "*La -s del plural y la de he, she, it.",
+   "*Palabras parecidas: their y there, then y than.",
+   "#Palabras que se escriben distinto al español",
+   "*Doble consonante: different, possible, necessary.",
+   "*Con ph o th: photograph, theatre.",
+   "Elige un estilo, británico o americano, y no los mezcles."
+  ]
+ },
+ {
+  "id": "l-ritmo",
+  "w": 8,
+  "type": "ra",
+  "min": 6,
+  "title": "Ritmo y entonación",
+  "body": [
+   "Hablar con ritmo no es hablar rápido. Es alargar las palabras importantes y pasar suave por las pequeñas.",
+   "#Dónde va la fuerza",
+   "*Fuertes: nombres, verbos, números. The PRICE of HOUSES went UP.",
+   "*Suaves: the, of, to, and, a.",
+   "#La voz",
+   "*Sube un poco en la coma y baja en el punto.",
+   "*Así se nota que terminaste la idea, y suenas seguro.",
+   "#Práctica de un minuto",
+   "Oye una frase, golpea la mesa con cada palabra fuerte y repítela con el mismo golpe."
+  ]
+ },
+ {
+  "id": "l-unir",
+  "w": 8,
+  "type": "swt",
+  "min": 5,
+  "title": "Tres conectores bastan",
+  "body": [
+   "Con although, because y so puedes unir casi cualquier par de ideas. Es mejor usarlos bien que conocer veinte.",
+   "*Because da la razón: People stay at home because it is cold.",
+   "*So da el resultado: It is cold, so people stay at home.",
+   "*Although da el contraste: People go out, although it is cold.",
+   "#Prueba rápida",
+   "¿La segunda idea es la razón, el resultado o lo contrario? Con eso ya sabes cuál usar."
+  ]
+ },
+ {
+  "id": "l-cortas",
+  "w": 9,
+  "type": "hiw",
+  "min": 6,
+  "title": "Las ocho tareas cortas",
+  "body": [
+   "Pesan poco, así que no las estudies mucho. Aprende el formato, contesta y guarda energía para las que sí suman.",
+   "#No restan: contesta siempre",
+   "*Opción múltiple con una respuesta, en Reading y en Listening.",
+   "*Highlight Correct Summary y Select Missing Word.",
+   "*Fill in the Blanks (Type In): escribe lo que oíste.",
+   "*Answer Short Question: una o dos palabras.",
+   "#Sí restan",
+   "*Opción múltiple con varias respuestas: marca solo la más segura.",
+   "*Highlight Incorrect Words: marca solo lo que oíste distinto."
+  ]
+ },
+ {
+  "id": "l-errores",
+  "w": 10,
+  "type": "wfd",
+  "min": 5,
+  "title": "Corrige tus errores repetidos",
+  "body": [
+   "A esta altura ya no necesitas temas nuevos. Necesitas dejar de repetir los mismos tres errores.",
+   "#Esta semana",
+   "*Mira en Avance tus tres tareas más bajas. La sesión ya les da más tiempo.",
+   "*Lee las correcciones del coach y escribe en papel las que se repiten.",
+   "*Pasa por «Mis palabras flojas» en el laboratorio.",
+   "#Una regla",
+   "Corrige una cosa a la vez. Hoy solo la -s, mañana solo las pausas."
+  ]
+ },
+ {
+  "id": "l-reservar",
+  "w": 10,
+  "type": "di",
+  "min": 4,
+  "title": "¿Reservar el examen o esperar?",
+  "body": [
+   "La decisión sale de los cuatro puntajes, no del promedio. Los cuatro mínimos cuentan a la vez.",
+   "*Si en un simulacro oficial pasas los cuatro con unos puntos de margen, reserva.",
+   "*Si uno queda por debajo, dedica dos semanas a ese componente y vuelve a medir.",
+   "*El estimado de la app sirve para animarte y ver la dirección. No decidas solo con él.",
+   "Esperar dos semanas cuesta menos que repetir el examen."
+  ]
+ },
+ {
+  "id": "l-secciones",
+  "w": 11,
+  "type": "sgd",
+  "min": 5,
+  "title": "Secciones completas y energía",
+  "body": [
+   "El examen dura unas dos horas. Las tareas que más suman en Listening llegan al final, cuando estás cansado.",
+   "#Entrena la energía",
+   "*Haz los simulacros a la misma hora que tu examen.",
+   "*Come algo ligero antes y lleva agua para el descanso.",
+   "*Guarda tiempo para Write from Dictation: suma a Listening y a Writing.",
+   "#Si una tarea sale mal",
+   "Respira y olvídala. La siguiente empieza de cero."
+  ]
+ },
+ {
+  "id": "l-ultima",
+  "w": 12,
+  "type": "rs",
+  "min": 5,
+  "title": "La última semana",
+  "body": [
+   "Ya hiciste el trabajo. Esta semana es para llegar tranquilo y descansado.",
+   "#Haz",
+   "*Sesiones cortas con tareas que ya te salen bien.",
+   "*Repasa tus estructuras en voz alta, una vez al día.",
+   "*Duerme bien las dos noches anteriores.",
+   "#No hagas",
+   "*Temas nuevos ni listas largas de palabras.",
+   "*Simulacros el día antes.",
+   "#Ese día",
+   "Lleva tu documento, llega con tiempo y habla como practicaste: frases cortas, finales claros, sin parar."
   ]
  }
 ]

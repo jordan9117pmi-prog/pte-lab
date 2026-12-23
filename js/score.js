@@ -102,4 +102,14 @@ const COMMON = new Set("about after again also although because been before bein
 export const keyWords = t => [...new Set(norm(t).filter(w => w.length > 3 && !COMMON.has(w) && !w.includes("'")))];
 // Repeat Sentence content, following the public rubric: 3 all words in order, 2 at least half, 1 less than half, 0 almost nothing.
 export function repeatContent(right, total, extra) { return !total || right < 2 && total > 3 ? 0 : right === total && !extra ? 3 : right / total >= .5 ? 2 : 1; }
+// Multiple choice: several answers lose 1 for each wrong option, never below 0.
+export function scoreChoice(n, picked) { const hit = picked.filter(Boolean).length, bad = picked.length - hit; return { hit, bad, pts: n > 1 ? Math.max(0, hit - bad) : hit }; }
+// Answer Short Question: any accepted answer, said as whole words.
+export const heardAnswer = (text, accepted) => { const s = " " + norm(text).join(" ") + " "; return accepted.some(a => s.includes(" " + norm(a).join(" ") + " ")); };
+// Endings in -s and -ed, and pace. fin is Azure's mark for the last sound of a word, when it sends one.
+const ENDS = /(?:[^su]s|es|[^e]ed)$/, NOT = new Set("this his is was has does goes less its yes gas bus plus always perhaps besides need speed seed feed indeed bed red led".split(" "));
+export function voiceNotes({ words: ws, wpm }) {
+  const e = ws.map(x => ({ ...x, k: norm(x.w)[0] || "" })).filter(x => x.k.length > 3 && ENDS.test(x.k) && !NOT.has(x.k) && x.fin != null);
+  return { ends: e.length, weak: [...new Set(e.filter(x => x.fin < 50).map(x => x.k))].slice(0, 5), pace: ws.length < 12 || !wpm ? "" : wpm < 95 ? "slow" : wpm > 175 ? "fast" : "good" };
+}
 export const pct = (a, b) => b ? Math.round(a / b * 100) : 0;

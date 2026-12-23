@@ -10,7 +10,7 @@ export function saveSettings() { try { localStorage.setItem(SK, JSON.stringify(S
 saveSettings();
 
 export const MIN = { l: 47, r: 48, w: 51, s: 54 };
-const blank = () => ({ v: 1, epoch: 0, updated: 0, start: "", startAt: 0, time: {}, srs: {}, weak: {}, hist: {}, voice: [], done: {}, lessons: {}, official: {}, gen: {}, use: {}, me: { name: "", at: 0 } });
+const blank = () => ({ v: 1, epoch: 0, updated: 0, start: "", startAt: 0, time: {}, srs: {}, weak: {}, hist: {}, voice: [], done: {}, lessons: {}, seen: {}, tips: {}, official: {}, gen: {}, use: {}, me: { name: "", at: 0 } });
 export let P = Object.assign(blank(), read(PK, {}));
 const subs = new Set(); export const onSave = f => subs.add(f);
 export function save(silent) { P.updated = Date.now(); try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} if (!silent) subs.forEach(f => f()); }
@@ -29,9 +29,10 @@ export function merge(a, b) {
   for (const k of keys("hist")) o.hist[k] = union(a.hist[k], b.hist[k]);
   for (const k of keys("gen")) o.gen[k] = union(a.gen[k], b.gen[k], 30);
   o.voice = union(a.voice, b.voice, 200);
+  o.seen = { ...a.seen, ...b.seen };
   for (const f of ["done", "lessons"]) for (const k of keys(f)) o[f][k] = Object.assign({}, a[f][k], b[f][k]);
   // time and paid use are kept per device, so two devices add up instead of overwriting each other
-  for (const f of ["time", "use"]) for (const k of keys(f)) { o[f][k] = {}; const x = a[f][k] || {}, y = b[f][k] || {}; for (const d of new Set([...Object.keys(x), ...Object.keys(y)])) o[f][k][d] = Math.max(x[d] || 0, y[d] || 0); }
+  for (const f of ["time", "use", "tips"]) for (const k of keys(f)) { o[f][k] = {}; const x = a[f][k] || {}, y = b[f][k] || {}; for (const d of new Set([...Object.keys(x), ...Object.keys(y)])) o[f][k][d] = Math.max(x[d] || 0, y[d] || 0); }
   const s = (b.startAt || 0) > (a.startAt || 0) ? b : a; o.start = s.start; o.startAt = s.startAt; o.updated = Math.max(a.updated, b.updated);
   return o;
 }
@@ -64,6 +65,12 @@ export function startCourse(k) { P.start = k; P.startAt = Date.now(); save(); }
 export function logHist(type, id, pct, extra = {}) { (P.hist[type] || (P.hist[type] = [])).push({ at: Date.now(), id, pct, ...extra }); P.hist[type] = P.hist[type].slice(-250); save(); }
 export const tries = (type, id) => (P.hist[type] || []).filter(h => h.id === id);
 export const lastAvg = (type, n = 6) => { const h = (P.hist[type] || []).filter(x => x.pct != null).slice(-n); return h.length ? Math.round(h.reduce((a, x) => a + x.pct, 0) / h.length) : null; };
+
+// Unique things done, for the course percentage.
+export function see(id) { if (!P.seen[id]) { P.seen[id] = 1; save(); } }
+// Did he use the trick? Kept per device, like the time.
+export function tipUsed(type, yes) { const u = P.tips[type + (yes ? ":y" : ":n")] || (P.tips[type + (yes ? ":y" : ":n")] = {}); u[S.dev] = (u[S.dev] || 0) + 1; save(); }
+export const tipShare = type => { const get = k => Object.entries(P.tips).filter(([t]) => type ? t === type + k : t.endsWith(k)).reduce((a, [, v]) => a + sum(v), 0), y = get(":y"), n = get(":n"); return y + n ? { y, n, pct: Math.round(y / (y + n) * 100) } : null; };
 
 /* spaced repetition */
 const GAP = [0, 1, 3, 7, 14, 30];

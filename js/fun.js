@@ -42,7 +42,9 @@ let combo = 0, misses = 0, last = null, said = "";
 const say = list => said = shuffle(list.filter(x => x !== said))[0];
 export const comboNow = () => combo;
 // Shown after each answer. It never blocks the screen and disappears by itself.
+const watch = new Set(); export const onReact = f => watch.add(f);
 export function react(pct) {
+  watch.forEach(f => f(pct));
   if (S.fun === false || pct == null) return;
   const lvl = pct >= 90 ? "happy" : pct >= 60 ? "calm" : "oops"; combo = lvl === "happy" ? combo + 1 : lvl === "oops" ? 0 : combo; misses = lvl === "oops" ? misses + 1 : 0;
   const three = lvl === "happy" && combo % 3 === 0, head = three ? "¡Ácido!" : lvl === "happy" ? say(GOOD) : lvl === "calm" ? tr("¡Casi!") : misses && misses % 3 === 0 ? say(MISS3) : say(MISS);

@@ -978,5 +978,1153 @@
   "t": "have a tendency to",
   "es": "tener tendencia a",
   "ex": "Old walls [have a tendency to] crack."
+ },
+ {
+  "id": "c141",
+  "w": 5,
+  "t": "apply for",
+  "es": "solicitar",
+  "ex": "You can [apply for] a scholarship online."
+ },
+ {
+  "id": "c142",
+  "w": 5,
+  "t": "book a room",
+  "es": "reservar una habitación",
+  "ex": "We [booked a room] near the station."
+ },
+ {
+  "id": "c143",
+  "w": 5,
+  "t": "hand in",
+  "es": "entregar",
+  "ex": "Please [hand in] your essay on Friday."
+ },
+ {
+  "id": "c144",
+  "w": 5,
+  "t": "run out of",
+  "es": "quedarse sin",
+  "ex": "The shop [ran out of] milk."
+ },
+ {
+  "id": "c145",
+  "w": 5,
+  "t": "find out",
+  "es": "averiguar, enterarse",
+  "ex": "I want to [find out] the price."
+ },
+ {
+  "id": "c146",
+  "w": 5,
+  "t": "set up",
+  "es": "montar, crear",
+  "ex": "They [set up] a small company."
+ },
+ {
+  "id": "c147",
+  "w": 5,
+  "t": "turn down",
+  "es": "rechazar; bajar el volumen",
+  "ex": "Could you [turn down] the music?"
+ },
+ {
+  "id": "c148",
+  "w": 5,
+  "t": "deal with",
+  "es": "ocuparse de",
+  "ex": "The manager will [deal with] the problem."
+ },
+ {
+  "id": "c149",
+  "w": 5,
+  "t": "get rid of",
+  "es": "deshacerse de",
+  "ex": "It is hard to [get rid of] old habits."
+ },
+ {
+  "id": "c150",
+  "w": 5,
+  "t": "look after",
+  "es": "cuidar",
+  "ex": "Neighbours [look after] the garden."
+ },
+ {
+  "id": "c151",
+  "w": 5,
+  "t": "arrive on time",
+  "es": "llegar a tiempo",
+  "ex": "Trains rarely [arrive on time] in winter."
+ },
+ {
+  "id": "c152",
+  "w": 5,
+  "t": "ask for help",
+  "es": "pedir ayuda",
+  "ex": "Do not be afraid to [ask for help]."
+ },
+ {
+  "id": "c153",
+  "w": 5,
+  "t": "be made of",
+  "es": "estar hecho de",
+  "ex": "The table [is made of] wood."
+ },
+ {
+  "id": "c154",
+  "w": 5,
+  "t": "be used to",
+  "es": "estar acostumbrado a",
+  "ex": "She [is used to] cold weather."
+ },
+ {
+  "id": "c155",
+  "w": 5,
+  "t": "borrow from",
+  "es": "pedir prestado a",
+  "ex": "I [borrowed] a pen [from] my friend."
+ },
+ {
+  "id": "c156",
+  "w": 5,
+  "t": "lend to",
+  "es": "prestar a",
+  "ex": "The library [lends] laptops [to] students."
+ },
+ {
+  "id": "c157",
+  "w": 5,
+  "t": "belong to",
+  "es": "pertenecer a",
+  "ex": "This land [belongs to] the city."
+ },
+ {
+  "id": "c158",
+  "w": 5,
+  "t": "agree with",
+  "es": "estar de acuerdo con",
+  "ex": "I [agree with] the second speaker."
+ },
+ {
+  "id": "c159",
+  "w": 5,
+  "t": "listen to",
+  "es": "escuchar",
+  "ex": "People [listen to] music on the train."
+ },
+ {
+  "id": "c160",
+  "w": 5,
+  "t": "wait for",
+  "es": "esperar",
+  "ex": "We [waited for] the results."
+ },
+ {
+  "id": "c161",
+  "w": 6,
+  "t": "in advance",
+  "es": "con anticipación",
+  "ex": "Buy your ticket [in advance]."
+ },
+ {
+  "id": "c162",
+  "w": 6,
+  "t": "in general",
+  "es": "en general",
+  "ex": "[In general], cities are warmer than villages."
+ },
+ {
+  "id": "c163",
+  "w": 6,
+  "t": "in particular",
+  "es": "en particular",
+  "ex": "The report mentions one city [in particular]."
+ },
+ {
+  "id": "c164",
+  "w": 6,
+  "t": "in fact",
+  "es": "de hecho",
+  "ex": "It looks easy; [in fact], it is difficult."
+ },
+ {
+  "id": "c165",
+  "w": 6,
+  "t": "in total",
+  "es": "en total",
+  "ex": "There were forty people [in total]."
+ },
+ {
+  "id": "c166",
+  "w": 6,
+  "t": "at least",
+  "es": "al menos",
+  "ex": "You need [at least] two references."
+ },
+ {
+  "id": "c167",
+  "w": 6,
+  "t": "at most",
+  "es": "como máximo",
+  "ex": "The trip takes two hours [at most]."
+ },
+ {
+  "id": "c168",
+  "w": 6,
+  "t": "at the same time",
+  "es": "al mismo tiempo",
+  "ex": "They work and study [at the same time]."
+ },
+ {
+  "id": "c169",
+  "w": 6,
+  "t": "at first",
+  "es": "al principio",
+  "ex": "[At first], the task seemed simple."
+ },
+ {
+  "id": "c170",
+  "w": 6,
+  "t": "at the end of",
+  "es": "al final de",
+  "ex": "There is a test [at the end of] the course."
+ },
+ {
+  "id": "c171",
+  "w": 6,
+  "t": "by the end of",
+  "es": "para el final de",
+  "ex": "The bridge will be ready [by the end of] May."
+ },
+ {
+  "id": "c172",
+  "w": 6,
+  "t": "on purpose",
+  "es": "a propósito",
+  "ex": "He did not do it [on purpose]."
+ },
+ {
+  "id": "c173",
+  "w": 6,
+  "t": "on foot",
+  "es": "a pie",
+  "ex": "Many students come [on foot]."
+ },
+ {
+  "id": "c174",
+  "w": 6,
+  "t": "on time",
+  "es": "puntual",
+  "ex": "The lecture started [on time]."
+ },
+ {
+  "id": "c175",
+  "w": 6,
+  "t": "for example",
+  "es": "por ejemplo",
+  "ex": "Some birds, [for example] owls, hunt at night."
+ },
+ {
+  "id": "c176",
+  "w": 6,
+  "t": "such as",
+  "es": "tales como",
+  "ex": "Metals [such as] copper are expensive."
+ },
+ {
+  "id": "c177",
+  "w": 6,
+  "t": "due to",
+  "es": "debido a",
+  "ex": "The flight was late [due to] snow."
+ },
+ {
+  "id": "c178",
+  "w": 6,
+  "t": "apart from",
+  "es": "aparte de",
+  "ex": "[Apart from] the price, I like it."
+ },
+ {
+  "id": "c179",
+  "w": 6,
+  "t": "according to plan",
+  "es": "según lo planeado",
+  "ex": "Everything went [according to plan]."
+ },
+ {
+  "id": "c180",
+  "w": 6,
+  "t": "no longer",
+  "es": "ya no",
+  "ex": "The factory is [no longer] open."
+ },
+ {
+  "id": "c181",
+  "w": 7,
+  "t": "make a mistake about",
+  "es": "equivocarse en",
+  "ex": "They [made a mistake about] the date."
+ },
+ {
+  "id": "c182",
+  "w": 7,
+  "t": "make a suggestion",
+  "es": "hacer una sugerencia",
+  "ex": "May I [make a suggestion]?"
+ },
+ {
+  "id": "c183",
+  "w": 7,
+  "t": "make sure",
+  "es": "asegurarse",
+  "ex": "[Make sure] that the door is closed."
+ },
+ {
+  "id": "c184",
+  "w": 7,
+  "t": "make a plan",
+  "es": "hacer un plan",
+  "ex": "The group [made a plan] for the week."
+ },
+ {
+  "id": "c185",
+  "w": 7,
+  "t": "make money",
+  "es": "ganar dinero",
+  "ex": "The app does not [make money] yet."
+ },
+ {
+  "id": "c186",
+  "w": 7,
+  "t": "make a list",
+  "es": "hacer una lista",
+  "ex": "[Make a list] before you go shopping."
+ },
+ {
+  "id": "c187",
+  "w": 7,
+  "t": "do a course",
+  "es": "hacer un curso",
+  "ex": "She is [doing a course] in design."
+ },
+ {
+  "id": "c188",
+  "w": 7,
+  "t": "do exercise",
+  "es": "hacer ejercicio",
+  "ex": "Adults should [do exercise] every day."
+ },
+ {
+  "id": "c189",
+  "w": 7,
+  "t": "do a favour",
+  "es": "hacer un favor",
+  "ex": "Could you [do] me [a favour]?"
+ },
+ {
+  "id": "c190",
+  "w": 7,
+  "t": "do your best",
+  "es": "dar lo mejor de ti",
+  "ex": "Just [do your best] in the exam."
+ },
+ {
+  "id": "c191",
+  "w": 7,
+  "t": "do damage to",
+  "es": "hacer daño a",
+  "ex": "The storm [did damage to] many roofs."
+ },
+ {
+  "id": "c192",
+  "w": 7,
+  "t": "take notes",
+  "es": "tomar notas",
+  "ex": "[Take notes] during the lecture."
+ },
+ {
+  "id": "c193",
+  "w": 7,
+  "t": "take a photo",
+  "es": "tomar una foto",
+  "ex": "Visitors may not [take photos]."
+ },
+ {
+  "id": "c194",
+  "w": 7,
+  "t": "take turns",
+  "es": "turnarse",
+  "ex": "The speakers [took turns] to answer."
+ },
+ {
+  "id": "c195",
+  "w": 7,
+  "t": "take time",
+  "es": "tomar tiempo",
+  "ex": "Learning a language [takes time]."
+ },
+ {
+  "id": "c196",
+  "w": 7,
+  "t": "take care of",
+  "es": "cuidar de",
+  "ex": "Volunteers [take care of] the animals."
+ },
+ {
+  "id": "c197",
+  "w": 7,
+  "t": "take an exam",
+  "es": "presentar un examen",
+  "ex": "You will [take an exam] in June."
+ },
+ {
+  "id": "c198",
+  "w": 7,
+  "t": "have a problem with",
+  "es": "tener un problema con",
+  "ex": "We [have a problem with] the printer."
+ },
+ {
+  "id": "c199",
+  "w": 7,
+  "t": "have a conversation",
+  "es": "tener una conversación",
+  "ex": "They [had a conversation] about money."
+ },
+ {
+  "id": "c200",
+  "w": 7,
+  "t": "have a look at",
+  "es": "echar un vistazo a",
+  "ex": "[Have a look at] this graph."
+ },
+ {
+  "id": "c201",
+  "w": 8,
+  "t": "high quality",
+  "es": "alta calidad",
+  "ex": "The shop sells [high quality] tools."
+ },
+ {
+  "id": "c202",
+  "w": 8,
+  "t": "low cost",
+  "es": "bajo costo",
+  "ex": "It is a [low cost] solution."
+ },
+ {
+  "id": "c203",
+  "w": 8,
+  "t": "long distance",
+  "es": "larga distancia",
+  "ex": "Birds fly [long distances]."
+ },
+ {
+  "id": "c204",
+  "w": 8,
+  "t": "short period",
+  "es": "periodo corto",
+  "ex": "It worked for a [short period]."
+ },
+ {
+  "id": "c205",
+  "w": 8,
+  "t": "heavy traffic",
+  "es": "tráfico pesado",
+  "ex": "We were late because of [heavy traffic]."
+ },
+ {
+  "id": "c206",
+  "w": 8,
+  "t": "hard work",
+  "es": "trabajo duro",
+  "ex": "Success needs [hard work]."
+ },
+ {
+  "id": "c207",
+  "w": 8,
+  "t": "main reason",
+  "es": "razón principal",
+  "ex": "The [main reason] is the price."
+ },
+ {
+  "id": "c208",
+  "w": 8,
+  "t": "key role",
+  "es": "papel clave",
+  "ex": "Parents have a [key role] in education."
+ },
+ {
+  "id": "c209",
+  "w": 8,
+  "t": "wide variety",
+  "es": "gran variedad",
+  "ex": "The market offers a [wide variety] of fruit."
+ },
+ {
+  "id": "c210",
+  "w": 8,
+  "t": "great deal of",
+  "es": "gran cantidad de",
+  "ex": "It takes a [great deal of] energy."
+ },
+ {
+  "id": "c211",
+  "w": 8,
+  "t": "public transport",
+  "es": "transporte público",
+  "ex": "Good [public transport] reduces traffic."
+ },
+ {
+  "id": "c212",
+  "w": 8,
+  "t": "climate change",
+  "es": "cambio climático",
+  "ex": "[Climate change] affects farmers."
+ },
+ {
+  "id": "c213",
+  "w": 8,
+  "t": "living costs",
+  "es": "costo de vida",
+  "ex": "[Living costs] are high in the capital."
+ },
+ {
+  "id": "c214",
+  "w": 8,
+  "t": "free time",
+  "es": "tiempo libre",
+  "ex": "What do you do in your [free time]?"
+ },
+ {
+  "id": "c215",
+  "w": 8,
+  "t": "daily life",
+  "es": "vida diaria",
+  "ex": "Technology is part of [daily life]."
+ },
+ {
+  "id": "c216",
+  "w": 8,
+  "t": "local people",
+  "es": "gente local",
+  "ex": "The hotel employs [local people]."
+ },
+ {
+  "id": "c217",
+  "w": 8,
+  "t": "young people",
+  "es": "los jóvenes",
+  "ex": "Many [young people] live with their parents."
+ },
+ {
+  "id": "c218",
+  "w": 8,
+  "t": "health problems",
+  "es": "problemas de salud",
+  "ex": "Noise can cause [health problems]."
+ },
+ {
+  "id": "c219",
+  "w": 8,
+  "t": "side effect",
+  "es": "efecto secundario",
+  "ex": "The medicine has one [side effect]."
+ },
+ {
+  "id": "c220",
+  "w": 8,
+  "t": "rush hour",
+  "es": "hora pico",
+  "ex": "Avoid the train at [rush hour]."
+ },
+ {
+  "id": "c221",
+  "w": 9,
+  "t": "grow up",
+  "es": "crecer, criarse",
+  "ex": "She [grew up] in a small town."
+ },
+ {
+  "id": "c222",
+  "w": 9,
+  "t": "give up",
+  "es": "rendirse, dejar de",
+  "ex": "Do not [give up] after one mistake."
+ },
+ {
+  "id": "c223",
+  "w": 9,
+  "t": "carry on",
+  "es": "continuar",
+  "ex": "[Carry on] speaking if you miss a word."
+ },
+ {
+  "id": "c224",
+  "w": 9,
+  "t": "break down",
+  "es": "averiarse",
+  "ex": "The bus [broke down] on the way."
+ },
+ {
+  "id": "c225",
+  "w": 9,
+  "t": "bring up",
+  "es": "criar; mencionar",
+  "ex": "He [brought up] an interesting point."
+ },
+ {
+  "id": "c226",
+  "w": 9,
+  "t": "cut down on",
+  "es": "reducir el consumo de",
+  "ex": "Doctors say we should [cut down on] sugar."
+ },
+ {
+  "id": "c227",
+  "w": 9,
+  "t": "fill in",
+  "es": "rellenar",
+  "ex": "Please [fill in] the form."
+ },
+ {
+  "id": "c228",
+  "w": 9,
+  "t": "go up",
+  "es": "subir",
+  "ex": "Prices [go up] every year."
+ },
+ {
+  "id": "c229",
+  "w": 9,
+  "t": "go down",
+  "es": "bajar",
+  "ex": "The number of visitors [went down]."
+ },
+ {
+  "id": "c230",
+  "w": 9,
+  "t": "slow down",
+  "es": "reducir la velocidad",
+  "ex": "Cars must [slow down] near schools."
+ },
+ {
+  "id": "c231",
+  "w": 9,
+  "t": "speed up",
+  "es": "acelerar",
+  "ex": "Heat can [speed up] the process."
+ },
+ {
+  "id": "c232",
+  "w": 9,
+  "t": "throw away",
+  "es": "botar",
+  "ex": "Families [throw away] a lot of food."
+ },
+ {
+  "id": "c233",
+  "w": 9,
+  "t": "turn into",
+  "es": "convertirse en",
+  "ex": "The old station [turned into] a museum."
+ },
+ {
+  "id": "c234",
+  "w": 9,
+  "t": "work out",
+  "es": "resolver; hacer ejercicio",
+  "ex": "We need to [work out] the total cost."
+ },
+ {
+  "id": "c235",
+  "w": 9,
+  "t": "put off",
+  "es": "aplazar",
+  "ex": "They [put off] the meeting until May."
+ },
+ {
+  "id": "c236",
+  "w": 9,
+  "t": "point of view",
+  "es": "punto de vista",
+  "ex": "From my [point of view], it is a good idea."
+ },
+ {
+  "id": "c237",
+  "w": 9,
+  "t": "pros and cons",
+  "es": "ventajas y desventajas",
+  "ex": "Let us compare the [pros and cons]."
+ },
+ {
+  "id": "c238",
+  "w": 9,
+  "t": "first of all",
+  "es": "en primer lugar",
+  "ex": "[First of all], we need more data."
+ },
+ {
+  "id": "c239",
+  "w": 9,
+  "t": "last but not least",
+  "es": "por último, pero no menos importante",
+  "ex": "[Last but not least], it is cheap."
+ },
+ {
+  "id": "c240",
+  "w": 9,
+  "t": "to sum up",
+  "es": "para resumir",
+  "ex": "[To sum up], the plan works well."
+ },
+ {
+  "id": "c241",
+  "w": 10,
+  "t": "on the one hand",
+  "es": "por un lado",
+  "ex": "[On the one hand], it is fast."
+ },
+ {
+  "id": "c242",
+  "w": 10,
+  "t": "even though",
+  "es": "aunque",
+  "ex": "They came [even though] it was raining."
+ },
+ {
+  "id": "c243",
+  "w": 10,
+  "t": "so that",
+  "es": "para que",
+  "ex": "Speak slowly [so that] everyone understands."
+ },
+ {
+  "id": "c244",
+  "w": 10,
+  "t": "as long as",
+  "es": "siempre que",
+  "ex": "You can stay [as long as] you are quiet."
+ },
+ {
+  "id": "c245",
+  "w": 10,
+  "t": "as soon as",
+  "es": "tan pronto como",
+  "ex": "Call me [as soon as] you arrive."
+ },
+ {
+  "id": "c246",
+  "w": 10,
+  "t": "in case",
+  "es": "por si acaso",
+  "ex": "Take a coat [in case] it rains."
+ },
+ {
+  "id": "c247",
+  "w": 10,
+  "t": "unless",
+  "es": "a menos que",
+  "ex": "You cannot enter [unless] you have a card."
+ },
+ {
+  "id": "c248",
+  "w": 10,
+  "t": "whether",
+  "es": "si (o no)",
+  "ex": "I do not know [whether] it is true."
+ },
+ {
+  "id": "c249",
+  "w": 10,
+  "t": "while",
+  "es": "mientras (que)",
+  "ex": "Some gained time, [while] others lost it."
+ },
+ {
+  "id": "c250",
+  "w": 10,
+  "t": "therefore",
+  "es": "por lo tanto",
+  "ex": "It is cheap; [therefore], many people buy it."
+ },
+ {
+  "id": "c251",
+  "w": 10,
+  "t": "moreover",
+  "es": "además",
+  "ex": "It is fast. [Moreover], it is safe."
+ },
+ {
+  "id": "c252",
+  "w": 10,
+  "t": "be afraid of",
+  "es": "tener miedo de",
+  "ex": "Many people [are afraid of] mistakes."
+ },
+ {
+  "id": "c253",
+  "w": 10,
+  "t": "be famous for",
+  "es": "ser famoso por",
+  "ex": "The town [is famous for] its bread."
+ },
+ {
+  "id": "c254",
+  "w": 10,
+  "t": "be full of",
+  "es": "estar lleno de",
+  "ex": "The streets [were full of] people."
+ },
+ {
+  "id": "c255",
+  "w": 10,
+  "t": "be ready to",
+  "es": "estar listo para",
+  "ex": "The team [is ready to] start."
+ },
+ {
+  "id": "c256",
+  "w": 10,
+  "t": "be responsible to",
+  "es": "responder ante",
+  "ex": "Managers [are responsible to] the owners."
+ },
+ {
+  "id": "c257",
+  "w": 10,
+  "t": "be tired of",
+  "es": "estar cansado de",
+  "ex": "Residents [are tired of] the noise."
+ },
+ {
+  "id": "c258",
+  "w": 10,
+  "t": "be worried about",
+  "es": "estar preocupado por",
+  "ex": "Parents [are worried about] the cost."
+ },
+ {
+  "id": "c259",
+  "w": 10,
+  "t": "be proud of",
+  "es": "estar orgulloso de",
+  "ex": "She [is proud of] her work."
+ },
+ {
+  "id": "c260",
+  "w": 10,
+  "t": "be necessary to",
+  "es": "ser necesario",
+  "ex": "It [is necessary to] book a seat."
+ },
+ {
+  "id": "c261",
+  "w": 11,
+  "t": "be similar in",
+  "es": "parecerse en",
+  "ex": "The two cities [are similar in] size."
+ },
+ {
+  "id": "c262",
+  "w": 11,
+  "t": "think about",
+  "es": "pensar en",
+  "ex": "[Think about] the main idea first."
+ },
+ {
+  "id": "c263",
+  "w": 11,
+  "t": "talk about",
+  "es": "hablar de",
+  "ex": "The speaker [talked about] rivers."
+ },
+ {
+  "id": "c264",
+  "w": 11,
+  "t": "learn from",
+  "es": "aprender de",
+  "ex": "We [learn from] our mistakes."
+ },
+ {
+  "id": "c265",
+  "w": 11,
+  "t": "come from",
+  "es": "venir de",
+  "ex": "Most coffee [comes from] warm countries."
+ },
+ {
+  "id": "c266",
+  "w": 11,
+  "t": "pay for",
+  "es": "pagar (algo)",
+  "ex": "Who will [pay for] the repairs?"
+ },
+ {
+  "id": "c267",
+  "w": 11,
+  "t": "look for",
+  "es": "buscar",
+  "ex": "She is [looking for] a new job."
+ },
+ {
+  "id": "c268",
+  "w": 11,
+  "t": "look like",
+  "es": "parecerse a",
+  "ex": "The building [looks like] a ship."
+ },
+ {
+  "id": "c269",
+  "w": 11,
+  "t": "change your mind",
+  "es": "cambiar de opinión",
+  "ex": "You can [change your mind] later."
+ },
+ {
+  "id": "c270",
+  "w": 11,
+  "t": "lose weight",
+  "es": "bajar de peso",
+  "ex": "Walking helps people to [lose weight]."
+ },
+ {
+  "id": "c271",
+  "w": 11,
+  "t": "lose time",
+  "es": "perder tiempo",
+  "ex": "Do not [lose time] with one question."
+ },
+ {
+  "id": "c272",
+  "w": 11,
+  "t": "save time",
+  "es": "ahorrar tiempo",
+  "ex": "Online forms [save time]."
+ },
+ {
+  "id": "c273",
+  "w": 11,
+  "t": "waste money",
+  "es": "malgastar dinero",
+  "ex": "The city [wasted money] on the project."
+ },
+ {
+  "id": "c274",
+  "w": 11,
+  "t": "earn a living",
+  "es": "ganarse la vida",
+  "ex": "He [earns a living] as a carpenter."
+ },
+ {
+  "id": "c275",
+  "w": 11,
+  "t": "improve your skills",
+  "es": "mejorar tus habilidades",
+  "ex": "The course helps you to [improve your skills]."
+ },
+ {
+  "id": "c276",
+  "w": 11,
+  "t": "give an example",
+  "es": "dar un ejemplo",
+  "ex": "Always [give an example] in your essay."
+ },
+ {
+  "id": "c277",
+  "w": 11,
+  "t": "give advice",
+  "es": "dar consejos",
+  "ex": "Teachers [give advice] to new students."
+ },
+ {
+  "id": "c278",
+  "w": 11,
+  "t": "give a talk",
+  "es": "dar una charla",
+  "ex": "A scientist [gave a talk] about bees."
+ },
+ {
+  "id": "c279",
+  "w": 11,
+  "t": "get better",
+  "es": "mejorar",
+  "ex": "Your fluency will [get better] with practice."
+ },
+ {
+  "id": "c280",
+  "w": 11,
+  "t": "get worse",
+  "es": "empeorar",
+  "ex": "The traffic is [getting worse]."
+ },
+ {
+  "id": "c281",
+  "w": 12,
+  "t": "get used to",
+  "es": "acostumbrarse a",
+  "ex": "You will [get used to] the accent."
+ },
+ {
+  "id": "c282",
+  "w": 12,
+  "t": "keep calm",
+  "es": "mantener la calma",
+  "ex": "[Keep calm] and finish the sentence."
+ },
+ {
+  "id": "c283",
+  "w": 12,
+  "t": "keep going",
+  "es": "seguir adelante",
+  "ex": "If you miss a word, [keep going]."
+ },
+ {
+  "id": "c284",
+  "w": 12,
+  "t": "keep a record",
+  "es": "llevar un registro",
+  "ex": "Nurses [keep a record] of every patient."
+ },
+ {
+  "id": "c285",
+  "w": 12,
+  "t": "reach a conclusion",
+  "es": "llegar a una conclusión",
+  "ex": "Both teams [reached] the same [conclusion]."
+ },
+ {
+  "id": "c286",
+  "w": 12,
+  "t": "reach a goal",
+  "es": "alcanzar una meta",
+  "ex": "She [reached] her [goal] in three months."
+ },
+ {
+  "id": "c287",
+  "w": 12,
+  "t": "answer a question",
+  "es": "responder una pregunta",
+  "ex": "He [answered] every [question]."
+ },
+ {
+  "id": "c288",
+  "w": 12,
+  "t": "follow the rules",
+  "es": "seguir las reglas",
+  "ex": "All drivers must [follow the rules]."
+ },
+ {
+  "id": "c289",
+  "w": 12,
+  "t": "spend money on",
+  "es": "gastar dinero en",
+  "ex": "Tourists [spend money on] food and trips."
+ },
+ {
+  "id": "c290",
+  "w": 12,
+  "t": "share an idea",
+  "es": "compartir una idea",
+  "ex": "Workers can [share] their [ideas] online."
+ },
+ {
+  "id": "c291",
+  "w": 12,
+  "t": "offer a solution",
+  "es": "ofrecer una solución",
+  "ex": "The mayor [offered a solution]."
+ },
+ {
+  "id": "c292",
+  "w": 12,
+  "t": "cause a delay",
+  "es": "causar un retraso",
+  "ex": "The snow [caused a delay]."
+ },
+ {
+  "id": "c293",
+  "w": 12,
+  "t": "reduce the cost",
+  "es": "reducir el costo",
+  "ex": "New machines [reduce the cost]."
+ },
+ {
+  "id": "c294",
+  "w": 12,
+  "t": "increase the number of",
+  "es": "aumentar el número de",
+  "ex": "They will [increase the number of] buses."
+ },
+ {
+  "id": "c295",
+  "w": 12,
+  "t": "protect the environment",
+  "es": "proteger el medio ambiente",
+  "ex": "Laws can [protect the environment]."
+ },
+ {
+  "id": "c296",
+  "w": 12,
+  "t": "become popular",
+  "es": "volverse popular",
+  "ex": "The game [became popular] in schools."
+ },
+ {
+  "id": "c297",
+  "w": 12,
+  "t": "stay healthy",
+  "es": "mantenerse sano",
+  "ex": "Walking helps you to [stay healthy]."
+ },
+ {
+  "id": "c298",
+  "w": 12,
+  "t": "take part in",
+  "es": "participar en",
+  "ex": "Ten schools [took part in] the study."
+ },
+ {
+  "id": "c299",
+  "w": 12,
+  "t": "from time to time",
+  "es": "de vez en cuando",
+  "ex": "We all forget names [from time to time]."
+ },
+ {
+  "id": "c300",
+  "w": 12,
+  "t": "more and more",
+  "es": "cada vez más",
+  "ex": "[More and more] people work at home."
+ },
+ {
+  "id": "c301",
+  "w": 12,
+  "t": "step by step",
+  "es": "paso a paso",
+  "ex": "Learn the structure [step by step]."
+ },
+ {
+  "id": "c302",
+  "w": 12,
+  "t": "in the end",
+  "es": "al final",
+  "ex": "[In the end], they decided to wait."
+ },
+ {
+  "id": "c303",
+  "w": 12,
+  "t": "in my opinion",
+  "es": "en mi opinión",
+  "ex": "[In my opinion], the plan is good."
+ },
+ {
+  "id": "c304",
+  "w": 12,
+  "t": "be about",
+  "es": "tratar de",
+  "ex": "The lecture [was about] sleep."
  }
 ]

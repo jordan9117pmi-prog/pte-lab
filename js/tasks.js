@@ -11,6 +11,8 @@ import { essayPlan } from "./writing.js";
 import { chain } from "./puzzles.js";
 import { react } from "./fun.js";
 import { aloud, flowDrill } from "./aloud.js";
+import { choice, typed, shortAnswer } from "./short.js";
+import { voiceBox } from "./voice.js";
 import { tr, lang } from "./i18n.js";
 
 export const TYPES = {
@@ -27,7 +29,16 @@ export const TYPES = {
   sst: { name: "Summarize Spoken Text", w: { l: 10, w: 18 }, secs: 600, sk: "Listening 10% · Writing 18%", group: "listen", how: tr("Escucha una vez, toma notas en papel y escribe un resumen de 50 a 70 palabras.") },
   st: { name: "Respond to a Situation", w: { s: 13 }, secs: 40, prep: 10, sk: "Speaking 13%", group: "speak", how: tr("Lee y escucha la situación, prepárate 10 segundos y responde en 40, como si hablaras con esa persona.") },
   rs: { name: "Repeat Sentence", w: { l: 17, s: 16 }, secs: 15, sk: "Listening 17% · Speaking 16%", group: "speak", how: tr("Escucha una oración una sola vez y repítela de corrido.") },
-  ra: { name: "Read Aloud", w: { s: 9 }, secs: 40, prep: 35, sk: "Speaking 9%", group: "speak", how: tr("Prepárate 35 segundos y lee el texto en voz alta, de corrido, en 40.") }
+  ra: { name: "Read Aloud", w: { s: 9 }, secs: 40, prep: 35, sk: "Speaking 9%", group: "speak", how: tr("Prepárate 35 segundos y lee el texto en voz alta, de corrido, en 40.") },
+  // Short tasks: our source does not give their weights, so they carry none and stay out of the priority list.
+  as: { name: "Answer Short Question", w: {}, secs: 10, sk: tr("Speaking y Listening · peso bajo"), group: "speak", how: tr("Escucha la pregunta y responde con una o pocas palabras.") },
+  mr: { name: "Multiple Choice, Single Answer (Reading)", w: {}, secs: 75, sk: tr("Reading · peso bajo"), group: "read", how: tr("Lee y marca una respuesta. No resta: nunca la dejes vacía.") },
+  mm: { name: "Multiple Choice, Multiple Answers (Reading)", w: {}, secs: 90, sk: tr("Reading · peso bajo"), group: "read", how: tr("Lee y marca todas las correctas. Cada error resta 1.") },
+  ls: { name: "Multiple Choice, Single Answer (Listening)", w: {}, secs: 0, sk: tr("Listening · peso bajo"), group: "listen", how: tr("Lee las opciones mientras oyes y marca una. No resta.") },
+  lm: { name: "Multiple Choice, Multiple Answers (Listening)", w: {}, secs: 0, sk: tr("Listening · peso bajo"), group: "listen", how: tr("Escucha y marca todas las correctas. Cada error resta 1.") },
+  hc: { name: "Highlight Correct Summary", w: {}, secs: 0, sk: tr("Listening y Reading · peso bajo"), group: "listen", how: tr("Escucha y elige el resumen que dice lo mismo. No resta.") },
+  sm: { name: "Select Missing Word", w: {}, secs: 0, sk: tr("Listening · peso bajo"), group: "listen", how: tr("El audio se corta al final. Elige la palabra que falta. No resta.") },
+  lf: { name: "Fill in the Blanks (Type In)", w: {}, secs: 0, sk: tr("Listening y Writing · peso bajo"), group: "listen", how: tr("Escribe las palabras que faltan mientras escuchas.") }
 };
 
 /* everything that must stop when the learner leaves the screen */
@@ -53,9 +64,10 @@ function selfCheck(points, save) {
 }
 const model = t => el("details", { class: "box" }, el("summary", null, tr("Ver una respuesta posible")), el("p", { class: "en" }, t), el("p", { class: "muted small" }, tr("Úsala para comparar ideas, no para memorizar.")));
 function fixes(r) {
-  return [r.missing.length ? el("div", null, el("b", null, tr("Te faltó: ")), el("ul", null, r.missing.map(x => el("li", null, x)))) : null,
+  return [r.good ? el("p", { class: "goodt" }, el("b", null, tr("Lo que hiciste bien: ")), r.good) : null,
+    r.missing.length ? el("div", null, el("b", null, tr("Te faltó: ")), el("ul", null, r.missing.map(x => el("li", null, x)))) : null,
     r.fixes.map(f => el("div", { class: "fix" }, el("s", null, f.said), el("b", { class: "en" }, " " + f.better), el("div", { class: "muted small" }, f.why))),
-    r.better ? el("div", null, el("b", null, tr("Tu idea, mejor escrita: ")), el("span", { class: "en" }, r.better)) : null, r.tip ? el("p", null, r.tip) : null];
+    r.better ? el("div", null, el("b", null, tr("Tu idea, fácil y correcta: ")), el("span", { class: "en" }, r.better)) : null, r.tip ? el("p", null, el("b", null, tr("Para la próxima: ")), r.tip) : null];
 }
 function coachBox(run, fallback, ok) {
   const box = el("div", { class: "box coach" }, el("p", { class: "muted" }, tr("Revisando tu respuesta…")));
@@ -174,7 +186,7 @@ async function speak(type, stage, it, { exam }, end) {
       chips([[tr("segundos"), Math.round(r.secs), r.secs < min ? "bad" : "good"], r.cloud && [tr("pronunciación*"), r.acc], r.cloud && [tr("fluidez*"), r.flu], r.cloud && [tr("palabras por minuto"), r.wpm], r.cloud && [tr("pausas largas"), r.pauses, r.pauses > 2 ? "bad" : ""]]),
       r.secs < min ? el("p", { class: "small" }, tr("Hablaste poco. Intenta usar casi todo el tiempo.")) : null,
       r.cloud ? [el("p", { class: "en" }, r.text), el("p", { class: "muted small" }, tr("*Guía de Azure de 0 a 100. No es un puntaje PTE."))] : el("p", { class: "muted small" }, hasAzure() ? tr("No se detectó voz para analizar.") : tr("Con la clave de Azure en Ajustes verás también transcripción y pronunciación.")),
-      low.length ? el("div", null, el("b", null, tr("Practica estas palabras: ")), el("div", { class: "row" }, low.map(w => btn("▶ " + w, () => play({ v: "au", t: w }))))) : null));
+      low.length ? el("div", null, el("b", null, tr("Practica estas palabras: ")), el("div", { class: "row" }, low.map(w => btn("▶ " + w, () => play({ v: "au", t: w }))))) : null), voiceBox(r));
     const self = () => selfCheck(it.points, (p, x) => sv(graded ? total(Math.round(p / 100 * 6)) : p, x));
     out.push(hasCoach() && r.text ? coachBox(() => reviewSpoken(type, { ...it, source: it.chart ? it.title + ". " + JSON.stringify(it.chart) : "" }, r.text), self, x => { sv(graded ? total(x.content) : pct(x.content, 6), { src: "ai" }); return [el("h3", null, tr`Contenido, guía del coach: ${x.content} de 6`), fixes(x)]; }) : self());
     out.push(model(it.model));
@@ -207,7 +219,7 @@ function rs(stage, it, { exam }, end) {
     return [el("div", { class: "box" }, head, overall(c, 3, flu, pro).node,
       el("ul", { class: "tips" }, goals.map(([g, t, w]) => el("li", { class: g ? "good" : "bad" }, el("b", null, t), g ? null : el("div", { class: "small" }, w)))),
       el("p", { class: "en diff" }, r.line.map((w, i) => el("span", { class: w.acc == null ? "bad" : "good" }, toks[i].w + " "))), el("p", { class: "muted small" }, tr`Oímos: ${r.text || "—"}`), model,
-      el("p", { class: "muted small" }, tr("El contenido sigue la regla pública de Pearson. Fluidez y pronunciación son la guía de Azure llevada a 5. No es un puntaje PTE.")))];
+      el("p", { class: "muted small" }, tr("El contenido sigue la regla pública de Pearson. Fluidez y pronunciación son la guía de Azure llevada a 5. No es un puntaje PTE."))), voiceBox(r)];
   };
   if (exam) hear(); else body.append(el("p", { class: "small" }, tr("Meta: arrancar rápido, no frenarte y asegurar la primera mitad.")), btn(tr("▶ Escuchar"), hear, "primary"));
 }
@@ -272,7 +284,8 @@ export function flowTraining(stage, items, done) {
   const run = (it, box, mode, end) => { leave(); aloud(box, it, { mini: true, mode }, r => { leave(); end(r); }, kit); };
   run.btn = btn; run.score = p => react(p); flowDrill(stage, items, run, done);
 }
-const RUN = { rs, es, ro, sst, st: (...a) => speak("st", ...a), ra: (st, it, o, end) => aloud(st, it, o, end, kit), swt, fibd, fibw, wfd, hiw, di: (...a) => speak("di", ...a), rl: (...a) => speak("rl", ...a), sgd: (...a) => speak("sgd", ...a) };
+const short = t => (st, it, o, end) => choice(t, st, it, o, end, kit);
+const RUN = { rs, mr: short("mr"), mm: short("mm"), ls: short("ls"), lm: short("lm"), hc: short("hc"), sm: short("sm"), lf: (st, it, o, end) => typed(st, it, o, end, kit), as: (st, it, o, end) => shortAnswer(st, it, o, end, kit), es, ro, sst, st: (...a) => speak("st", ...a), ra: (st, it, o, end) => aloud(st, it, o, end, kit), swt, fibd, fibw, wfd, hiw, di: (...a) => speak("di", ...a), rl: (...a) => speak("rl", ...a), sgd: (...a) => speak("sgd", ...a) };
 export function runTask(type, item, stage, opts, end) { leave(); stage.replaceChildren(); let done = false; RUN[type](stage, item, opts, r => { if (done) return; done = true; leave(); end(r); }); }
 
 /* ---- pronunciation drills ---- */

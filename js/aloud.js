@@ -4,6 +4,7 @@ import { el } from "./util.js";
 import { P, save } from "./store.js";
 import { play } from "./speech.js";
 import { norm, pct, parseAloud, flow } from "./score.js";
+import { voiceBox } from "./voice.js";
 import { tr } from "./i18n.js";
 
 const MAX_SKIP = 2;
@@ -43,6 +44,7 @@ export function aloud(stage, it, { exam, mini, mode }, end, { top, clock, alive,
         el("ul", { class: "tips" }, tips.map(([c, t]) => el("li", { class: c }, t))),
         el("p", { class: "passage en ra" }, words(toks, (k, i) => { const a = r.line[i]?.acc; return el("button", { type: "button", class: "tok " + (a == null ? "gone" : a >= 80 ? "good" : a >= 60 ? "mid" : "bad"), onclick: () => play({ v: "au", t: k.w.replace(/[.,;:]/g, "") }) }, shape(k)); })),
         el("p", { class: "muted small" }, tr("Tachado: no se oyó. Toca una palabra para oírla. *Guía de Azure de 0 a 100. No es un puntaje PTE."))));
+      if (!mini) out.push(voiceBox(r));
     }
     const hard = toks.filter(k => k.hard); if (hard.length) out.push(el("div", { class: "box" }, el("h3", null, tr("Las palabras difíciles, por partes")), hard.map(k => { const w = k.w.replace(/[.,;:]/g, ""); return el("div", { class: "row" }, btn("▶ " + w, () => play({ v: "au", t: w })), el("span", { class: "en" }, it.hard[norm(w)[0]] || "")); })));
     const ends = toks.filter(k => k.end); if (ends.length && !mini) out.push(el("div", { class: "box" }, el("h3", null, tr("Terminaciones")), el("p", { class: "small" }, tr("Azure califica la palabra entera, no la terminación sola. Escúchate y compara.")), el("div", { class: "row" }, ends.map(k => { const w = k.w.replace(/[.,;:]/g, ""); return btn(["▶ ", shape({ ...k, w })], () => play({ v: "au", t: w }, { rate: .75 })); })), el("p", { class: "small" }, el("a", { href: "#lab/ed" }, tr("Practicar -ed")), " · ", el("a", { href: "#lab/s" }, tr("Practicar -s")))));

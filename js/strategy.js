@@ -32,7 +32,8 @@ function picker(x, { show, go }, { head, names, id, home, again, task }) {
 }
 
 export function images(items, { show, go }) {
-  const kinds = items.filter(x => x.guide), names = kinds.map(x => x.guide.type);
+  const by = {}; items.filter(x => x.guide).forEach(x => (by[x.guide.type] || (by[x.guide.type] = [])).push(x)); // one tile per type; each visit brings another image of it
+  const names = Object.keys(by), kinds = names.map(n => shuffle(by[n])[0]);
   const quiz = () => {
     const q = shuffle(kinds); let i = 0, good = 0; const box = el("div", { class: "stage" });
     const next = () => {

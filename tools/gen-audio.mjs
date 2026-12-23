@@ -4,12 +4,13 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { voiceName, plain, audioId } from "../js/util.js";
-import { parseHIW, parseAloud } from "../js/score.js";
+import { parseHIW, parseAloud, parseBank } from "../js/score.js";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), adir = join(ROOT, "audio"), DRY = process.argv.includes("--dry");
 const get = f => JSON.parse(readFileSync(join(ROOT, "content", f), "utf8"));
 const lines = new Map(), add = (t, v = "au") => lines.set(audioId(t, v), { t: plain(t), v });
 const T = get("tasks.json");
 [...T.wfd, ...T.rs].forEach(x => add(x.t, x.v)); T.di.filter(x => x.guide).forEach(x => { add(x.guide.lines[0]); add(x.guide.lines.join(" ")); }); T.rl.forEach(x => add(x.t, x.v)); T.hiw.forEach(x => add(parseHIW(x.text).spoken, x.v));
+for (const k of ["as", "ls", "lm", "hc", "sm"]) T[k].forEach(x => add(x.t, x.v)); T.lf.forEach(x => add(parseBank(x.text).map(p => p.a || p).join(""), x.v));
 T.sgd.forEach(x => x.turns.forEach(u => add(u.t, u.v)));
 T.sst.forEach(x => x.parts.forEach(t => add(t, x.v))); T.st.forEach(x => { add(x.t, x.v); add(x.guide.lines.join(" ")); });
 get("cards.json").forEach(c => add(c.ex.replace(/[\[\]]/g, "")));

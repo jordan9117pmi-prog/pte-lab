@@ -1,20 +1,21 @@
 import { $, el, shuffle, todayKey, keyDate, daysBetween, addDays, toast } from "./util.js";
-import { S, P, MIN, saveSettings, save, replaceP, merge, resetProgress, startClock, touch, secOn, used, week, startCourse, logHist, tries, lastAvg, grade, due, gradeWord, weakWords, streak } from "./store.js";
-import { loadManifest, play, hasAzure, testAzure } from "./speech.js";
+import { S, P, MIN, saveSettings, save, replaceP, merge, resetProgress, startClock, touch, secOn, used, week, startCourse, logHist, tries, lastAvg, grade, due, gradeWord, weakWords, streak, see, tipUsed, tipShare } from "./store.js";
+import { loadManifest, play, awake, hasAzure, testAzure } from "./speech.js";
 import { initSync, pull, sync, onSync } from "./sync.js";
 import { hasCoach, ask, generate } from "./coach.js";
 import { TYPES, runTask, drill, leave, clock } from "./tasks.js";
 import { wordCount, pct, align, norm } from "./score.js";
-import { react, party, icon } from "./fun.js";
+import { react, onReact, party, icon } from "./fun.js";
+import { LAST, TRAINERS, trainerName, enough, trickOf, tip, schedule, MOCK_SHORT } from "./course.js";
+import { courseItems, course, estimate } from "./progress.js";
 import { buddy, buddyCard, low, mood, size } from "./buddy.js";
 import { lab } from "./lab.js";
-import { boost, ranked } from "./boost.js";
+import { boost, ranked, lastScore } from "./boost.js";
 import { tr, lang, setLang, localize } from "./i18n.js";
 
-const app = $("#app"); let T, CARDS, DRILLS, LESSONS, LAB, BOOST, fresh = false;
-const LAST = 4; // weeks with content in this version
+const app = $("#app"); let T, CARDS, DRILLS, LESSONS, LAB, BOOST, ITEMS = [], fresh = false;
 const B = (label, fn, cls = "") => el("button", { type: "button", class: "btn " + cls, onclick: fn }, label);
-const show = (...n) => { leave(); app.replaceChildren(...n.flat(3).filter(Boolean)); if (T) company(); scrollTo(0, 0); };
+const show = (...n) => { leave(); awake(false); app.replaceChildren(...n.flat(3).filter(Boolean)); if (T) company(); scrollTo(0, 0); };
 // The same companion, in the same state, on every page: inside the banner, or beside the title.
 function company() {
   if (app.querySelector(".buddybox, .mini")) return;
@@ -24,6 +25,7 @@ function company() {
   text.append(...kids.slice(0, end)); app.prepend(el("div", { class: "withpal" }, text, pal));
 }
 const wk = () => Math.min(LAST, Math.max(1, week()));
+const wday = () => (new Date().getDay() + 6) % 7;
 const dayIdx = () => P.start ? ((daysBetween(P.start, todayKey()) % 7) + 7) % 7 : 0;
 const weekend = () => [0, 6].includes(new Date().getDay());
 
@@ -32,11 +34,14 @@ const rich = s => s.split(/(\*\*[^*]+\*\*)/).map(p => p.startsWith("**") ? el("b
 function lessonBody(b) { const out = []; let ul = null; for (const l of b) { if (l.startsWith("#")) { ul = null; out.push(el("h3", null, l.slice(1))); } else if (l.startsWith("*") && (!l.startsWith("**") || l.startsWith("***"))) { if (!ul) out.push(ul = el("ul")); ul.append(el("li", null, rich(l.slice(1)))); } else { ul = null; out.push(el("p", null, rich(l))); } } return out; }
 
 /* ---------- choosing questions: least practised first, then lowest score ---------- */
-const all = (t, w = wk()) => [...T[t].filter(x => x.w <= w), ...(P.gen[t] || [])];
+const upTo = (a, w = wk()) => { const b = a.filter(x => x.w <= w); return b.length ? b : a.filter(x => x.w === Math.min(...a.map(y => y.w))); }; // a task that starts later opens with its first week
+const all = (t, w = wk()) => [...upTo(T[t], w), ...(P.gen[t] || [])];
 export function pick(t, n, w = wk()) { return shuffle(all(t, w)).map(x => { const h = tries(t, x.id), l = h[h.length - 1]; return { x, n: h.length, p: l?.pct ?? 50, at: l?.at || 0 }; }).sort((a, b) => a.n - b.n || a.p - b.p || a.at - b.at).slice(0, n).map(o => ({ type: t, item: o.x })); }
 
 /* ---------- running a set ---------- */
-const READ = { fibd: 120, fibw: 75, ro: 100 };
+const READ = { fibd: 120, fibw: 75, ro: 100, mr: 75, mm: 90 };
+// Something was really answered: an empty or skipped question does not count for the course.
+const answered = r => !r.skip && (r.secs >= 3 && r.pct == null || r.pct > 0 || r.ans === undefined || !!String(r.ans).replace(/\|/g, "").trim());
 function runSet(list, { title, exam = S.exam, back = "#hoy", onEnd, then } = {}) {
   let i = 0; const res = []; let until = 0; list = list.filter(q => q.item);
   if (!list.length) return toast(tr("No hay preguntas de este tipo todavía."));
@@ -45,46 +50,58 @@ function runSet(list, { title, exam = S.exam, back = "#hoy", onEnd, then } = {})
     if (i >= list.length) return finish();
     const q = list[i], stage = el("section", { class: "stage" }), after = el("div", { class: "after", "aria-live": "polite" });
     if (exam && READ[q.type] && !until) until = Date.now() + 1000 * list.slice(i).reduce((a, x) => a + (READ[x.type] || 0), 0); // Reading shares one clock, like the exam
-    show(el("div", { class: "row between sethead" }, B(tr("← Salir"), () => { location.hash === back ? route() : location.hash = back; }), el("span", { class: "muted" }, tr`${title} · ${i + 1} de ${list.length}${exam ? tr(" · modo examen") : ""}`), el("span", { class: "mini" }, (d => buddy(size(d), low(d)))(onEnd ? dayShare(i / list.length) : share()))), stage, after);
-    runTask(q.type, q.item, stage, { exam, until }, r => {
-      touch(); i++; res.push([q, r]); if (r.pct != null) log(q)(r.pct, { src: "rules", secs: r.secs });
+    show(el("div", { class: "row between sethead" }, B(tr("← Salir"), () => { if (exam && res.length) return finish(true); location.hash === back ? route() : location.hash = back; }), el("span", { class: "muted" }, tr`${title} · ${i + 1} de ${list.length}${exam ? tr(" · modo examen") : ""}`), el("span", { class: "mini" }, (d => buddy(size(d), low(d)))(onEnd ? dayShare(i / list.length) : share()))), exam ? null : el("p", { class: "tip" }, icon("rapido"), el("span", null, tip(q.type))), stage, after);
+    awake(true); runTask(q.type, q.item, stage, { exam, until }, r => {
+      touch(); i++; res.push([q, r]); if (!q.item.gen && answered(r)) see(q.item.id); if (r.pct != null) log(q)(r.pct, { src: "rules", secs: r.secs });
       if (exam) return next();
       stage.classList.add("answered"); stage.querySelectorAll("textarea,select,button,input").forEach(n => { n.disabled = true; });
-      if (["fibd", "fibw", "hiw", "wfd", "ro"].includes(q.type)) stage.hidden = true;
-      after.replaceChildren(...flat(r.review(r.pct == null && !r.skip ? log(q) : () => {})), el("div", { class: "row end" }, B(tr("Repetir"), () => { i--; res.pop(); next(); }), B(i < list.length ? tr("Siguiente →") : tr("Terminar"), next, "primary")));
+      if (["fibd", "fibw", "hiw", "wfd", "ro", "mr", "mm", "ls", "lm", "hc", "sm", "lf"].includes(q.type)) stage.hidden = true;
+      after.replaceChildren(...flat(r.review(r.pct == null && !r.skip ? log(q) : () => {})), r.skip ? "" : used1(q.type), el("div", { class: "row end" }, B(tr("Repetir"), () => { i--; res.pop(); next(); }), B(i < list.length ? tr("Siguiente →") : tr("Terminar"), next, "primary")));
       after.scrollIntoView({ block: "start" });
     });
   };
-  const finish = () => {
-    onEnd && onEnd(res);
-    const out = then || (() => { location.hash === back ? route() : location.hash = back; });
+  const finish = early => {
+    if (early !== true) onEnd && onEnd(res);
+    const out = (early !== true && then) || (() => { location.hash === back ? route() : location.hash = back; });
     if (!exam) return out();
     const pts = res.map(x => x[1].pct).filter(x => x != null); if (pts.length) react(Math.round(pts.reduce((a, b) => a + b, 0) / pts.length));
-    show(el("h1", null, tr("Resultado del set")), el("p", { class: "muted" }, tr("Son aciertos en la app, no un puntaje PTE. Revisa cada respuesta.")), res.map(([q, r], k) => el("details", { class: "rev", open: k === 0 }, el("summary", null, TYPES[q.type].name + (q.item.title ? " · " + q.item.title : ""), el("b", null, r.pct == null ? "" : " " + r.pct + "%")), flat(r.review(r.pct == null && !r.skip ? log(q) : () => {})))), B(then ? tr("Continuar") : tr("Volver"), out, "primary"));
+    show(el("h1", null, tr("Resultado del set")), el("p", { class: "muted" }, tr("Son aciertos en la app, no un puntaje PTE. Revisa cada respuesta.")), res.map(([q, r], k) => el("details", { class: "rev", open: k === 0 }, el("summary", null, TYPES[q.type].name + (q.item.title ? " · " + q.item.title : ""), el("b", null, r.pct == null ? "" : " " + r.pct + "%")), flat(r.review(r.pct == null && !r.skip ? log(q) : () => {})))), B(then && early !== true ? tr("Continuar") : tr("Volver"), out, "primary"));
   };
   next();
 }
+// After each answer: did you use the trick? One tap, and it shows in Avance.
+const used1 = type => { const box = el("div", { class: "box usedtip" }, el("span", null, el("b", null, tr("¿Usaste el truco? ")), tip(type)), el("div", { class: "row" }, [[tr("Sí"), true], [tr("Se me olvidó"), false]].map(([l, y]) => B(l, () => { tipUsed(type, y); box.replaceChildren(el("span", null, y ? tr("Bien. Así se vuelve costumbre.") : tr("Tranquilo: en la próxima lo tienes arriba, antes de empezar."))); })))); return box; };
 const flat = a => [a].flat(4).filter(Boolean);
 
 /* ---------- today ---------- */
 function plan() {
-  const w = wk(), d = dayIdx(), we = weekend(), even = d % 2 === 0, les = LESSONS.find(l => l.w <= w && !P.lessons[l.id]), dr = DRILLS.filter(x => x.w <= w);
-  if (week() === 3 && d === 6) return [rev(10), { id: "timed", min: 20, t: tr("Reading cronometrado"), s: tr("Un solo reloj para todo el bloque"), go: () => set("timed", [...pick("fibd", 4), ...pick("fibw", 4)], true) }, B2("speak", 25, "Speaking", [["di", 3]], dr[d % dr.length]), B2("listen", 20, tr("Listening y dictado"), [["wfd", 10], ["hiw", 2]])];
-  if (week() === 4 && d === 5) return [rev(10), { id: "mock", min: 70, t: tr("Simulacro corto"), s: tr("Trece tareas en modo examen, sin el ensayo. Mejor en el computador."), go: () => set("mock", mock(), true) }, B2("listen", 10, tr("Listening y dictado"), [["wfd", 8]])];
-  const read = we ? [[even ? "es" : "swt", 1], ["fibd", 2], ["fibw", 2]] : even ? [["swt", 1], ["fibd", 1]] : [["fibd", 2], ["fibw", 2], ["ro", 2]];
-  const speak = w >= 4 ? (we ? [["di", 1], ["sgd", 1], ["rl", 1]] : even ? [["sgd", 1]] : [["rl", 1], ["st", 2]]) : we ? [["di", 2], ["ra", 2], ["rs", 6]] : even ? [["di", 1], ["rs", 6]] : [["di", 1], ["st", 1], ["ra", 2]];
-  const out = [rev(10)];
-  if (week() === 1 && d === 0 && !P.hist.typing) out.push({ id: "base", min: 10, t: tr("Prueba inicial"), s: tr("Velocidad de escritura y Reading con y sin tiempo"), go: baseline });
-  if (les) out.push({ id: "les-" + les.id, min: les.min, t: tr`Lección: ${les.title}`, s: tr("Estrategia, en español"), go: () => { location.hash = "#leccion/" + les.id; }, ok: !!P.lessons[les.id] });
-  return [...out, B2("read", (we ? 35 : 25) - (les ? les.min : 0), tr("Reading y escritura"), read), B2("speak", we ? 25 : 15, "Speaking", speak, (!we && w >= 4 && even) ? null : dr[d % dr.length]), B2("listen", we ? 20 : 10, tr("Listening y dictado"), we && !even ? [["sst", 1], ["wfd", 5], ["hiw", 1]] : w >= 3 ? [["wfd", we ? 8 : 5], ["hiw", we ? 2 : 1]] : [["wfd", we ? 10 : 6]])];
+  const w = wk(), dr = DRILLS.filter(x => x.w <= w), o = lastScore(), days = P.start ? Math.max(0, daysBetween(P.start, todayKey())) : 0;
+  const lesson = LESSONS.filter(l => l.w <= w).sort((a, b) => a.w - b.w).find(l => !P.lessons[l.id]) || null;
+  const worst = Object.keys(TYPES).filter(k => Object.keys(TYPES[k].w).length && lastAvg(k) != null).sort((a, b) => lastAvg(a) - lastAvg(b));
+  return schedule({ w: week() > LAST ? 8 : w, wd: wday(), first: week() === 1 && dayIdx() === 0 && !P.hist.typing, lesson, drill: dr[days % dr.length], lowRead: w >= 6 && !!o && o.r < 44, worst }).map(block);
 }
+// From a block of the schedule to a row of today's list.
+function block(b) {
+  if (b.kind === "rev") return rev(b.min);
+  if (b.kind === "base") return { id: b.id, min: b.min, t: tr("Prueba inicial"), s: tr("Velocidad de escritura y Reading con y sin tiempo"), go: baseline };
+  if (b.kind === "lesson") return { id: b.id, min: b.min, t: tr`Lección: ${b.lesson.title}`, s: lang === "en" ? tr("Estrategia") : tr("Estrategia, en español"), go: () => { location.hash = "#leccion/" + b.lesson.id; }, ok: !!P.lessons[b.lesson.id] };
+  if (b.kind === "trick") { const id = trick(); return { id: b.id, min: b.min, t: tr`Truco del día: ${trainerName(id)}`, s: TYPES[TRAINERS.find(x => x[0] === id)[1]].name, go: () => { location.hash = "#rapido/" + id; } }; }
+  if (b.kind === "sim") return { id: b.id, min: b.min, t: tr`Simulacro oficial ${b.n}`, s: tr("Opcional y de pago. También puedes hacer el de esta app."), go: () => { location.hash = "#simulacro"; } };
+  return B2(b.id, b.min, b.t, b.mix, b.drill, b.exam, b.note);
+}
+const trick = () => trickOf(P, todayKey(), P.start ? Math.max(0, daysBetween(P.start, todayKey())) : 0);
 const rev = min => ({ id: "rev", min, t: tr("Repaso"), s: tr`${queue().length} tarjetas para hoy`, go: () => { location.hash = "#repaso"; } });
-const mock = () => [["swt", 1], ["ra", 3], ["rs", 4], ["di", 3], ["rl", 2], ["sgd", 1], ["st", 2], ["fibd", 3], ["ro", 2], ["fibw", 3], ["sst", 1], ["hiw", 2], ["wfd", 3]].flatMap(([t, n]) => pick(t, n));
+const mixed = mix => mix.flatMap(([t, n]) => pick(t, n));
 const mark = id => { const k = todayKey(); (P.done[k] || (P.done[k] = {}))[id] = 1; save(); };
-const set = (id, list, exam) => runSet(list, { title: tr("Sesión de hoy"), exam, onEnd: () => mark(id) });
-function B2(id, min, t, mix, dr) {
+function B2(id, min, t, mix, dr, exam, note) {
   const names = mix.map(([k, n]) => n + " " + TYPES[k].name).join(" · ") + (dr ? tr` · sonido: ${dr.title}` : "");
-  return { id, min: Math.max(5, min), t, s: names, go: () => { const list = mix.flatMap(([k, n]) => pick(k, n)); runSet(list, { title: t, onEnd: () => { if (!dr) mark(id); }, then: dr ? () => { show(); drill(app, dr, () => { mark(id); route(); }); } : null }); } };
+  return { id, min: Math.max(5, min), t, s: note || names, exam, go: () => runSet(mixed(mix), { title: t, ...(exam ? { exam: true } : {}), onEnd: () => { if (!dr) mark(id); }, then: dr ? () => { show(); drill(app, dr, () => { see(dr.id); mark(id); route(); }); } : null }) };
+}
+function viewSim() {
+  const done = B(tr("Ya lo hice: agregar mis puntajes"), () => { mark("sim"); location.hash = "#avance"; }, "primary");
+  show(el("p", null, el("a", { href: "#hoy" }, tr("← Hoy"))), el("h1", null, tr("Simulacro oficial")), el("p", null, tr("El Scored Practice Test de Pearson usa preguntas y calificación oficiales. Es la mejor medida antes del examen. Se compra aparte y es opcional.")),
+    el("div", { class: "row" }, el("a", { class: "btn", href: "https://www.pearsonpte.com/pte-academic/preparation/scored-practice-test/", target: "_blank", rel: "noopener" }, tr("Ver el simulacro de Pearson")), done),
+    el("div", { class: "box" }, el("h3", null, tr("¿Prefieres no comprarlo?")), el("p", null, tr("Haz el simulacro corto de la app en modo examen. Dura unos 70 minutos y no da un puntaje PTE.")), B(tr("Hacer el de la app"), () => runSet(mixed(MOCK_SHORT), { title: tr("Simulacro corto"), exam: true, onEnd: () => mark("sim") }))));
 }
 const hello = () => el("h1", null, "Welcome Negro!");
 // Share of today's session: finished blocks (plus the part done of the current one) or minutes, whichever is higher.
@@ -95,20 +112,21 @@ function weekDots() { const d = (new Date().getDay() + 6) % 7, mon = addDays(tod
 function viewHoy() {
   if (!P.start) {
     const mon = addDays(todayKey(), (8 - new Date().getDay()) % 7 || 7), inp = el("input", { type: "date", value: mon, "aria-label": tr("Fecha de inicio") });
-    return show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr("Tu curso de PTE"))), buddyCard(share())), el("p", null, tr("Una hora de lunes a viernes y hora y media sábado y domingo. Esta versión trae las semanas 1 a 4.")), el("div", { class: "box" }, el("h3", null, tr("¿Cuándo empiezas?")), el("p", { class: "muted" }, tr("Conviene un lunes.")), el("div", { class: "row" }, inp, B(tr("Empezar ese día"), () => { if (inp.value) { startCourse(inp.value); route(); } }), B(tr("Empezar hoy"), () => { startCourse(todayKey()); route(); }, "primary"))), setupNote());
+    return show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr("Tu curso de PTE"))), buddyCard(share())), el("p", null, tr("Una hora de lunes a viernes y hora y media sábado y domingo. Son 12 semanas.")), el("div", { class: "box" }, el("h3", null, tr("¿Cuándo empiezas?")), el("p", { class: "muted" }, tr("Conviene un lunes.")), el("div", { class: "row" }, inp, B(tr("Empezar ese día"), () => { if (inp.value) { startCourse(inp.value); route(); } }), B(tr("Empezar hoy"), () => { startCourse(todayKey()); route(); }, "primary"))), setupNote());
   }
   if (P.start > todayKey()) return show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr`Empiezas el ${fecha(P.start)}`)), buddyCard(share())), el("p", null, tr("Mientras tanto, deja listos los ajustes y prueba el micrófono.")), setupNote(), el("div", { class: "row" }, B(tr("Empezar hoy"), () => { startCourse(todayKey()); route(); }), B(tr("Explorar las tareas"), () => { location.hash = "#tareas"; }, "primary")));
   const dn = P.done[todayKey()] || {}, p = plan(), min = Math.round(secOn(todayKey()) / 60), goal = weekend() ? 90 : 60, isOk = b => dn[b.id] || b.ok, nxt = p.find(b => !isOk(b)), st = streak(), today = share();
-  show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr`Semana ${week()}${week() > LAST ? tr(" · repaso") : ""} · día ${dayIdx() + 1}`), nxt ? B(tr`Empezar: ${nxt.t}`, nxt.go, "sun") : el("p", { class: "big" }, tr("Terminaste la sesión de hoy.")), el("p", { class: "bmood" }, mood(today))), buddyCard(today)),
+  show(el("div", { class: "hero" }, el("div", null, hello(), el("p", null, tr`Semana ${week()}${week() > LAST ? tr(" · repaso") : ""} · día ${dayIdx() + 1}`, " · ", el("a", { class: "cp", href: "#avance" }, tr`curso ${prog().pct}%`)), nxt ? B(tr`Empezar: ${nxt.t}`, nxt.go, "sun") : el("p", { class: "big" }, tr("Terminaste la sesión de hoy.")), el("p", { class: "bmood" }, mood(today))), buddyCard(today)),
     el("div", { class: "stats" }, el("div", { class: "stat" }, el("b", null, min), el("span", null, tr` / ${goal} min`), el("div", { class: "bar" }, el("i", { style: "width:" + Math.min(100, min / goal * 100) + "%" }))), el("div", { class: "stat streak" }, icon("fire"), el("b", null, st), el("span", null, st === 1 ? tr("día seguido") : tr("días seguidos"))), el("div", { class: "stat" }, weekDots())),
-    week() > LAST ? el("p", { class: "box" }, tr("Ya terminaste el contenido nuevo de esta versión. La app sigue escogiendo lo que más te cuesta.")) : null,
+    week() > LAST ? el("p", { class: "box" }, tr("Terminaste las 12 semanas. La app sigue escogiendo lo que te falta y lo que más te cuesta, hasta tu examen.")) : null,
     el("h2", null, tr("Sesión de hoy")), el("ol", { class: "plan" }, p.map(b => { const ok = isOk(b); return el("li", { class: (ok ? "ok" : "") + (b === nxt ? " next" : "") }, el("button", { type: "button", onclick: b.go }, el("span", { class: "tick", "aria-hidden": "true" }, ok ? "✓" : ""), el("span", { class: "pt" }, el("b", null, b.t), el("span", { class: "muted small" }, b.s)), el("span", { class: "pm" }, tr`${b.min} min`), ok ? el("span", { class: "sr" }, tr("hecho")) : null)); })),
     el("div", { class: "grid duo" }, el("a", { class: "tcard g-read", href: "#rapido" }, el("span", { class: "tic" }, icon("rapido")), el("b", null, tr("Mejora rápido")), el("span", { class: "muted small" }, tr("Los puntos más fáciles primero"))), el("a", { class: "tcard g-speak", href: "#lab" }, el("span", { class: "tic" }, icon("lab")), el("b", null, tr("Laboratorio de pronunciación")), el("span", { class: "muted small" }, tr("Oye, graba y repite")))),
     examToggle(), setupNote());
   if (!nxt && S.party !== todayKey()) { S.party = todayKey(); saveSettings(); party(tr("Terminaste la sesión de hoy.")); }
 }
 // Four short questions from the tasks that matter most now. The written summary is left out: it takes 10 minutes alone.
-const challenge = () => runSet(ranked().filter(x => !["swt", "es", "sst"].includes(x.k)).slice(0, 4).flatMap(x => pick(x.k, 1, LAST)), { title: tr("Reto de 10 minutos"), exam: false, back: "#rapido" });
+const challenge = () => runSet(ranked().filter(x => !["swt", "es", "sst"].includes(x.k)).slice(0, 4).flatMap(x => pick(x.k, 1)), { title: tr("Reto de 10 minutos"), exam: false, back: "#rapido" });
+const prog = () => course(ITEMS, P);
 const go = h => { location.hash === h ? route() : location.hash = h; };
 const fecha = k => keyDate(k).toLocaleDateString(lang === "en" ? "en-AU" : "es-CO", { weekday: "long", day: "numeric", month: "long" });
 const examToggle = () => { const i = el("input", { type: "checkbox", checked: S.exam, onchange: () => { S.exam = i.checked; saveSettings(); } }); return el("label", { class: "chk box" }, i, el("span", null, el("b", null, tr("Modo examen")), el("br"), el("span", { class: "muted small" }, tr("El audio suena una vez, el tiempo se acaba solo y las respuestas se revisan al final.")))); };
@@ -126,15 +144,15 @@ function baseline() {
 
 /* ---------- lessons and tasks ---------- */
 function viewTareas() {
-  show(el("h1", null, tr("Tareas")), el("p", { class: "muted" }, tr("En orden de prioridad para este curso. Los pesos son promedios publicados por Pearson.")), examToggle(), el("div", { class: "grid" }, Object.entries(TYPES).map(([k, t]) => { const av = lastAvg(k); return el("a", { class: "tcard g-" + t.group, href: "#tarea/" + k }, el("span", { class: "tic" }, icon(t.group)), el("b", null, t.name), el("span", { class: "muted small" }, t.sk), el("span", { class: "small" }, av == null ? tr("Sin intentos") : tr`Últimos intentos: ${av}%`)); })),
-    el("h2", null, tr("Lecciones")), [1, 2, 3, 4].map(w => [el("h3", null, tr`Semana ${w}`), el("ul", { class: "list" }, LESSONS.filter(l => l.w === w).map(l => el("li", null, el("a", { href: "#leccion/" + l.id }, (P.lessons[l.id] ? "✓ " : "") + l.title), el("span", { class: "muted small" }, tr`${l.min} min`))))]));
+  show(el("h1", null, tr("Tareas")), el("p", { class: "muted" }, tr("En orden de prioridad para este curso. Los pesos son promedios publicados por Pearson.")), examToggle(), [true, false].map(big => [big ? null : [el("h2", null, tr("Las ocho tareas cortas")), el("p", { class: "muted" }, tr("Pesan poco. Aprende el formato en la semana 9 y no gastes energía antes."))], el("div", { class: "grid" }, Object.entries(TYPES).filter(([, t]) => !!Object.keys(t.w).length === big).map(([k, t]) => { const av = lastAvg(k); return el("a", { class: "tcard g-" + t.group, href: "#tarea/" + k }, el("span", { class: "tic" }, icon(t.group)), el("b", null, t.name), el("span", { class: "muted small" }, t.sk), el("span", { class: "small" }, av == null ? tr("Sin intentos") : tr`Últimos intentos: ${av}%`)); }))]),
+    el("h2", null, tr("Lecciones")), [...new Set(LESSONS.map(l => l.w))].sort((a, b) => a - b).map(w => el("details", { class: "box", open: w === wk() }, el("summary", null, tr`Semana ${w}`, el("span", { class: "muted small" }, " · " + LESSONS.filter(l => l.w === w && P.lessons[l.id]).length + "/" + LESSONS.filter(l => l.w === w).length)), el("ul", { class: "list" }, LESSONS.filter(l => l.w === w).map(l => el("li", null, el("a", { href: "#leccion/" + l.id }, (P.lessons[l.id] ? "✓ " : "") + l.title), el("span", { class: "muted small" }, tr`${l.min} min`)))))));
 }
 function viewTarea(k) {
-  if (!TYPES[k]) return viewTareas(); const gen = ["fibd", "fibw", "hiw", "wfd"].includes(k), back = "#tarea/" + k, w = LAST;
+  if (!TYPES[k]) return viewTareas(); const gen = ["fibd", "fibw", "hiw", "wfd"].includes(k), back = "#tarea/" + k, w = wk(), n = T[k].length, did = T[k].filter(x => P.seen[x.id] || tries(k, x.id).length).length;
   const g = B(tr("Crear una nueva con IA"), async () => { g.disabled = true; g.textContent = tr("Creando…"); try { const it = await generate(k, all(k).map(x => x.title || x.t)); P.gen[k] = [...(P.gen[k] || []), it].slice(-30); save(); runSet([{ type: k, item: it }], { title: tr("Práctica extra"), back }); } catch (e) { toast(tr`No se pudo crear: ${e.message}`); g.disabled = false; g.textContent = tr("Crear una nueva con IA"); } });
-  show(el("p", null, el("a", { href: "#tareas" }, tr("← Tareas"))), el("h1", null, TYPES[k].name), el("p", null, TYPES[k].how), el("p", { class: "muted" }, TYPES[k].sk), el("div", { class: "row" }, B(tr("Practicar 3"), () => runSet(pick(k, 3, w), { title: TYPES[k].name, back }), "primary"), B(tr("Practicar 1"), () => runSet(pick(k, 1, w), { title: TYPES[k].name, back })), gen && hasCoach() ? g : null), examToggle(),
+  show(el("p", null, el("a", { href: "#tareas" }, tr("← Tareas"))), el("h1", null, TYPES[k].name), el("p", null, TYPES[k].how), el("p", { class: "muted" }, TYPES[k].sk + " · " + tr`hiciste ${did} de ${n}`), el("p", { class: "tip" }, icon("rapido"), el("span", null, tip(k))), el("div", { class: "row" }, B(tr("Practicar 3"), () => runSet(pick(k, 3, w), { title: TYPES[k].name, back }), "primary"), B(tr("Practicar 1"), () => runSet(pick(k, 1, w), { title: TYPES[k].name, back })), gen && hasCoach() ? g : null), examToggle(),
     LESSONS.filter(l => l.type === k).map(l => el("p", null, tr("Lección: "), el("a", { href: "#leccion/" + l.id }, l.title))),
-    el("ul", { class: "list" }, [...T[k], ...(P.gen[k] || [])].map((x, i) => { const h = tries(k, x.id), l = h[h.length - 1]; return el("li", null, el("button", { type: "button", class: "lk", onclick: () => runSet([{ type: k, item: x }], { title: TYPES[k].name, back }) }, k === "wfd" || k === "rs" ? tr`Oración ${i + 1}` : x.title), el("span", { class: "muted small" }, x.gen ? tr("IA") : tr`semana ${x.w}`, l ? " · " + h.length + (h.length === 1 ? tr(" intento, ") : tr(" intentos, ")) + l.pct + "%" : "")); })));
+    el("details", { class: "box" }, el("summary", null, tr`Ver todas (${n})`), el("ul", { class: "list" }, [...T[k], ...(P.gen[k] || [])].map((x, i) => { const h = tries(k, x.id), l = h[h.length - 1]; return el("li", null, el("button", { type: "button", class: "lk", onclick: () => runSet([{ type: k, item: x }], { title: TYPES[k].name, back }) }, ["wfd", "rs", "as"].includes(k) ? tr`Pregunta ${i + 1}` : x.title), el("span", { class: "muted small" }, x.gen ? tr("IA") : tr`semana ${x.w}`, l ? " · " + h.length + (h.length === 1 ? tr(" intento, ") : tr(" intentos, ")) + l.pct + "%" : "")); }))));
 }
 function viewLeccion(id) { const l = LESSONS.find(x => x.id === id); if (!l) return viewTareas(); show(el("p", null, el("a", { href: "#tareas" }, tr("← Tareas"))), el("article", { class: "lesson" }, el("h1", null, l.title), lessonBody(l.body)), el("div", { class: "row" }, B(tr("Entendido"), () => { P.lessons[l.id] = { at: Date.now() }; save(); location.hash = "#hoy"; }, "primary"), all(l.type).length ? B(tr("Practicar una"), () => { P.lessons[l.id] = { at: Date.now() }; save(); runSet(pick(l.type, 1), { title: l.title }); }) : null)); }
 
@@ -164,13 +182,31 @@ function viewAvance() {
   const off = Object.entries(P.official).map(([k, v]) => ({ k, ...v })).filter(x => !x.gone).sort((a, b) => a.d < b.d ? 1 : -1), last = off[0], N = { l: "Listening", r: "Reading", w: "Writing", s: "Speaking" };
   const f = Object.fromEntries(Object.keys(N).map(k => [k, el("input", { type: "number", min: 10, max: 90, inputmode: "numeric", "aria-label": N[k] })])), d = el("input", { type: "date", value: todayKey(), max: todayKey(), "aria-label": tr("Fecha") }), kind = el("select", { "aria-label": tr("Tipo") }, el("option", { value: "examen" }, tr("Examen PTE")), el("option", { value: "simulacro" }, tr("Simulacro oficial de Pearson")));
   const voz = P.voice.filter(v => v.type !== "drill" && v.acc != null).slice(-10), av = k => Math.round(voz.reduce((a, x) => a + x[k], 0) / voz.length);
-  show(el("h1", null, tr("Avance")), el("h2", null, tr("Puntajes oficiales contra los mínimos")),
+  show(el("h1", null, tr("Avance")), courseCard(), el("h2", null, tr("Hacia dónde vas")), estimateCard(N), el("h2", null, tr("Puntajes oficiales contra los mínimos")),
     last ? el("div", { class: "grid four" }, Object.keys(N).map(k => { const g = last[k] - MIN[k]; return el("div", { class: "score " + (g >= 0 ? "goodb" : "badb") }, el("span", null, N[k]), el("b", null, last[k]), el("span", { class: "small" }, tr`mínimo ${MIN[k]}${g >= 0 ? tr(" · cumple") : tr` · faltan ${-g}`}`)); })) : el("p", { class: "box" }, tr("Agrega tu último resultado oficial. Se guarda solo en tus dispositivos y en tu Gist secreto.")),
     last ? el("p", { class: "muted small" }, tr`${tr(last.kind)} del ${fecha(last.d)}. Necesitas los cuatro a la vez.`) : null,
     el("details", { class: "box", open: !last }, el("summary", null, tr("Agregar un resultado oficial")), el("div", { class: "form" }, el("label", null, tr("Fecha"), d), el("label", null, tr("Tipo"), kind), Object.keys(N).map(k => el("label", null, N[k], f[k]))), B(tr("Guardar"), () => { const v = Object.fromEntries(Object.keys(N).map(k => [k, Number(f[k].value)])); if (!d.value || Object.values(v).some(x => !(x >= 10 && x <= 90))) return toast(tr("Escribe los cuatro puntajes, de 10 a 90.")); P.official[d.value + "-" + kind.value] = { d: d.value, kind: kind.value, ...v, at: Date.now() }; save(); viewAvance(); }, "primary"), off.length ? el("ul", { class: "list" }, off.map(o => el("li", null, el("span", null, o.d + " · " + tr(o.kind) + " · L" + o.l + " R" + o.r + " W" + o.w + " S" + o.s), B(tr("Borrar"), () => { P.official[o.k] = { d: o.d, gone: true, at: Date.now() }; save(); viewAvance(); })))) : null),
-    el("h2", null, tr("Aciertos en la app")), el("p", { class: "muted small" }, tr("Promedio de los últimos 6 intentos. No equivale a un puntaje PTE.")), el("div", { class: "bars" }, Object.entries(TYPES).map(([k, t]) => { const a = lastAvg(k); return el("div", { class: "brow" }, el("span", null, t.name), el("div", { class: "bar" }, el("i", { style: "width:" + (a || 0) + "%" })), el("b", null, a == null ? "—" : a + "%")); })),
+    el("h2", null, tr("Aciertos en la app")), el("p", { class: "muted small" }, tr("Promedio de los últimos 6 intentos. No equivale a un puntaje PTE.")), el("div", { class: "bars" }, Object.entries(TYPES).filter(([k, t]) => Object.keys(t.w).length || lastAvg(k) != null).map(([k, t]) => { const a = lastAvg(k); return el("div", { class: "brow" }, el("span", null, t.name), el("div", { class: "bar" }, el("i", { style: "width:" + (a || 0) + "%" })), el("b", null, a == null ? "—" : a + "%")); })),
+    tipShare() ? [el("h2", null, tr("Tus trucos")), el("p", null, tr`Dices que usaste el truco en ${tipShare().pct}% de ${tipShare().y + tipShare().n} respuestas.`), (w => w ? el("p", { class: "small" }, tr`El que más se te olvida: ${TYPES[w].name}. ${tip(w)}`) : null)(Object.keys(TYPES).map(k => [k, tipShare(k)]).filter(([, x]) => x && x.n > 1 && x.pct < 70).sort((a, b) => a[1].pct - b[1].pct)[0]?.[0])] : null,
     el("h2", null, tr("Guía de voz de Azure")), voz.length ? el("p", null, tr`Últimas ${voz.length} respuestas: pronunciación ${av("acc")}, fluidez ${av("flu")}, ${av("wpm")} palabras por minuto. Es una guía de 0 a 100, no un puntaje PTE.`) : el("p", { class: "muted" }, tr("Aparece cuando grabes respuestas con la clave de Azure puesta.")),
     el("h2", null, tr("Tiempo")), el("p", null, tr`Últimos 7 días: ${Math.round([0, 1, 2, 3, 4, 5, 6].reduce((a, i) => a + secOn(addDays(todayKey(), -i)), 0) / 60)} de 480 minutos.`));
+}
+
+function courseCard() {
+  const c = prog(), K = [["task", tr("Ejercicios")], ["card", tr("Expresiones")], ["lesson", tr("Lecciones")], ["sound", tr("Sonidos")], ["trainer", tr("Trucos practicados")]], now = wk();
+  return el("section", { class: "box course" }, el("p", { class: "cpct" }, el("b", null, c.pct + "%"), el("span", null, tr("del curso completado"))), el("p", { class: "muted small" }, tr`${c.done} de ${c.total} actividades. Cada una cuenta una vez: repetir ayuda, pero no sube este número.`),
+    el("div", { class: "wks", role: "img", "aria-label": tr("Avance por semana") }, c.weeks.map((w, i) => el("div", { class: i + 1 === now && P.start ? "now" : "" }, el("span", { class: "wb" }, el("i", { style: "height:" + (w.total ? w.done / w.total * 100 : 0) + "%" })), el("span", null, i + 1)))),
+    el("ul", { class: "kinds" }, K.map(([k, l]) => el("li", null, l, el("b", null, ` ${c.kinds[k]?.done || 0}/${c.kinds[k]?.total || 0}`)))));
+}
+function estimateCard(N) {
+  const e = estimate(TYPES, P); if (!e) return el("p", { class: "box" }, tr("Para calcular tu estimado hace falta un punto de partida: agrega abajo tu último resultado oficial."));
+  const at = x => (x - 10) / 80 * 100 + "%";
+  return el("section", { class: "box" }, Object.keys(N).map(k => { const x = e.skills[k], state = x.lo >= MIN[k] ? "good" : x.hi >= MIN[k] ? "mid" : "low";
+    return el("div", { class: "est" }, el("div", { class: "row between" }, el("b", null, N[k]), x.ready ? el("b", { class: "rng " + state }, tr`${x.lo} a ${x.hi}`) : el("span", { class: "muted small" }, tr("Faltan datos"))),
+      el("div", { class: "track", role: "img", "aria-label": tr`Último oficial ${x.from}, mínimo ${MIN[k]}` + (x.ready ? tr`, estimado de ${x.lo} a ${x.hi}` : "") }, x.ready ? el("i", { class: "range", style: `left:${at(x.lo)};width:calc(${at(x.hi)} - ${at(x.lo)})` }) : null, el("i", { class: "off", style: "left:" + at(x.from) }), el("i", { class: "min", style: "left:" + at(MIN[k]) })),
+      el("p", { class: "small muted" }, x.ready ? (state === "good" ? tr`Todo el rango pasa el mínimo de ${MIN[k]}.` : state === "mid" ? tr`Vas por buen camino: el mínimo de ${MIN[k]} está dentro del rango.` : tr`Todavía por debajo del mínimo de ${MIN[k]}. Aquí va tu próxima práctica.`) : tr`Aparece con más práctica. Lo que más suma: ${x.miss.slice(0, 2).map(m => TYPES[m.type].name + " (" + tr`faltan ${m.left}` + ")").join(", ")}.`)); }),
+    el("p", { class: "legend small" }, el("i", { class: "off" }), tr("último oficial "), el("i", { class: "min" }), tr("mínimo "), el("i", { class: "range" }), tr("estimado")),
+    el("p", { class: "muted small" }, tr("Es un cálculo de esta app, no un puntaje PTE ni una promesa. Parte de tu último resultado oficial y se mueve con lo que mejoras en preguntas nuevas: rúbricas, coach y voz de Azure. "), Object.values(e.skills).some(x => x.tuned) ? tr("Ya está ajustado con tus dos últimos resultados oficiales.") : tr("Cuando agregues otro resultado oficial, se ajusta a ti.")));
 }
 
 /* ---------- settings ---------- */
@@ -198,19 +234,23 @@ const dot = () => { const d = $("#sync"); d.className = "dot " + sync.state; d.t
 function route() {
   if (fresh) return location.reload();
   const [h, a] = (location.hash || "#hoy").slice(1).split("/");
-  const V = { hoy: viewHoy, tareas: viewTareas, repaso: viewRepaso, avance: viewAvance, ajustes: viewAjustes, tarea: () => viewTarea(a), leccion: () => viewLeccion(a), sonido: () => go("#lab/" + a), rapido: () => boost(a, { T, CARDS, BOOST, show, challenge, go }), lab: () => lab(a, { DRILLS, LAB, show, drill, go }) };
-  (V[h] || viewHoy)(); const tab = { tarea: "tareas", leccion: "tareas", sonido: "lab" }[h] || h;
+  const V = { hoy: viewHoy, tareas: viewTareas, repaso: viewRepaso, avance: viewAvance, ajustes: viewAjustes, tarea: () => viewTarea(a), leccion: () => viewLeccion(a), sonido: () => go("#lab/" + a), rapido: () => boost(a, { T: Object.fromEntries(Object.entries(T).map(([k, x]) => [k, upTo(x)])), CARDS: CARDS.filter(c => c.w <= wk()), BOOST, show, challenge, go }), lab: () => lab(a, { DRILLS, LAB, show, drill: (st, d, done) => drill(st, d, () => { see(d.id); done(); }), go }), simulacro: viewSim };
+  (V[h] || viewHoy)(); const tab = { tarea: "tareas", leccion: "tareas", sonido: "lab", simulacro: "hoy" }[h] || h;
   document.querySelectorAll("nav a, .gear").forEach(n => { n.getAttribute("href") === "#" + tab ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"); });
 }
 function chrome() {
-  document.documentElement.lang = lang; document.querySelectorAll("nav a, .gear").forEach(n => { const l = tr(n.textContent.trim()); n.replaceChildren(icon(n.hash.slice(1)), el("span", null, l)); }); $("nav").setAttribute("aria-label", tr("Principal"));
+  document.documentElement.lang = lang; document.querySelectorAll("nav a, .gear").forEach(n => { const l = tr(n.textContent.trim()); n.replaceChildren(icon(n.hash.slice(1)), el("span", null, l)); }); // a set runs without changing the address, so its own tab must still work
+  document.querySelectorAll("nav a, .gear, .brand").forEach(n => n.addEventListener("click", () => { if (location.hash === n.hash) route(); })); $("nav").setAttribute("aria-label", tr("Principal"));
   document.querySelectorAll(".lang button").forEach(b => { const on = b.value === lang; b.setAttribute("aria-pressed", on); b.addEventListener("click", () => { if (on) return; $(".sethead") ? toast(tr("Sal de la práctica para cambiar el idioma.")) : setLang(b.value); }); });
 }
 async function boot() {
   chrome();
   try { [T, CARDS, DRILLS, LESSONS, LAB, BOOST] = await Promise.all(["tasks", "cards", "drills", "lessons", "lab", "boost"].map(async f => { const r = await fetch("content/" + f + ".json", { cache: "no-cache" }); if (!r.ok) throw new Error(f); return r.json(); })); if (lang === "en") localize({ tasks: T, cards: CARDS, drills: DRILLS, lessons: LESSONS }, await (await fetch("content/en.json", { cache: "no-cache" })).json()); }
   catch (e) { app.replaceChildren(el("p", { class: "box badb" }, tr("No pude cargar el contenido. Revisa la conexión y vuelve a abrir la app."))); return; }
-  await loadManifest(); addEventListener("hashchange", route); onSync(dot); route(); startClock(); initSync();
+  ITEMS = courseItems({ T, CARDS, LESSONS, DRILLS, TRAINERS: TRAINERS.map(x => x[0]) });
+  // The trick of the day counts when he practises it, not when he opens it.
+  let where = "", n = 0; onReact(p => { const [h, a] = location.hash.slice(1).split("/"); if (h !== "rapido" || !TRAINERS.some(x => x[0] === a) || $(".sethead .btn")) return; if (where !== a) { where = a; n = 0; } if (!enough(a, ++n, p ?? 0)) return; const today = trick() === a && !P.done[todayKey()]?.trick; see("t-" + a); if (today) { (P.done[todayKey()] || (P.done[todayKey()] = {})).trick = a; save(); setTimeout(() => toast(tr("Truco del día: hecho.")), 2400); } });
+  await loadManifest(); addEventListener("hashchange", route); onSync(dot); route(); startClock(); initSync(); navigator.storage?.persist?.().catch(() => {});
   if ("serviceWorker" in navigator) {
     // A new version takes over by itself: at once if nothing is in progress, or on the next screen.
     const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!had) return; fresh = true; if (!$(".sethead, .stage, .rec.live, textarea, input:focus")) location.reload(); });
