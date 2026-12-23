@@ -40,10 +40,10 @@ export const comboNow = () => combo;
 export function react(pct) {
   if (S.fun === false || pct == null) return;
   const lvl = pct >= 90 ? "happy" : pct >= 60 ? "calm" : "oops"; combo = lvl === "happy" ? combo + 1 : lvl === "oops" ? 0 : combo;
-  const head = lvl === "happy" ? "Perfect!" : lvl === "calm" ? tr("¡Casi!") : "Brutico";
+  const three = lvl === "happy" && combo % 3 === 0, head = three ? "¡Ácido!" : lvl === "happy" ? "Perfect!" : lvl === "calm" ? tr("¡Casi!") : "Brutico";
   const sub = lvl === "happy" ? (combo > 1 ? tr`${combo} seguidas` : tr("Así se hace.")) : shuffle(lvl === "calm" ? [tr("Te faltó un detalle."), tr("Ya casi la tienes.")] : [tr("Mira la corrección y la recuperas."), tr("Tranquilo, para eso es la práctica."), tr("Esa no se te vuelve a pasar.")])[0];
-  last && last.remove(); const n = last = el("div", { class: "react " + lvl, role: "status" }, toucan(lvl), el("div", null, el("b", null, head), el("span", null, sub)));
+  last && last.remove(); const n = last = el("div", { class: "react " + lvl + (three ? " acid" : ""), role: "status" }, toucan(lvl), el("div", null, el("b", null, head), el("span", null, sub)));
   document.body.append(n); setTimeout(() => n.remove(), 2300);
-  if (lvl === "happy") { notes([[523, .14], [659, .14], [784, .28]], "triangle"); confetti(combo > 2 ? 60 : 28); } else if (lvl === "calm") notes([[523, .14], [587, .22]], "triangle"); else notes([[311, .2], [233, .35]], "triangle");
+  if (three) { notes([[523, .1], [659, .1], [784, .1], [1047, .12], [1319, .35]], "triangle"); confetti(90); } else if (lvl === "happy") { notes([[523, .14], [659, .14], [784, .28]], "triangle"); confetti(28); } else if (lvl === "calm") notes([[523, .14], [587, .22]], "triangle"); else notes([[311, .2], [233, .35]], "triangle");
 }
 export function party(text) { if (S.fun === false) return; confetti(80); notes([[523, .12], [659, .12], [784, .12], [1047, .35]], "triangle"); last && last.remove(); const n = last = el("div", { class: "react happy", role: "status" }, toucan("happy"), el("div", null, el("b", null, "Perfect!"), el("span", null, text))); document.body.append(n); setTimeout(() => n.remove(), 3500); }
