@@ -11,6 +11,7 @@ const lines = new Map(), add = (t, v = "au") => lines.set(audioId(t, v), { t: pl
 const T = get("tasks.json");
 [...T.wfd, ...T.rs].forEach(x => add(x.t, x.v)); T.di.filter(x => x.guide).forEach(x => { add(x.guide.lines[0]); add(x.guide.lines.join(" ")); }); T.rl.forEach(x => add(x.t, x.v)); T.hiw.forEach(x => add(parseHIW(x.text).spoken, x.v));
 T.sgd.forEach(x => x.turns.forEach(u => add(u.t, u.v)));
+T.st.forEach(x => { add(x.t, x.v); add(x.guide.lines.join(" ")); });
 get("cards.json").forEach(c => add(c.ex.replace(/[\[\]]/g, "")));
 get("drills.json").forEach(d => { d.pairs.forEach(p => p.forEach(w => add(w))); d.lines.forEach(l => add(l)); });
 get("lab.json").forEach(s => s.items.forEach(x => { add(x.t); if (x.ex) add(x.ex); }));

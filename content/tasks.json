@@ -10,7 +10,24 @@
     "It is faster to build with and stores carbon",
     "Fire fears, moisture and outdated rules are still obstacles"
    ],
-   "model": "Engineered timber is returning to tall buildings because it is quick to install and stores carbon, although concerns about fire, moisture and outdated building rules still slow its use."
+   "model": "Engineered timber is returning to tall buildings because it is quick to install and stores carbon, although concerns about fire, moisture and outdated building rules still slow its use.",
+   "key": [
+    [
+     "Recently, however, architects",
+     "The result is a panel",
+     "Supporters point"
+    ],
+    [
+     "There are still concerns",
+     "Moisture is a more",
+     "Building rules in many"
+    ]
+   ],
+   "join": [
+    "Wooden towers are quick to build and store carbon",
+    "although",
+    "they raise worries about moisture and old building rules"
+   ]
   },
   {
    "id": "swt2",
@@ -22,7 +39,25 @@
     "We are often distracted during introductions",
     "Repeating the name and linking it to an image helps"
    ],
-   "model": "People forget names because they are arbitrary labels heard while attention is elsewhere, but repeating them aloud and linking them to images can help the brain store them."
+   "model": "People forget names because they are arbitrary labels heard while attention is elsewhere, but repeating them aloud and linking them to images can help the brain store them.",
+   "key": [
+    [
+     "A name is an arbitrary",
+     "The surname Baker",
+     "Attention also plays",
+     "During an introduction",
+     "The name is heard"
+    ],
+    [
+     "The same research",
+     "Repeating the name aloud"
+    ]
+   ],
+   "join": [
+    "Names are easy to forget",
+    "because",
+    "they are labels that give our memory no image"
+   ]
   },
   {
    "id": "swt3",
@@ -34,7 +69,25 @@
     "Trees cool streets cheaply through shade and evaporation",
     "Trees are unequally distributed, so planting should target the hottest areas and include maintenance funds"
    ],
-   "model": "Street trees are a cheap way to reduce dangerous city heat, but because poorer areas have fewer of them, councils should plant in the hottest neighbourhoods first and pay for long-term care."
+   "model": "Street trees are a cheap way to reduce dangerous city heat, but because poorer areas have fewer of them, councils should plant in the hottest neighbourhoods first and pay for long-term care.",
+   "key": [
+    [
+     "Planting trees is one",
+     "Leaves provide shade",
+     "On hot days"
+    ],
+    [
+     "Yet trees are rarely",
+     "In many cities, wealthier",
+     "Planners therefore",
+     "Planting alone"
+    ]
+   ],
+   "join": [
+    "Trees cool hot streets cheaply",
+    "so",
+    "councils should plant more of them in the hottest suburbs"
+   ]
   },
   {
    "id": "swt4",
@@ -46,7 +99,23 @@
     "It can reduce stress and resignations if low-value work is removed",
     "It does not suit every workplace, so trials are recommended"
    ],
-   "model": "A four-day week can reduce stress and resignations when companies remove low-value work, but since it does not suit every workplace, organisations should test it with a limited trial."
+   "model": "A four-day week can reduce stress and resignations when companies remove low-value work, but since it does not suit every workplace, organisations should test it with a limited trial.",
+   "key": [
+    [
+     "The principle is that",
+     "Companies that have tried"
+    ],
+    [
+     "However, the model",
+     "Hospitals, shops",
+     "Researchers therefore"
+    ]
+   ],
+   "join": [
+    "A shorter week can reduce stress",
+    "although",
+    "it does not suit every workplace"
+   ]
   },
   {
    "id": "swt5",
@@ -58,7 +127,24 @@
     "It has many uses and some environmental benefits",
     "Spoilage, energy use, storms and ecological risks mean growth should be gradual"
    ],
-   "model": "Seaweed is a promising crop that needs no land or fresh water and has many uses, but processing costs, storms and possible ecological damage mean that the industry should grow gradually."
+   "model": "Seaweed is a promising crop that needs no land or fresh water and has many uses, but processing costs, storms and possible ecological damage mean that the industry should grow gradually.",
+   "key": [
+    [
+     "Unlike crops grown",
+     "Farmers can sell",
+     "Seaweed has been eaten"
+    ],
+    [
+     "Turning this promise",
+     "Seaweed begins to spoil",
+     "For these reasons"
+    ]
+   ],
+   "join": [
+    "Seaweed spoils soon after harvest",
+    "so",
+    "farmers have to dry it close to the coast"
+   ]
   },
   {
    "id": "swt6",
@@ -70,7 +156,25 @@
     "Explaining aloud reveals gaps in understanding",
     "Schools can use it cheaply but need teacher supervision"
    ],
-   "model": "Teaching others improves learning because students organise ideas more carefully and discover gaps in their understanding, although schools need teachers to supervise the process and correct mistakes."
+   "model": "Teaching others improves learning because students organise ideas more carefully and discover gaps in their understanding, although schools need teachers to supervise the process and correct mistakes.",
+   "key": [
+    [
+     "When learners prepare",
+     "The act of explaining",
+     "Speaking aloud",
+     "Teachers often say"
+    ],
+    [
+     "Schools can use",
+     "Nevertheless, the method",
+     "It works best"
+    ]
+   ],
+   "join": [
+    "Explaining a topic helps students",
+    "because",
+    "it shows them what they do not understand"
+   ]
   },
   {
    "id": "swt7",
@@ -82,7 +186,25 @@
     "Replacing is wasteful, so some governments want repair rules",
     "Manufacturers have safety and secrecy concerns, but designing for repair would benefit everyone"
    ],
-   "model": "Although manufacturers raise safety and secrecy concerns, designing products to be repaired would reduce waste, save consumers money and create local work, which is why some governments support repair rules."
+   "model": "Although manufacturers raise safety and secrecy concerns, designing products to be repaired would reduce waste, save consumers money and create local work, which is why some governments support repair rules.",
+   "key": [
+    [
+     "New products are often",
+     "Campaigners argue",
+     "Producing a new device",
+     "In some cases"
+    ],
+    [
+     "In response, several",
+     "Even so, a compromise",
+     "If products were"
+    ]
+   ],
+   "join": [
+    "People replace broken products",
+    "because",
+    "repairs are often slow and expensive"
+   ]
   },
   {
    "id": "swt8",
@@ -94,7 +216,24 @@
     "Sleep repairs muscles, strengthens skills, and lack of it harms performance",
     "Teams are adapting schedules, and the lesson applies to anyone doing physical work or learning"
    ],
-   "model": "Coaches now value sleep because it repairs muscles and strengthens skills, so teams are adjusting their schedules, a lesson that also applies to anyone who does physical work or learns new skills."
+   "model": "Coaches now value sleep because it repairs muscles and strengthens skills, so teams are adjusting their schedules, a lesson that also applies to anyone who does physical work or learns new skills.",
+   "key": [
+    [
+     "During deep sleep",
+     "Athletes who sleep",
+     "That attitude is"
+    ],
+    [
+     "Teams have responded",
+     "The lesson is not",
+     "Anyone who does"
+    ]
+   ],
+   "join": [
+    "Sleep repairs the body and helps skills",
+    "so",
+    "teams now protect it by changing their schedules"
+   ]
   }
  ],
  "di": [
@@ -1606,12 +1745,38 @@
    ],
    "points": [
     "The topic is a proposal to ban phones in the library",
-    "Mia supports the ban because of interruptions and because it is simple",
-    "Daniel opposes it because he uses his phone to study; he proposes a silent floor",
-    "Priya says the problem is noise and suggests phone booths",
-    "They agree on a one-semester trial of a silent floor, and Mia wants it enforced"
+    "One idea: a ban is good, because phones interrupt people and the rule is simple",
+    "Another idea: a ban is too strong, because phones help with study",
+    "The real problem may be noise, so phone booths could help",
+    "They agree on a trial of one silent floor for a semester"
    ],
-   "model": "The three students were discussing a proposal to ban phones in the library. Mia supported the ban at first, because people talking on their phones had interrupted her several times, and she felt that a simple rule would be easy to understand. Daniel disagreed. He uses his phone to scan pages and find references, so he thought that a complete ban was too strong. Priya took a middle position and pointed out that the real problem is noise, not phones. After that, Daniel suggested keeping one floor completely silent, and Priya added that phone booths could be placed near the entrance. Mia was willing to accept this idea, as long as somebody enforces the rule. In the end, they agreed to recommend a trial for one semester and then ask students for their opinion. So, although they started with different views, they found a compromise."
+   "model": "Three people were discussing whether to ban phones in the library. One speaker supported the ban at first, because people talking on their phones had interrupted her several times, and she felt that a simple rule would be easy to understand. Another speaker disagreed. He uses his phone to scan pages and find references, so he thought that a complete ban was too strong. After that, somebody pointed out that the real problem is noise, not phones. Then they talked about keeping one floor completely silent and putting phone booths near the entrance. The first speaker was willing to accept this idea, as long as somebody enforces the rule. In the end, they agreed to recommend a trial for one semester and then ask students for their opinion. So, although they started with different views, they found a compromise.",
+   "sheet": [
+    "A ban is a good idea",
+    [
+     "phone",
+     "scan pages",
+     "laptop"
+    ],
+    "The real problem is noise",
+    [
+     "ban",
+     "simple",
+     "staff"
+    ],
+    "Keep one floor completely silent",
+    [
+     "phone booths",
+     "entrance",
+     "urgent call"
+    ],
+    "Someone has to enforce it",
+    [
+     "trial",
+     "one semester",
+     "students"
+    ]
+   ]
   },
   {
    "id": "sgd2",
@@ -1661,12 +1826,38 @@
    ],
    "points": [
     "They must choose a project topic",
-    "Tom prefers public transport because data is available",
-    "Helen prefers food waste because other groups are doing transport",
-    "Sarah likes food waste but worries about the four-week limit",
-    "They will ask for cafeteria records and switch to transport if they do not have them by Friday"
+    "One idea is public transport, because data is available",
+    "Another idea is food waste, because other groups are doing transport",
+    "There is a worry about time: only four weeks",
+    "They will ask for cafeteria records and go back to transport if they do not have them by Friday"
    ],
-   "model": "In this discussion, three students were trying to choose a topic for their group project. Tom wanted to work on public transport, since a lot of data is already available. Helen, however, was worried that their project would look like the others, because three groups had chosen the same topic, so she proposed food waste on campus. Sarah found this idea more interesting, but her concern was time, as they only have four weeks. Helen then explained that the cafeteria weighs its bins every day, which means they could simply ask for the records. This changed Tom's opinion, although he wondered what would happen if the manager refused. Finally, they agreed on a plan. Helen will email the manager, Tom will prepare an outline for both topics, and if they don't have the records by Friday, they will go back to transport."
+   "model": "Three students were trying to choose a topic for their group project. One speaker wanted to work on public transport, since a lot of data is already available. Another speaker, however, was worried that their project would look like the others, because three groups had chosen the same topic, so she proposed food waste on campus. After that, somebody said that this idea was more interesting, but time was a problem, as they only have four weeks. Then they mentioned that the cafeteria weighs its bins every day, which means they could simply ask for the records. In the end, they agreed on a plan. One student will email the manager, another will prepare an outline for both topics, and if they don't have the records by Friday, they will go back to transport.",
+   "sheet": [
+    "They need to choose a topic",
+    [
+     "three groups",
+     "transport",
+     "food waste"
+    ],
+    "Food waste is more interesting",
+    [
+     "cafeteria",
+     "bins",
+     "records"
+    ],
+    "The manager might say no",
+    [
+     "deadline",
+     "Friday",
+     "switch"
+    ],
+    "They will email the manager",
+    [
+     "outline",
+     "both topics",
+     "time"
+    ]
+   ]
   },
   {
    "id": "sgd3",
@@ -1715,13 +1906,39 @@
     }
    ],
    "points": [
-    "The department may give ten percent for attendance",
-    "James supports it because effort should be rewarded and discussion suffers",
-    "Laura is against it because she works and watches recordings",
-    "Nina says attendance does not prove learning",
-    "They agree on choosing between class participation and a weekly online task"
+    "The department may give ten percent of the mark for attendance",
+    "One idea: it is fair, because effort should be rewarded",
+    "Another idea: it is unfair to students who work and watch recordings",
+    "Being present does not prove learning",
+    "They agree on a choice between class participation and a weekly online task"
    ],
-   "model": "The speakers were talking about whether attendance should count for ten percent of the final mark. James was in favour, because he believes effort should be rewarded and because group activities suffer when few people come. Laura strongly disagreed. She works three mornings a week and watches the recordings at night, so she would lose points unfairly. Nina was somewhere in the middle, and argued that being present doesn't prove that a student is learning. Laura then suggested rewarding participation instead of presence, and Nina developed this idea: students could either take part in class or complete a short online task every week. James accepted the proposal on condition that the task requires real effort. To sum up, they moved from a disagreement to a solution which is fairer for students who have jobs."
+   "model": "The speakers were talking about whether attendance should count for ten percent of the final mark. One speaker was in favour, because he believes effort should be rewarded and because group activities suffer when few people come. Another speaker strongly disagreed. She works three mornings a week and watches the recordings at night, so she would lose points unfairly. After that, somebody argued that being present doesn't prove that a student is learning. Then they talked about rewarding participation instead of presence: students could either take part in class or complete a short online task every week. The first speaker accepted this, on condition that the task requires real effort. In the end, they moved from a disagreement to a solution which is fairer for students who have jobs.",
+   "sheet": [
+    "Ten percent for attending lectures",
+    [
+     "work",
+     "rent",
+     "recordings"
+    ],
+    "Attendance does not prove learning",
+    [
+     "discussion",
+     "ten people",
+     "cancelled"
+    ],
+    "Reward participation, not presence",
+    [
+     "choose",
+     "class",
+     "online task"
+    ],
+    "The task takes real effort",
+    [
+     "fairer",
+     "people",
+     "jobs"
+    ]
+   ]
   },
   {
    "id": "sgd4",
@@ -1771,12 +1988,38 @@
    ],
    "points": [
     "They discuss how to use empty land on campus",
-    "Grace wants a community garden",
-    "Ben prefers a covered area with tables and worries about summer care and security",
-    "Chloe suggests doing both and mentions a separate gate",
-    "They will draw a plan with both and calculate the cost before Monday"
+    "One idea is a community garden",
+    "Another idea is a covered area with tables",
+    "There are worries about summer care and security",
+    "They will plan both and work out the cost before Monday"
    ],
-   "model": "This conversation was about how to use some empty land behind the science building. Grace would like to create a community garden, whereas Ben would prefer a covered area with tables, because there is nowhere to sit when it rains. He was also worried that nobody would look after a garden in the summer. Chloe suggested that there is enough space for both. Grace then explained that local residents are waiting for gardens, so they could help during the holidays. Ben raised another concern, which was security, but Chloe pointed out that there is a separate gate, so visitors wouldn't have to enter the buildings. As a result, Ben changed his mind and agreed to combine the two ideas. Finally, they decided to draw a simple plan and calculate the cost before the meeting on Monday."
+   "model": "This conversation was about how to use some empty land behind the science building. One speaker would like to create a community garden, whereas another speaker would prefer a covered area with tables, because there is nowhere to sit when it rains. He was also worried that nobody would look after a garden in the summer. After that, somebody suggested that there is enough space for both. Then they mentioned that local residents are waiting for gardens, so they could help during the holidays. Security was another concern, but there is a separate gate, so visitors wouldn't have to enter the buildings. As a result, they agreed to combine the two ideas. In the end, they decided to draw a simple plan and calculate the cost before the meeting on Monday.",
+   "sheet": [
+    "They want a community garden",
+    [
+     "summer",
+     "covered area",
+     "tables"
+    ],
+    "The land is quite big",
+    [
+     "local residents",
+     "waiting list",
+     "gardens"
+    ],
+    "The university might worry about security",
+    [
+     "separate gate",
+     "road",
+     "buildings"
+    ],
+    "Tables go next to the building",
+    [
+     "simple plan",
+     "cost",
+     "Monday"
+    ]
+   ]
   }
  ],
  "ra": [
@@ -2025,6 +2268,302 @@
    "w": 3,
    "t": "The government will invest more money in public transport over the next five years.",
    "id": "rs24"
+  }
+ ],
+ "st": [
+  {
+   "id": "st1",
+   "w": 1,
+   "v": "au",
+   "title": "Late for a group meeting",
+   "t": "You are working on a project with two classmates. You agreed to meet at the library at ten o'clock, but your bus has broken down and you will be about thirty minutes late. Call your classmate, explain the situation, and suggest what the group can do while they wait.",
+   "points": [
+    "Says who the call is for and what it is about",
+    "Explains the delay: the bus broke down, thirty minutes",
+    "Suggests something the group can do",
+    "Sounds polite and closes the call"
+   ],
+   "model": "Hi, it's me. I'm calling about our meeting at the library. I'm going to be about thirty minutes late, because my bus has broken down. While you wait, you could start with the introduction, and I'll do the last part. I'm really sorry about this. Is that okay with you?",
+   "guide": {
+    "lines": [
+     "Hi, it's me. I'm calling about our meeting at the library.",
+     "I'm going to be about thirty minutes late, because my bus has broken down.",
+     "While you wait, you could start with the introduction, and I'll do the last part.",
+     "I'm really sorry about this. Is that okay with you?"
+    ],
+    "wrong": [
+     "You agreed to meet at the library at ten.",
+     "Suggest what the group can do."
+    ]
+   }
+  },
+  {
+   "id": "st2",
+   "w": 1,
+   "v": "uk",
+   "title": "A noisy neighbour",
+   "t": "Your neighbour plays loud music late at night. You have an important exam this week and you cannot sleep. You meet your neighbour in the hallway. Explain the problem politely and ask for a solution.",
+   "points": [
+    "Starts politely",
+    "Explains the loud music and the exam",
+    "Asks for a clear solution",
+    "Closes in a friendly way"
+   ],
+   "model": "Hi, how are you? Could I talk to you about something? I have an important exam this week, and I can't sleep because the music is quite loud at night. Could you turn it down after ten, please? Or maybe you could use headphones. It's only until Friday. I'd really appreciate it.",
+   "guide": {
+    "lines": [
+     "Hi, how are you? Could I talk to you about something?",
+     "I have an important exam this week, and I can't sleep because the music is quite loud at night.",
+     "Could you turn it down after ten, please? Or maybe you could use headphones.",
+     "It's only until Friday. I'd really appreciate it."
+    ],
+    "wrong": [
+     "You have an important exam this week.",
+     "You meet your neighbour in the hallway."
+    ]
+   }
+  },
+  {
+   "id": "st3",
+   "w": 2,
+   "v": "usf",
+   "title": "More time for an assignment",
+   "t": "Your assignment is due tomorrow, but you have been sick for three days and you have only finished half of it. Speak to your lecturer. Explain what happened and ask for more time.",
+   "points": [
+    "Greets the lecturer and says what it is about",
+    "Explains the illness and what is finished",
+    "Asks for more time and says how much",
+    "Offers something or thanks the lecturer"
+   ],
+   "model": "Good morning. Do you have a minute to talk about my assignment? It's due tomorrow, but I've been sick for three days, so I've only finished half of it. Could I have two more days, please? I can show you my work and a medical certificate. Thank you for understanding. I'll send it by Friday.",
+   "guide": {
+    "lines": [
+     "Good morning. Do you have a minute to talk about my assignment?",
+     "It's due tomorrow, but I've been sick for three days, so I've only finished half of it.",
+     "Could I have two more days, please? I can show you my work and a medical certificate.",
+     "Thank you for understanding. I'll send it by Friday."
+    ],
+    "wrong": [
+     "Your assignment is due tomorrow.",
+     "Explain what happened and ask for more time."
+    ]
+   }
+  },
+  {
+   "id": "st4",
+   "w": 2,
+   "v": "au",
+   "title": "The wrong order",
+   "t": "You ordered a jacket online for a trip next week. The shop sent you the wrong size. You call the shop. Explain the problem and say what you would like them to do.",
+   "points": [
+    "Says why they are calling",
+    "Explains the wrong size and the trip",
+    "Asks for an exchange or a refund",
+    "Closes politely"
+   ],
+   "model": "Hello, I'm calling about a jacket that I ordered online. I received it today, but you sent me the wrong size, and I need it for a trip next week. Could you send me a medium one this week, please? If that's not possible, I'd like my money back. My order number is on the receipt. Thanks for your help.",
+   "guide": {
+    "lines": [
+     "Hello, I'm calling about a jacket that I ordered online.",
+     "I received it today, but you sent me the wrong size, and I need it for a trip next week.",
+     "Could you send me a medium one this week, please? If that's not possible, I'd like my money back.",
+     "My order number is on the receipt. Thanks for your help."
+    ],
+    "wrong": [
+     "The shop sent you the wrong size.",
+     "Say what you would like them to do."
+    ]
+   }
+  },
+  {
+   "id": "st5",
+   "w": 3,
+   "v": "au",
+   "title": "A shift at work",
+   "t": "You work part time in a cafe. Your manager has asked you to work on Saturday, but it is your sister's birthday and the family is having dinner together. Speak to your manager. Explain why you cannot work and offer another option.",
+   "points": [
+    "Says it is about the Saturday shift",
+    "Gives the reason: the birthday dinner",
+    "Offers another day or another person",
+    "Checks that the manager agrees"
+   ],
+   "model": "Hi, do you have a moment? It's about the shift on Saturday. I'm sorry, but I can't work that day, because it's my sister's birthday and we're having a family dinner. I could work on Sunday instead, or I could ask another person to change with me. Would that be all right? Thanks for understanding.",
+   "guide": {
+    "lines": [
+     "Hi, do you have a moment? It's about the shift on Saturday.",
+     "I'm sorry, but I can't work that day, because it's my sister's birthday and we're having a family dinner.",
+     "I could work on Sunday instead, or I could ask another person to change with me.",
+     "Would that be all right? Thanks for understanding."
+    ],
+    "wrong": [
+     "Your manager has asked you to work on Saturday.",
+     "It is your sister's birthday."
+    ]
+   }
+  },
+  {
+   "id": "st6",
+   "w": 3,
+   "v": "uk",
+   "title": "A broken laptop",
+   "t": "You borrowed a laptop from the university library. This morning you dropped it and the screen broke. Go to the library desk. Explain what happened and ask what you should do next.",
+   "points": [
+    "Says it is about a borrowed laptop",
+    "Explains how the screen broke",
+    "Asks what to do next",
+    "Apologises"
+   ],
+   "model": "Hello, I need some help with a laptop that I borrowed from the library. This morning I dropped it by accident, and now the screen is broken. I'm very sorry. What should I do next? Do I need to pay for the repair? I also have a class today, so could I borrow another one?",
+   "guide": {
+    "lines": [
+     "Hello, I need some help with a laptop that I borrowed from the library.",
+     "This morning I dropped it by accident, and now the screen is broken.",
+     "I'm very sorry. What should I do next? Do I need to pay for the repair?",
+     "I also have a class today, so could I borrow another one?"
+    ],
+    "wrong": [
+     "You borrowed a laptop from the library.",
+     "Explain what happened."
+    ]
+   }
+  },
+  {
+   "id": "st7",
+   "w": 4,
+   "v": "usf",
+   "title": "A friend who wants to quit",
+   "t": "Your friend has failed a maths test and wants to leave the course. You think your friend should continue. Encourage your friend and suggest two ways to improve.",
+   "points": [
+    "Shows understanding about the failed test",
+    "Gives a reason to continue",
+    "Suggests two ways to improve",
+    "Encourages the friend at the end"
+   ],
+   "model": "Hey, I heard about your maths test, and I'm sorry. I know it feels bad. But I don't think you should leave the course, because it was only one test. We could study together on Tuesdays, and you could also ask the tutor for help. You've worked really hard. Just give it one more month, okay?",
+   "guide": {
+    "lines": [
+     "Hey, I heard about your maths test, and I'm sorry. I know it feels bad.",
+     "But I don't think you should leave the course, because it was only one test.",
+     "We could study together on Tuesdays, and you could also ask the tutor for help.",
+     "You've worked really hard. Just give it one more month, okay?"
+    ],
+    "wrong": [
+     "Your friend has failed a maths test.",
+     "You think your friend should continue."
+    ]
+   }
+  },
+  {
+   "id": "st8",
+   "w": 4,
+   "v": "au",
+   "title": "A change of room",
+   "t": "You organised a study session for tonight, but the room you booked is being painted. You have found another room in the science building. Leave a message for your study group. Explain the change and ask them to confirm.",
+   "points": [
+    "Says the message is about tonight's session",
+    "Explains why the room changed",
+    "Says where the new room is",
+    "Asks them to confirm"
+   ],
+   "model": "Hi everyone, this is a message about our study session tonight. We can't use the room that I booked, because it's being painted. I've found another one in the science building, and the time is still the same. Please send me a message if you can come. See you tonight.",
+   "guide": {
+    "lines": [
+     "Hi everyone, this is a message about our study session tonight.",
+     "We can't use the room that I booked, because it's being painted.",
+     "I've found another one in the science building, and the time is still the same.",
+     "Please send me a message if you can come. See you tonight."
+    ],
+    "wrong": [
+     "You organised a study session for tonight.",
+     "Leave a message for your study group."
+    ]
+   }
+  }
+ ],
+ "es": [
+  {
+   "id": "es1",
+   "w": 1,
+   "kind": "opinion",
+   "title": "Working from home",
+   "t": "Many companies now let their employees work from home. Some people believe this is good for workers, while others think it damages teamwork. What is your opinion? Support your view with reasons and examples.",
+   "points": [
+    "A clear opinion about working from home",
+    "Reason 1 with an example",
+    "Reason 2 with an example",
+    "A conclusion that repeats the opinion in other words"
+   ],
+   "model": "Nowadays, more and more companies allow their staff to work from home. While some people think that this damages teamwork, others believe that it is good for employees. In my opinion, working from home is a positive change, because it saves time and helps people to concentrate.\n\nThe first reason is that people save a lot of time. Many workers in big cities spend two hours a day on trains or in traffic, which makes them tired before they start. For example, a parent who works from home can take the children to school and still begin at nine o'clock. As a result, family life becomes easier.\n\nAnother reason is that a quiet home can be better for difficult tasks. Offices are often noisy, and people are interrupted by calls and conversations. For instance, a person who writes reports may finish in one morning at home, although the same work takes a full day in the office. It is true that teams need contact, but they can meet once or twice a week if it is necessary.\n\nIn conclusion, I believe that working from home is good for employees because it gives them more time and fewer interruptions. If companies also organise regular meetings, teams will continue to work well together."
+  },
+  {
+   "id": "es2",
+   "w": 1,
+   "kind": "proscons",
+   "title": "Studying abroad",
+   "t": "Every year, thousands of students leave their country to study abroad. Discuss the advantages and disadvantages of studying in another country.",
+   "points": [
+    "Says the essay has both sides",
+    "Advantage explained with an example",
+    "Disadvantage explained with an example",
+    "A conclusion that weighs both sides"
+   ],
+   "model": "Every year, many young people move to another country to study. This decision can open doors, but it can also be difficult. This essay will discuss the main advantage and the main disadvantage of studying abroad.\n\nThe main advantage is that students learn much more than their subject. They use a new language every day, meet people from different cultures and become more independent. For example, a student from Colombia who lives in Australia has to rent a room, open a bank account and work with classmates in English. These experiences are useful, because many employers look for people who can adapt to new situations.\n\nOn the other hand, the main disadvantage is the cost, which can be very high. Students have to pay for classes, rent and flights, and some of them work long hours to cover these expenses. For instance, a person who works every evening may have little time to study, so the results can suffer. In addition, living far from the family can be lonely, especially in the first months.\n\nIn conclusion, studying abroad helps people to grow and to find better jobs, although it is expensive and sometimes lonely. In my view, it is a good choice if students plan their money carefully before they travel."
+  },
+  {
+   "id": "es3",
+   "w": 2,
+   "kind": "problem",
+   "title": "Traffic in big cities",
+   "t": "Traffic is a serious problem in many large cities. What are the causes of this problem, and what can be done to solve it?",
+   "points": [
+    "Names the problem",
+    "Cause explained with an example",
+    "Solution explained with an example",
+    "A conclusion with both"
+   ],
+   "model": "In many large cities, people lose hours every week because of traffic. This problem affects health, work and family life. This essay will explain the main cause of traffic and suggest one solution.\n\nThe main cause is that too many people depend on their cars. In a lot of cities, new houses are built far from the centre, where buses are slow or do not exist. For example, a worker who lives in a new suburb may have no train station nearby, so driving is the only option. When thousands of people do the same thing at the same time, the roads cannot carry all the vehicles.\n\nThe best solution is to make public transport faster and cheaper. If buses have their own lanes, they can move even when the other lanes are full. For instance, a trip that takes one hour by car may take only thirty minutes by bus. Cities could also build safe paths for bicycles, which are cheap and do not need much space. As a result, more people would leave their cars at home.\n\nIn conclusion, traffic is mainly caused by the need to use a car for every trip. Although new roads can help for a short time, better public transport is the solution that will last."
+  },
+  {
+   "id": "es4",
+   "w": 2,
+   "kind": "opinion",
+   "title": "Free museums",
+   "t": "Some people think that museums should be free for everybody. Others believe that visitors should pay. Do you agree or disagree that museums should be free? Give reasons and examples.",
+   "points": [
+    "A clear position: agree or disagree",
+    "Reason 1 with an example",
+    "Reason 2 with an example",
+    "A conclusion that repeats the position"
+   ],
+   "model": "Museums keep the history and the art of a country, but in many places visitors have to buy a ticket. Some people think that everybody should be able to enter for free. I agree with this idea, because free museums help education and bring people together.\n\nThe first reason is that museums are a place to learn. Children understand history better when they can see real objects, which is not possible with a book. For example, a family with three children may not visit a museum if the tickets are expensive, although the visit would be useful for school. If the entrance is free, money is not a barrier.\n\nAnother reason is that free museums are good for the whole city. More visitors come to the area, so they also spend money in cafes, shops and hotels. For instance, tourists who enter a free museum in the morning often stay in the centre for lunch. It is true that museums need money to operate, but they can charge for special exhibitions and ask for donations.\n\nIn conclusion, I agree that museums should be free, because they teach people and help local businesses. If governments and visitors who can pay give some support, museums will be able to keep their doors open for everybody."
+  },
+  {
+   "id": "es5",
+   "w": 3,
+   "kind": "proscons",
+   "title": "Phones at school",
+   "t": "Many students bring their mobile phones to school. Discuss the advantages and disadvantages of allowing phones in the classroom.",
+   "points": [
+    "Says the essay has both sides",
+    "Advantage explained with an example",
+    "Disadvantage explained with an example",
+    "A conclusion with a balanced view"
+   ],
+   "model": "Today, most students have a mobile phone, and many of them take it to class. Schools have different opinions about this situation. This essay will discuss the main advantage and the main disadvantage of phones in the classroom.\n\nThe main advantage is that a phone is a powerful tool for learning. Students can look up a word, record an explanation or take a photo of the board. For example, a student who is learning English can check the pronunciation of a new word in a few seconds. This is very helpful, because the teacher does not always have time to answer every question.\n\nOn the other hand, the main disadvantage is that phones distract students. Messages and games are always there, and it is hard to ignore them. For instance, if one person in a group starts to watch a video, the others stop listening too. As a result, the teacher has to repeat the lesson, which is unfair to the students who want to learn.\n\nIn conclusion, phones can support learning, although they can also destroy the attention of a class. In my view, schools should allow them only for activities that the teacher has planned, and students should keep them in their bags the rest of the time."
+  },
+  {
+   "id": "es6",
+   "w": 3,
+   "kind": "problem",
+   "title": "Food waste",
+   "t": "Large amounts of food are thrown away every day. Why does this happen, and what can people and businesses do about it?",
+   "points": [
+    "Names the problem",
+    "Cause explained with an example",
+    "Solution explained with an example",
+    "A conclusion with both"
+   ],
+   "model": "Every day, families and shops throw away food that is still good. This is a waste of money, water and work. This essay will explain why this happens and what people and businesses can do about it.\n\nThe main cause is that people buy more than they need. Supermarkets offer large packets at a low price, and customers do not always plan their meals. For example, a couple who buys two kilos of tomatoes because they are cheap may throw half of them away a week later. Shops also have a problem, because they remove products which do not look perfect, although they are safe to eat.\n\nThe best solution is to plan better and to share. If families write a list before they go shopping, they will buy only what they can eat. Businesses can also help. For instance, a bakery that has bread left at the end of the day can sell it at half price or give it to a charity. As a result, less food goes to waste, and more people can eat well.\n\nIn conclusion, food is wasted mainly because people buy too much and shops want perfect products. Although the problem is large, simple habits such as planning and sharing can make a real difference."
   }
  ]
 }

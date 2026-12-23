@@ -3,10 +3,11 @@
 import { el, shuffle, mmss } from "./util.js";
 import { S, P, save, missWord } from "./store.js";
 import { play, stop, record, cancelRecording, beep, hasAzure } from "./speech.js";
-import { hasCoach, reviewSummary, reviewSpoken } from "./coach.js";
-import { wordCount, formSWT, scoreDictation, scoreHIW, repeatContent, flow, parseDropdown, parseBank, parseHIW, pct } from "./score.js";
+import { hasCoach, reviewSummary, reviewSpoken, reviewEssay } from "./coach.js";
+import { wordCount, formSWT, formEssay, scoreDictation, scoreHIW, repeatContent, flow, parseDropdown, parseBank, parseHIW, pct } from "./score.js";
 import { chart } from "./chart.js";
-import { skeleton, linkers } from "./strategy.js";
+import { skeleton, linkers, talkLinks, planST, paper, sheet } from "./strategy.js";
+import { essayPlan } from "./writing.js";
 import { react } from "./fun.js";
 import { aloud, flowDrill } from "./aloud.js";
 import { tr, lang } from "./i18n.js";
@@ -18,8 +19,10 @@ export const TYPES = {
   fibw: { name: "Fill in the Blanks (Drag and Drop)", w: { r: 20 }, secs: 75, sk: "Reading 20%", group: "read", how: tr("Arrastra o toca una palabra para ponerla en el hueco. Sobran palabras.") },
   wfd: { name: "Write from Dictation", w: { l: 13, w: 23 }, secs: 45, sk: "Listening 13% · Writing 23%", group: "listen", how: tr("Escucha la oración y escríbela completa.") },
   hiw: { name: "Highlight Incorrect Words", w: { l: 8, r: 13 }, secs: 0, sk: "Listening 8% · Reading 13%", group: "listen", how: tr("Marca las palabras del texto que no coinciden con el audio. Cada error resta 1.") },
-  rl: { name: "Retell Lecture", w: { l: 13, s: 13 }, secs: 40, prep: 10, sk: "Listening 13% · Speaking 13%", group: "speak", how: tr("Escucha, toma notas y cuenta la conferencia en 40 segundos.") },
-  sgd: { name: "Summarize Group Discussion", w: { l: 20, s: 19 }, secs: 120, prep: 10, sk: "Listening 20% · Speaking 19%", group: "speak", how: tr("Escucha la discusión, toma notas y resúmela en máximo 2 minutos.") },
+  rl: { name: "Retell Lecture", w: { l: 13, s: 13 }, secs: 40, prep: 10, sk: "Listening 13% · Speaking 13%", group: "speak", how: tr("Escucha, toma notas en papel y cuenta la conferencia en 40 segundos.") },
+  sgd: { name: "Summarize Group Discussion", w: { l: 20, s: 19 }, secs: 120, prep: 10, sk: "Listening 20% · Speaking 19%", group: "speak", how: tr("Escucha la discusión, toma notas en papel y resúmela en máximo 2 minutos.") },
+  es: { name: "Write Essay", w: { w: 31 }, secs: 1200, sk: "Writing 31%", group: "read", how: tr("Escribe un ensayo de 200 a 300 palabras en 20 minutos.") },
+  st: { name: "Respond to a Situation", w: { s: 13 }, secs: 40, prep: 10, sk: "Speaking 13%", group: "speak", how: tr("Lee y escucha la situación, prepárate 10 segundos y responde en 40, como si hablaras con esa persona.") },
   rs: { name: "Repeat Sentence", w: { l: 17, s: 16 }, secs: 15, sk: "Listening 17% · Speaking 16%", group: "speak", how: tr("Escucha una oración una sola vez y repítela de corrido.") },
   ra: { name: "Read Aloud", w: { s: 9 }, secs: 40, prep: 35, sk: "Speaking 9%", group: "speak", how: tr("Prepárate 35 segundos y lee el texto en voz alta, de corrido, en 40.") }
 };
@@ -73,6 +76,22 @@ function swt(stage, it, { exam }, end) {
   };
 }
 
+/* ---- Write Essay ---- */
+const essayMarks = (r, f) => { const p = r.content ? r.content + r.structure + r.range + r.grammar + r.vocab + r.spelling + f.pts : 0; return [el("h3", null, tr`Guía del coach: ${p} de 26`), chips([[tr("Contenido"), r.content + "/6"], [tr("Estructura"), r.structure + "/6"], [tr("Variedad"), r.range + "/6"], [tr("Gramática"), r.grammar + "/2"], [tr("Vocabulario"), r.vocab + "/2"], [tr("Ortografía"), r.spelling + "/2"], [tr("Forma"), f.pts + "/2"]]), fixes(r)]; };
+function es(stage, it, { exam }, end) {
+  const go = () => { c.off(); end({ pct: null, ans: ta.value, secs: c.used(), review: rev(ta.value) }); }, c = clock(1200, go, { up: !exam }), cnt = el("span", null, tr("0 palabras"));
+  const ta = el("textarea", { class: "txt", rows: 14, spellcheck: "false", autocorrect: "off", placeholder: "Write your essay…", "aria-label": tr("Tu ensayo"), oninput: () => { const n = wordCount(ta.value); cnt.textContent = tr`${n} palabras`; cnt.className = n >= 200 && n <= 300 ? "good" : n > 300 ? "bad" : ""; } });
+  top(stage, "es", c, it.title);
+  stage.append(el("p", { class: "passage en" }, it.t)); if (!exam) stage.append(el("details", { class: "box" }, el("summary", null, tr("Ver la estructura")), essayPlan(it.kind)));
+  stage.append(ta, el("div", { class: "row between" }, cnt, btn(tr("Enviar"), go, "primary")));
+  const rev = a => sv => {
+    const f = formEssay(a), out = [el("div", { class: "box" }, el("div", { class: "en" }, a.trim() ? a.split(/\n+/).map(p => el("p", null, p)) : tr("(sin respuesta)")), chips([[tr("Forma"), f.pts + "/2", f.pts === 2 ? "good" : "bad"], [tr("palabras"), f.n]]), f.issues.map(x => el("p", { class: "small" }, x)))];
+    if (!f.pts) { sv(0, { src: "rules" }); out.push(el("p", { class: "box badb" }, tr("Con la forma en 0, el examen da 0 a toda la respuesta. Corrige eso primero."))); }
+    else out.push(hasCoach() ? coachBox(() => reviewEssay(it, a), () => selfCheck(it.points, sv), r => { sv(pct(r.content ? r.content + r.structure + r.range + r.grammar + r.vocab + r.spelling + f.pts : 0, 26), { src: "ai" }); return essayMarks(r, f); }) : selfCheck(it.points, sv));
+    out.push(model(it.model)); return out;
+  };
+}
+
 /* ---- speaking tasks ---- */
 // Microphone panel: records up to max seconds, then calls done(result). ref is the text when the learner reads aloud.
 async function recorder(body, max, ok, done, skip, ref = "", against = "") {
@@ -87,14 +106,15 @@ async function recorder(body, max, ok, done, skip, ref = "", against = "") {
 }
 
 async function speak(type, stage, it, { exam }, end) {
-  const T = TYPES[type], ok = alive(), body = el("div"), notes = type === "di" ? null : el("textarea", { class: "txt notes", rows: 4, placeholder: tr("Notas: palabras clave, flechas…"), "aria-label": tr("Notas") });
+  const T = TYPES[type], ok = alive(), body = el("div");
   top(stage, type, null, exam && type !== "di" ? "" : it.title);
+  if (type === "st") stage.append(el("p", { class: "passage en" }, it.t));
   if (type === "di") stage.append(chart(it.chart, it.title), el("p", { class: "muted small" }, tr("Datos inventados para practicar.")));
-  stage.append(body); if (notes) stage.append(notes);
-  if (!exam && (type === "di" || type === "rl")) stage.append(el("details", { class: "box" }, el("summary", null, type === "di" ? tr("Ver la plantilla") : tr("Frases para unir tus palabras")), type === "di" ? skeleton() : linkers()));
+  stage.append(body); if (type === "rl" || type === "sgd") stage.append(paper(type));
+  if (!exam) stage.append(el("details", { class: "box" }, el("summary", null, { di: tr("Ver la plantilla"), rl: tr("Frases para unir tus palabras"), sgd: tr("Frases para unir tus notas"), st: tr("Ver los cuatro pasos") }[type]), { di: skeleton, rl: linkers, sgd: talkLinks, st: planST }[type]()));
   const segs = type === "sgd" ? it.turns.map(u => ({ v: u.v, t: u.t })) : [{ v: it.v, t: it.t }];
   const listen = async () => {
-    body.replaceChildren(el("p", { class: "big" }, tr("Escuchando…")), exam ? "" : btn(tr("Pasar a responder"), () => { stop(); })); notes.focus({ preventScroll: true });
+    body.replaceChildren(el("p", { class: "big" }, tr("Escuchando…")), exam ? "" : btn(tr("Pasar a responder"), () => { stop(); }));
     try { await play(segs); } catch (e) { body.replaceChildren(el("p", null, tr`No hay audio disponible: ${e.message}`)); return; }
     if (ok()) prep();
   };
@@ -116,7 +136,8 @@ async function speak(type, stage, it, { exam }, end) {
     const self = () => selfCheck(it.points, sv);
     out.push(hasCoach() && r.text ? coachBox(() => reviewSpoken(type, { ...it, source: it.chart ? it.title + ". " + JSON.stringify(it.chart) : "" }, r.text), self, x => { sv(pct(x.content, 6), { src: "ai" }); return [el("h3", null, tr`Contenido, guía del coach: ${x.content} de 6`), fixes(x)]; }) : self());
     out.push(model(it.model));
-    if (type !== "di") out.push(el("details", { class: "box" }, el("summary", null, tr("Ver el texto del audio")), el("div", { class: "en" }, it.turns ? it.turns.map(u => el("p", null, el("b", null, u.name + ": "), u.t)) : el("p", null, it.t)), btn(tr("▶ Oír otra vez"), () => play(segs))));
+    if (type === "sgd") out.push(el("details", { class: "box" }, el("summary", null, tr("Ver cómo podría quedar tu hoja")), sheet(it)));
+    if (type === "rl" || type === "sgd") out.push(el("details", { class: "box" }, el("summary", null, tr("Ver el texto del audio")), el("div", { class: "en" }, it.turns ? it.turns.map(u => el("p", null, el("b", null, u.name + ": "), u.t)) : el("p", null, it.t)), btn(tr("▶ Oír otra vez"), () => play(segs))));
     return out;
   };
   if (type === "di") prep(); else if (exam) listen(); else body.replaceChildren(btn(tr("▶ Escuchar"), listen, "primary"));
@@ -203,12 +224,12 @@ function hiw(stage, it, { exam }, end) {
   if (exam) { const c = clock(10, () => { slot.replaceChildren(); hear(); }); slot.append(tr("El audio empieza en "), c.node); } else slot.append(btn(tr("▶ Escuchar"), hear, "primary"));
 }
 
-export const kit = { top, clock, alive, btn, chips, recorder };
+export const kit = { top, clock, alive, btn, chips, recorder, coachBox, fixes, model, essayMarks };
 export function flowTraining(stage, items, done) {
   const run = (it, box, mode, end) => { leave(); aloud(box, it, { mini: true, mode }, r => { leave(); end(r); }, kit); };
   run.btn = btn; run.score = p => react(p); flowDrill(stage, items, run, done);
 }
-const RUN = { rs, ra: (st, it, o, end) => aloud(st, it, o, end, kit), swt, fibd, fibw, wfd, hiw, di: (...a) => speak("di", ...a), rl: (...a) => speak("rl", ...a), sgd: (...a) => speak("sgd", ...a) };
+const RUN = { rs, es, st: (...a) => speak("st", ...a), ra: (st, it, o, end) => aloud(st, it, o, end, kit), swt, fibd, fibw, wfd, hiw, di: (...a) => speak("di", ...a), rl: (...a) => speak("rl", ...a), sgd: (...a) => speak("sgd", ...a) };
 export function runTask(type, item, stage, opts, end) { leave(); stage.replaceChildren(); let done = false; RUN[type](stage, item, opts, r => { if (done) return; done = true; leave(); end(r); }); }
 
 /* ---- pronunciation drills ---- */

@@ -8,8 +8,8 @@
     "Lock in the form point"
    ],
    "do": [
-    "Una sola oración, de 5 a 75 palabras, con un punto al final. Cuéntalas antes de enviar.",
-    "One single sentence of 5 to 75 words, with one full stop at the end. Count them before you submit."
+    "Una sola oración, de 5 a 75 palabras, con un solo punto, al final. Cuéntalas antes de enviar.",
+    "One single sentence of 5 to 75 words, with only one full stop, at the end. Count them before you submit."
    ],
    "why": [
     "Si la forma vale 0, toda la respuesta vale 0, aunque el inglés sea bueno.",
@@ -20,16 +20,16 @@
    "id": "swtshort",
    "type": "swt",
    "t": [
-    "Escribe corto y correcto",
-    "Write short and correct"
+    "Dos ideas y un conector",
+    "Two ideas and one connector"
    ],
    "do": [
-    "Apunta a 25–45 palabras: dos o tres ideas unidas con although, which o so.",
-    "Aim for 25–45 words: two or three ideas joined with although, which or so."
+    "Elige dos oraciones que representen el texto, únelas con coma y conector, y cambia algunas palabras. Apunta a 30 a 60 palabras.",
+    "Choose two sentences that represent the text, join them with a comma and a connector, and change some words. Aim for 30 to 60 words."
    ],
    "why": [
-    "Contenido vale 4, gramática 2 y vocabulario 2. Una oración más corta tiene menos errores.",
-    "Content is worth 4, grammar 2 and vocabulary 2. A shorter sentence has fewer mistakes."
+    "Copiar extractos tal cual deja el contenido cerca de 2 de 4. Unirlos y decirlos con tus palabras lo sube.",
+    "Copying extracts as they are keeps content near 2 of 4. Joining them in your own words raises it."
    ]
   },
   {
@@ -132,33 +132,32 @@
    "id": "sgdwho",
    "type": "sgd",
    "t": [
-    "Una idea por persona",
-    "One idea per person"
+    "Una oración corta, luego palabras sueltas",
+    "One short sentence, then loose words"
    ],
    "do": [
-    "En tus notas haz tres columnas. Di quién apoya, quién no y cómo termina.",
-    "Make three columns in your notes. Say who supports it, who does not and how it ends."
+    "Escribe en papel 5 o 6 palabras seguidas. Respira. Luego 3 o 4 palabras sueltas, y vuelve a empezar. Olvida los nombres y quién dijo qué.",
+    "Write 5 or 6 words in a row on paper. Breathe. Then 3 or 4 loose words, and start again. Forget the names and who said what."
    ],
    "why": [
-    "Es la tarea con más peso en Listening, y también suma en Speaking.",
-    "It is the task with the most weight in Listening, and it also counts for Speaking."
+    "Con 3 o 4 oraciones y unas palabras ya puedes hablar sin frenarte. Es la tarea con más peso en Listening y también suma en Speaking.",
+    "With 3 or 4 sentences and a few words you can already speak without stopping. It has the most weight in Listening and also counts for Speaking."
    ]
   },
   {
    "id": "essay",
-   "type": "",
-   "name": "Write Essay",
+   "type": "es",
    "t": [
-    "En el ensayo, cuida la cantidad",
-    "In the essay, watch the length"
+    "Una sola estructura para todo ensayo",
+    "One structure for every essay"
    ],
    "do": [
-    "Escribe entre 200 y 300 palabras. Menos de 120 anula el ensayo.",
-    "Write between 200 and 300 words. Under 120 cancels the essay."
+    "Cuatro párrafos: introducción, dos ideas y conclusión. Entre 200 y 300 palabras. Menos de 120 anula el ensayo.",
+    "Four paragraphs: introduction, two ideas and a conclusion. Between 200 and 300 words. Under 120 cancels the essay."
    ],
    "why": [
-    "Ese rango da los 2 puntos de forma. La app practicará esta tarea más adelante.",
-    "That range gives the 2 form points. The app will practise this task later."
+    "Saber qué oración sigue ahorra tiempo. Ese rango de palabras da los 2 puntos de forma.",
+    "Knowing which sentence comes next saves time. That word range gives the 2 form points."
    ]
   },
   {
@@ -289,6 +288,71 @@
    "why": [
     "Una lista de palabras aisladas vale 1 de 6 en contenido. Dentro de frases, las mismas palabras cuentan como ideas.",
     "A list of single words is worth 1 of 6 for content. Inside sentences, the same words count as ideas."
+   ]
+  },
+  {
+   "id": "sgdlink",
+   "type": "sgd",
+   "t": [
+    "Lee tus notas con frases de transición",
+    "Read your notes with linking phrases"
+   ],
+   "do": [
+    "Antes de cada nota di: After that, another speaker said that… Mientras lo dices, busca la nota siguiente.",
+    "Before each note say: After that, another speaker said that… While you say it, find the next note."
+   ],
+   "why": [
+    "La transición te da tiempo sin crear una pausa. Another speaker sirve aunque no sepas quién habló.",
+    "The link gives you time without a pause. Another speaker works even if you do not know who spoke."
+   ]
+  },
+  {
+   "id": "stread",
+   "type": "st",
+   "t": [
+    "Usa el texto, pero habla como tú",
+    "Use the text, but speak as yourself"
+   ],
+   "do": [
+    "Lee la situación cambiando you por I. Después cumple lo que pide: una razón, una excusa o una solución.",
+    "Read the situation and change you to I. Then do what it asks: a reason, an excuse or a solution."
+   ],
+   "why": [
+    "Repetir el texto casi igual deja el contenido en 2 o 3 de 6. Cumplir lo que pide es lo que lo sube.",
+    "Repeating the text almost word for word keeps content at 2 or 3 of 6. Doing what it asks is what raises it."
+   ]
+  },
+  {
+   "id": "esgram",
+   "type": "es",
+   "t": [
+    "Gramática sencilla, con 3 o 4 oraciones unidas",
+    "Simple grammar, with 3 or 4 joined sentences"
+   ],
+   "do": [
+    "Escribe corto, pero usa a propósito because, although, if y which una vez cada una.",
+    "Write short sentences, but use because, although, if and which once each on purpose."
+   ],
+   "why": [
+    "Un ensayo de solo oraciones simples puede recibir 0 de 2 en gramática.",
+    "An essay with only simple sentences can get 0 of 2 for grammar."
+   ]
+  },
+  {
+   "id": "asq",
+   "type": "",
+   "name": "Answer Short Question",
+   "t": [
+    "No gastes energía aquí",
+    "Do not spend energy here"
+   ],
+   "do": [
+    "Si la sabes, di una o dos palabras. Si no, di lo primero que se te ocurra o nada, y pasa a la siguiente.",
+    "If you know it, say one or two words. If not, say the first thing you can think of or nothing, and go to the next one."
+   ],
+   "why": [
+    "Vale 1 punto por pregunta, no resta por fallar y solo suma a Listening.",
+    "It is worth 1 point per question, a wrong answer takes nothing away and it only counts for Listening."
    ]
   }
  ],
@@ -429,25 +493,29 @@
    "id": "sgd2",
    "type": "sgd",
    "use": [
-    "Una postura con su motivo",
-    "A position with its reason"
+    "Una idea con su motivo",
+    "An idea with its reason"
    ],
-   "f": "[Name] supported the idea because [reason].",
-   "ex": "Mia supported | the idea | because the noise | was distracting.",
+   "f": "One speaker supported the idea because [reason].",
+   "ex": "One speaker supported | the idea | because the noise | was distracting.",
    "alt": [
-    "[Name] was against it because [reason].",
-    "[Name] was somewhere in the middle."
+    "Another speaker was against it because [reason].",
+    "Somebody was in the middle."
    ]
   },
   {
    "id": "sgd3",
    "type": "sgd",
    "use": [
-    "El contraste",
-    "The contrast"
+    "Pasar a la nota siguiente",
+    "Move to the next note"
    ],
-   "f": "[Name], on the other hand, pointed out that [problem].",
-   "ex": "Daniel, | on the other hand, | pointed out that | a ban is too strong."
+   "f": "After that, another speaker said that [short sentence].",
+   "ex": "After that, | another speaker said that | a ban | is too strong.",
+   "alt": [
+    "Then they talked about [word], [word] and [word].",
+    "Another point was that [short sentence]."
+   ]
   },
   {
    "id": "sgd4",
@@ -459,8 +527,77 @@
    "f": "By the end, they agreed to [decision].",
    "ex": "By the end, | they agreed to | try quiet zones | for one month.",
    "alt": [
-    "They did not agree, but [name] was willing to [compromise]."
+    "They did not fully agree, but they found some common ideas."
    ]
+  },
+  {
+   "id": "st1",
+   "type": "st",
+   "use": [
+    "Para empezar",
+    "To start"
+   ],
+   "f": "Hi, do you have a moment? It's about [topic].",
+   "ex": "Hi, | do you have | a moment? | It's about | the shift on Saturday.",
+   "alt": [
+    "Hello, I'm calling about [topic]."
+   ]
+  },
+  {
+   "id": "st2",
+   "type": "st",
+   "use": [
+    "El problema con su motivo",
+    "The problem with its reason"
+   ],
+   "f": "I'm sorry, but I can't [action], because [reason].",
+   "ex": "I'm sorry, | but I can't come, | because | my bus has broken down."
+  },
+  {
+   "id": "st3",
+   "type": "st",
+   "use": [
+    "Una solución",
+    "A solution"
+   ],
+   "f": "Could I [action] instead, or would [other option] be better?",
+   "ex": "Could I work | on Sunday instead, | or would Monday | be better?",
+   "alt": [
+    "Maybe we could [action]."
+   ]
+  },
+  {
+   "id": "es1",
+   "type": "es",
+   "use": [
+    "Tu opinión en la introducción",
+    "Your opinion in the introduction"
+   ],
+   "f": "In my opinion, [topic] is [positive or negative], because [reason 1] and [reason 2].",
+   "ex": "In my opinion, | free museums are | a good idea, | because | they help education.",
+   "alt": [
+    "This essay will discuss the main advantage and the main disadvantage of [topic]."
+   ]
+  },
+  {
+   "id": "es2",
+   "type": "es",
+   "use": [
+    "El ejemplo",
+    "The example"
+   ],
+   "f": "For example, a [person] who [situation] may [result].",
+   "ex": "For example, | a student who | works every evening | may have | little time to study."
+  },
+  {
+   "id": "es3",
+   "type": "es",
+   "use": [
+    "La conclusión",
+    "The conclusion"
+   ],
+   "f": "In conclusion, [your opinion again], although [the other side].",
+   "ex": "In conclusion, | studying abroad is useful, | although | it is expensive."
   }
  ],
  "spell": [

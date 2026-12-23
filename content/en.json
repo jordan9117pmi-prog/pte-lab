@@ -31,15 +31,17 @@
    "title": "Summarize Written Text",
    "body": [
     "It counts for Reading and Writing. You have 10 minutes for each text.",
-    "#Steps",
-    "*Minutes 1 to 3: read, and note the idea of each paragraph in 3 or 4 words.",
-    "*Minutes 4 to 8: join the ideas in one sentence.",
-    "*Minutes 9 and 10: check the verb, the commas and the full stop.",
-    "#Ways to join ideas",
-    "*[Topic] + verb + idea 1, **although** + problem.",
-    "***Because** + cause, + result, **so** + consequence.",
-    "*Idea 1, **which** + detail, **but** + idea 2.",
-    "Aim for 25–45 words: the ideas fit and the grammar is easier to control."
+    "#The strategy",
+    "*Find the sentence that says what the text is about.",
+    "*Find another one with the problem, the result or the conclusion.",
+    "*Join them: idea 1 + comma + connector + idea 2.",
+    "*Change some words for your own.",
+    "*Only one full stop, at the end.",
+    "#Connectors",
+    "***although**: the second idea goes against the first.",
+    "***because**: the second idea is the cause.",
+    "***so** or **and therefore**: the second idea is the result.",
+    "The rule is 5 to 75 words. Aim for 30 to 60: two ideas fit and you keep some margin."
    ]
   },
   "l-art": {
@@ -150,16 +152,19 @@
   "l-sgd": {
    "title": "Summarize Group Discussion",
    "body": [
-    "This task has the most weight in Listening and the second most in Speaking. You have 10 seconds to prepare and up to 2 minutes to speak.",
-    "#Structure",
-    "*The topic of the discussion.",
-    "*Each person's position, with their reason.",
-    "*What they agree or disagree on.",
-    "*How it ends.",
-    "#To compare",
-    "*supported / was against / was somewhere in the middle",
-    "*pointed out / suggested / was willing to accept",
-    "Do not list every turn. Group people by position."
+    "Forget the names, whether it is a man or a woman and how many people speak. A few complete ideas on paper are enough to speak.",
+    "#While you listen, on paper",
+    "*Catch one sentence of 5 or 6 words and finish it, even if they keep talking.",
+    "*Breathe for 1 or 2 seconds.",
+    "*Write 3 or 4 loose words.",
+    "*Catch another sentence. Get 3 or 4 sentences in total.",
+    "#When you speak",
+    "*Three people were discussing [topic].",
+    "*One speaker said that + your sentence.",
+    "*Then they talked about + your loose words.",
+    "*After that, another speaker said that + your sentence.",
+    "*In the end + the last idea you wrote.",
+    "The linking phrase gives you time to look at the paper. Say it calmly, but without stopping."
    ]
   },
   "l-ra": {
@@ -191,6 +196,38 @@
     "*If you lose a word, go on. Do not go back.",
     "#How it is scored",
     "Content is worth 3: all words in order give 3, at least half give 2, and less than half give 1. Fluency is worth 5 and pronunciation 5."
+   ]
+  },
+  "l-st": {
+   "title": "Respond to a Situation: use the text and do the task",
+   "body": [
+    "It counts for Speaking. You read and hear a short situation, then you have 10 seconds to prepare and 40 to speak.",
+    "#Four steps",
+    "*Greet the person and say what it is about: Hi, it's about…",
+    "*Read the situation and change **you** to **I** and **your** to **my**.",
+    "*Do what it asks: find the verb (explain, ask, suggest, apologise).",
+    "*Close: Is that okay with you? Thanks for your help.",
+    "#Why reading is not enough",
+    "Repeating the text almost word for word keeps content at 2 or 3 of 6. A reason, excuse or solution of your own, even a simple one, raises it. You can make it up."
+   ]
+  },
+  "l-es": {
+   "title": "Write Essay: one single structure",
+   "body": [
+    "You have 20 minutes to write between 200 and 300 words. The structure does not change; the ideas do.",
+    "#1. Introduction",
+    "*The topic of the question in your own words.",
+    "*Your opinion, or what the essay will explain.",
+    "#2 and 3. Two paragraphs with the same parts",
+    "*Main sentence: The main advantage is that…",
+    "*Explain it a little.",
+    "*An example: For example, a student who…",
+    "*A closing sentence, if you have time.",
+    "#4. Conclusion",
+    "*Repeat your opinion in other words.",
+    "#Grammar",
+    "Use simple sentences, but join some with **because**, **although**, **if** and **which**. Only simple sentences can give 0 of 2.",
+    "Do not memorise complete paragraphs: an essay that does not answer the question can get 0."
    ]
   }
  },

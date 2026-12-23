@@ -61,16 +61,16 @@ const flat = a => [a].flat(4).filter(Boolean);
 function plan() {
   const w = wk(), d = dayIdx(), we = weekend(), even = d % 2 === 0, les = LESSONS.find(l => l.w <= w && !P.lessons[l.id]), dr = DRILLS.filter(x => x.w <= w);
   if (week() === 3 && d === 6) return [rev(10), { id: "timed", min: 20, t: tr("Reading cronometrado"), s: tr("Un solo reloj para todo el bloque"), go: () => set("timed", [...pick("fibd", 4), ...pick("fibw", 4)], true) }, B2("speak", 25, "Speaking", [["di", 3]], dr[d % dr.length]), B2("listen", 20, tr("Listening y dictado"), [["wfd", 10], ["hiw", 2]])];
-  if (week() === 4 && d === 5) return [rev(10), { id: "mock", min: 55, t: tr("Simulacro corto"), s: tr("Las 10 tareas en modo examen. Mejor en el computador."), go: () => set("mock", mock(), true) }, B2("listen", 15, tr("Listening y dictado"), [["wfd", 8], ["hiw", 1]])];
-  const read = we ? [["swt", 1], ["fibd", 2], ["fibw", 2]] : even ? [["swt", 1], ["fibd", 1]] : [["fibd", 2], ["fibw", 2]];
-  const speak = w >= 4 ? (we ? [["di", 1], ["sgd", 1], ["rl", 1]] : even ? [["sgd", 1]] : [["rl", 2]]) : we ? [["di", 2], ["ra", 2], ["rs", 6]] : even ? [["di", 1], ["rs", 6]] : [["di", 1], ["ra", 2]];
+  if (week() === 4 && d === 5) return [rev(10), { id: "mock", min: 55, t: tr("Simulacro corto"), s: tr("Once tareas en modo examen, sin el ensayo. Mejor en el computador."), go: () => set("mock", mock(), true) }, B2("listen", 15, tr("Listening y dictado"), [["wfd", 8], ["hiw", 1]])];
+  const read = we ? [[even ? "es" : "swt", 1], ["fibd", 2], ["fibw", 2]] : even ? [["swt", 1], ["fibd", 1]] : [["fibd", 2], ["fibw", 2]];
+  const speak = w >= 4 ? (we ? [["di", 1], ["sgd", 1], ["rl", 1]] : even ? [["sgd", 1]] : [["rl", 1], ["st", 2]]) : we ? [["di", 2], ["ra", 2], ["rs", 6]] : even ? [["di", 1], ["rs", 6]] : [["di", 1], ["st", 1], ["ra", 2]];
   const out = [rev(10)];
   if (week() === 1 && d === 0 && !P.hist.typing) out.push({ id: "base", min: 10, t: tr("Prueba inicial"), s: tr("Velocidad de escritura y Reading con y sin tiempo"), go: baseline });
   if (les) out.push({ id: "les-" + les.id, min: les.min, t: tr`Lección: ${les.title}`, s: tr("Estrategia, en español"), go: () => { location.hash = "#leccion/" + les.id; }, ok: !!P.lessons[les.id] });
-  return [...out, B2("read", (we ? 35 : 25) - (les ? les.min : 0), tr("Reading y resumen"), read), B2("speak", we ? 25 : 15, "Speaking", speak, (!we && w >= 4 && even) ? null : dr[d % dr.length]), B2("listen", we ? 20 : 10, tr("Listening y dictado"), w >= 3 ? [["wfd", we ? 8 : 5], ["hiw", we ? 2 : 1]] : [["wfd", we ? 10 : 6]])];
+  return [...out, B2("read", (we ? 35 : 25) - (les ? les.min : 0), tr("Reading y escritura"), read), B2("speak", we ? 25 : 15, "Speaking", speak, (!we && w >= 4 && even) ? null : dr[d % dr.length]), B2("listen", we ? 20 : 10, tr("Listening y dictado"), w >= 3 ? [["wfd", we ? 8 : 5], ["hiw", we ? 2 : 1]] : [["wfd", we ? 10 : 6]])];
 }
 const rev = min => ({ id: "rev", min, t: tr("Repaso"), s: tr`${queue().length} tarjetas para hoy`, go: () => { location.hash = "#repaso"; } });
-const mock = () => [["swt", 1], ["ra", 3], ["rs", 4], ["di", 3], ["rl", 2], ["sgd", 1], ["fibd", 3], ["fibw", 3], ["hiw", 2], ["wfd", 3]].flatMap(([t, n]) => pick(t, n));
+const mock = () => [["swt", 1], ["ra", 3], ["rs", 4], ["di", 3], ["rl", 2], ["sgd", 1], ["st", 2], ["fibd", 3], ["fibw", 3], ["hiw", 2], ["wfd", 3]].flatMap(([t, n]) => pick(t, n));
 const mark = id => { const k = todayKey(); (P.done[k] || (P.done[k] = {}))[id] = 1; save(); };
 const set = (id, list, exam) => runSet(list, { title: tr("Sesión de hoy"), exam, onEnd: () => mark(id) });
 function B2(id, min, t, mix, dr) {
@@ -96,7 +96,7 @@ function viewHoy() {
   if (!nxt && S.party !== todayKey()) { S.party = todayKey(); saveSettings(); party(tr("Terminaste la sesión de hoy.")); }
 }
 // Four short questions from the tasks that matter most now. The written summary is left out: it takes 10 minutes alone.
-const challenge = () => runSet(ranked().filter(x => x.k !== "swt").slice(0, 4).flatMap(x => pick(x.k, 1, LAST)), { title: tr("Reto de 10 minutos"), exam: false, back: "#rapido" });
+const challenge = () => runSet(ranked().filter(x => x.k !== "swt" && x.k !== "es").slice(0, 4).flatMap(x => pick(x.k, 1, LAST)), { title: tr("Reto de 10 minutos"), exam: false, back: "#rapido" });
 const go = h => { location.hash === h ? route() : location.hash = h; };
 const fecha = k => keyDate(k).toLocaleDateString(lang === "en" ? "en-AU" : "es-CO", { weekday: "long", day: "numeric", month: "long" });
 const examToggle = () => { const i = el("input", { type: "checkbox", checked: S.exam, onchange: () => { S.exam = i.checked; saveSettings(); } }); return el("label", { class: "chk box" }, i, el("span", null, el("b", null, tr("Modo examen")), el("br"), el("span", { class: "muted small" }, tr("El audio suena una vez, el tiempo se acaba solo y las respuestas se revisan al final.")))); };

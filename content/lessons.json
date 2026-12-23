@@ -42,15 +42,17 @@
   "min": 10,
   "body": [
    "Suma a Reading y a Writing. Tienes 10 minutos por texto.",
-   "#Pasos",
-   "*Minutos 1 a 3: lee y anota en 3 o 4 palabras la idea de cada párrafo.",
-   "*Minutos 4 a 8: une las ideas en una oración.",
-   "*Minutos 9 y 10: revisa el verbo, las comas y el punto final.",
-   "#Formas de unir ideas",
-   "*[Tema] + verbo + idea 1, **although** + problema.",
-   "***Because** + causa, + resultado, **so** + consecuencia.",
-   "*Idea 1, **which** + detalle, **but** + idea 2.",
-   "Apunta a 25–45 palabras: caben las ideas y es más fácil controlar la gramática."
+   "#La estrategia",
+   "*Busca la oración que dice de qué trata el texto.",
+   "*Busca otra que diga el problema, el resultado o la conclusión.",
+   "*Únelas: idea 1 + coma + conector + idea 2.",
+   "*Cambia algunas palabras por otras tuyas.",
+   "*Un solo punto, al final.",
+   "#Conectores",
+   "***although**: la segunda idea contradice a la primera.",
+   "***because**: la segunda idea es la causa.",
+   "***so** o **and therefore**: la segunda idea es el resultado.",
+   "La regla es de 5 a 75 palabras. Apunta a 30 a 60: caben dos ideas y queda margen."
   ]
  },
  {
@@ -122,6 +124,46 @@
    "*Si se te va una palabra, sigue. No vuelvas atrás.",
    "#Cómo se califica",
    "Contenido vale 3: todas en orden dan 3, al menos la mitad da 2 y menos de la mitad da 1. Fluidez vale 5 y pronunciación 5."
+  ]
+ },
+ {
+  "id": "l-st",
+  "w": 1,
+  "type": "st",
+  "title": "Respond to a Situation: usa el texto y cumple",
+  "min": 6,
+  "body": [
+   "Suma a Speaking. Lees y oyes una situación corta, tienes 10 segundos para prepararte y 40 para hablar.",
+   "#Cuatro pasos",
+   "*Saluda y di de qué se trata: Hi, it's about…",
+   "*Lee la situación cambiando **you** por **I** y **your** por **my**.",
+   "*Cumple lo que pide: busca el verbo (explain, ask, suggest, apologise).",
+   "*Cierra: Is that okay with you? Thanks for your help.",
+   "#Por qué no basta con leer",
+   "Repetir el texto casi igual deja el contenido en 2 o 3 de 6. Una razón, excusa o solución tuya, aunque sea sencilla, lo sube. Puedes inventarla."
+  ]
+ },
+ {
+  "id": "l-es",
+  "w": 1,
+  "type": "es",
+  "title": "Write Essay: una sola estructura",
+  "min": 10,
+  "body": [
+   "Tienes 20 minutos para escribir entre 200 y 300 palabras. La estructura no cambia; cambian las ideas.",
+   "#1. Introducción",
+   "*El tema del enunciado con tus palabras.",
+   "*Tu opinión, o qué va a explicar el ensayo.",
+   "#2 y 3. Dos párrafos iguales por dentro",
+   "*Oración principal: The main advantage is that…",
+   "*Explícala un poco.",
+   "*Un ejemplo: For example, a student who…",
+   "*Una oración de cierre, si te queda tiempo.",
+   "#4. Conclusión",
+   "*Repite tu opinión con otras palabras.",
+   "#Gramática",
+   "Usa oraciones sencillas, pero une algunas con **because**, **although**, **if** y **which**. Solo oraciones simples puede dar 0 de 2.",
+   "No memorices párrafos completos: un ensayo que no responde al tema puede recibir 0."
   ]
  },
  {
@@ -240,16 +282,19 @@
   "title": "Summarize Group Discussion",
   "min": 8,
   "body": [
-   "Es la tarea con más peso en Listening y la segunda en Speaking. Tienes 10 segundos para prepararte y hasta 2 minutos para hablar.",
-   "#Estructura",
-   "*Tema de la discusión.",
-   "*Postura de cada persona, con su motivo.",
-   "*En qué están de acuerdo o en desacuerdo.",
-   "*Cómo termina.",
-   "#Para comparar",
-   "*supported / was against / was somewhere in the middle",
-   "*pointed out / suggested / was willing to accept",
-   "No hagas una lista de turnos. Agrupa por postura."
+   "Olvida los nombres, si es hombre o mujer y cuántas personas hablan. Con anotar unas pocas ideas completas ya puedes hablar.",
+   "#Mientras escuchas, en papel",
+   "*Captura una oración de 5 o 6 palabras y termínala, aunque sigan hablando.",
+   "*Respira 1 o 2 segundos.",
+   "*Anota 3 o 4 palabras sueltas.",
+   "*Captura otra oración. Llega a 3 o 4 oraciones en total.",
+   "#Al hablar",
+   "*Three people were discussing [tema].",
+   "*One speaker said that + tu oración.",
+   "*Then they talked about + tus palabras sueltas.",
+   "*After that, another speaker said that + tu oración.",
+   "*In the end + la última idea que anotaste.",
+   "La frase de transición te da tiempo para mirar el papel. Dila sin prisa, pero sin parar."
   ]
  }
 ]

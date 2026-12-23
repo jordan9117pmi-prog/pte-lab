@@ -17,6 +17,9 @@ T.swt.forEach(x => { const f = Q.formSWT(x.model); assert(f.ok, x.id + " modelo"
 T.rs.forEach(x => assert(Q.wordCount(x.t) >= 6 && Q.wordCount(x.t) <= 15, x.id)); eq(T.di.filter(x => x.guide).length, 9); T.di.filter(x => x.guide).forEach(x => { eq(x.guide.lines.length, 6, x.id); assert(!x.guide.wrong.some(w => x.guide.lines.includes(w)), x.id); });
 eq([Q.repeatContent(8, 8, 0), Q.repeatContent(8, 8, 1), Q.repeatContent(4, 8, 0), Q.repeatContent(3, 8, 0), Q.repeatContent(1, 8, 0)], [3, 2, 2, 1, 0]);
 T.ra.forEach(x => { const k = Q.parseAloud(x.t); assert(k.length >= 30 && k.length <= 60, x.id + " " + k.length); k.filter(y => y.hard).forEach(y => assert(x.hard[Q.norm(y.w)[0]], x.id + " " + y.w)); assert(!/[{}*]/.test(k.map(y => y.w).join(" ")), x.id); });
+T.st.forEach(x => { eq(x.guide.lines.length, 4); assert(Q.wordCount(x.t) <= 60 && Q.wordCount(x.model) >= 45, x.id); }); T.es.forEach(x => { eq(Q.formEssay(x.model).pts, 2, x.id); eq(x.model.split("\n\n").length, 4); assert(["opinion", "proscons", "problem"].includes(x.kind)); ["because", "although", "if", "which"].forEach(j => assert(new RegExp("\\b" + j + "\\b", "i").test(x.model), x.id + " sin " + j)); });
+eq([119, 120, 199, 200, 300, 301, 380, 381].map(n => Q.formEssay("word ".repeat(n) + ".").pts), [0, 1, 1, 2, 2, 1, 1, 0]); eq(Q.copied("one two three four five", "one two three four five six"), 100); eq(Q.copied("trees help our cities a lot", "trees cool the street"), 0);
+T.swt.forEach(x => { eq(x.key.length, 2); x.key.flat().forEach(k => assert(x.text.split(/(?<=[.!?])\s+/).some(s => s.startsWith(k)), x.id + " " + k)); assert(["although", "because", "so"].includes(x.join[1])); }); T.sgd.forEach(x => x.sheet.forEach((l, i) => eq(Array.isArray(l), i % 2 === 1, x.id)));
 J("boost").frames.forEach(f => assert(T[f.type] && f.ex.includes("|"), f.id));
 { const k = Q.parseAloud("The *very* small cat, sat"), w = (s, e) => ({ acc: 90, start: s, end: e }), no = { acc: null };
   eq(Q.flow(k, [w(0, .2), no, w(.3, .6), w(.6, 1), w(1.8, 2)]), { errors: 1, omitted: [1], stalls: [], extra: 0 });
@@ -37,7 +40,7 @@ eq(m.hist.di.length, 2); eq(m.time.d, { A: 30, B: 60 }); eq(m.srs.c1.box, 1); eq
 const z = merge(a, { v: 1, epoch: 9, use: { m: { C: 1 } }, official: {} }); eq([z.epoch, z.hist, z.srs, z.time], [9, {}, {}, {}]); eq(z.use.m, { A: 10, C: 1 }); eq(merge({ v: 1, epoch: 9, hist: {} }, a).hist, {}); eq(merge(z, z).epoch, 9);
 // English: every tr("...") in the code has a translation, and every lesson, sound, card and reason too
 const E = J("en"), keys = new Set();
-for (const f of ["app", "tasks", "speech", "coach", "sync", "score", "fun", "lab", "boost", "aloud", "strategy"]) { const s = readFileSync(new URL("../js/" + f + ".js", import.meta.url), "utf8"); for (const m of s.matchAll(/\btr\("([^"]+)"\)/g)) keys.add(m[1]); }
+for (const f of ["app", "tasks", "speech", "coach", "sync", "score", "fun", "lab", "boost", "aloud", "strategy", "writing"]) { const s = readFileSync(new URL("../js/" + f + ".js", import.meta.url), "utf8"); for (const m of s.matchAll(/\btr\("([^"]+)"\)/g)) keys.add(m[1]); }
 keys.forEach(k => assert(k in EN, "sin inglés: " + k)); for (const [k, v] of Object.entries(EN)) { eq(v.split("{}").length, k.split("{}").length, k); assert(!/[áéíóúñ¿¡]/.test(v), v); }
 L.forEach(l => { const e = E.lessons[l.id]; assert(e?.title, l.id); eq(e.body.map(x => /^[#*]?/.exec(x)[0]), l.body.map(x => /^[#*]?/.exec(x)[0]), l.id); }); D.forEach(d => assert(E.drills[d.id]?.tip && E.drills[d.id].title, d.id)); T.fibd.forEach(x => eq(E.why[x.id]?.length, x.why.length, x.id));
 C.forEach(c => assert(E.cards[c.id] && !E.cards[c.id].includes(c.t), c.id)); eq(new Set(C.map(c => E.cards[c.id])).size, C.length);

@@ -32,6 +32,20 @@ export function formSWT(s) {
   if (!/[.!?]["')]*\s*$/.test(String(s))) issues.push(tr("Falta el punto final (no anula la forma, pero corrígelo)."));
   return { ok: n >= 5 && n <= 75 && k === 1 && !caps, n, k, issues };
 }
+// Write Essay form: 200 to 300 words is worth 2, 120 to 199 or 301 to 380 is worth 1, anything else 0.
+export function formEssay(s) {
+  const n = wordCount(s), caps = /[A-Z]/.test(s) && !/[a-z]/.test(s), none = n > 0 && !/[.!?]/.test(s), issues = [];
+  const pts = caps || none ? 0 : n >= 200 && n <= 300 ? 2 : n >= 120 && n <= 380 ? 1 : 0;
+  if (n < 200) issues.push(n < 120 ? tr("Menos de 120 palabras: la forma vale 0.") : tr("Menos de 200 palabras: la forma vale 1 de 2.")); if (n > 300) issues.push(n > 380 ? tr("Más de 380 palabras: la forma vale 0.") : tr("Más de 300 palabras: la forma vale 1 de 2."));
+  if (caps) issues.push(tr("Está todo en mayúsculas.")); if (none) issues.push(tr("No tiene puntuación."));
+  return { pts, n, issues };
+}
+// Share of the answer, in %, that repeats five or more words in a row from the source.
+export function copied(answer, source) {
+  const a = norm(answer), src = " " + norm(source).join(" ") + " ", hit = new Set();
+  for (let i = 0; i + 5 <= a.length; i++) if (src.includes(" " + a.slice(i, i + 5).join(" ") + " ")) for (let k = i; k < i + 5; k++) hit.add(k);
+  return a.length ? Math.round(hit.size / a.length * 100) : 0;
+}
 // Highlight Incorrect Words: +1 right, -1 wrong, never below 0.
 export function scoreHIW(wrongIdx, chosen) {
   const W = new Set(wrongIdx); let hit = 0, bad = 0;
