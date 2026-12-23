@@ -34,15 +34,18 @@ export function confetti(n = 36) {
   document.body.append(box); setTimeout(() => box.remove(), 2200);
 }
 
-let combo = 0, last = null;
+// Phrases of the house. They stay the same in both languages.
+const GOOD = ["Perfect!", "¡Obvio!", "¡Eso sí es verdad!"], MISS = ["Brutico", "¡Jaaaaa!", "¡Pero para tomar, llámenlo!", "¡Lo llaman pa' bobo y está ocupado!"];
+let combo = 0, misses = 0, last = null, said = "";
+const say = list => said = shuffle(list.filter(x => x !== said))[0];
 export const comboNow = () => combo;
 // Shown after each answer. It never blocks the screen and disappears by itself.
 export function react(pct) {
   if (S.fun === false || pct == null) return;
-  const lvl = pct >= 90 ? "happy" : pct >= 60 ? "calm" : "oops"; combo = lvl === "happy" ? combo + 1 : lvl === "oops" ? 0 : combo;
-  const three = lvl === "happy" && combo % 3 === 0, head = three ? "¡Ácido!" : lvl === "happy" ? "Perfect!" : lvl === "calm" ? tr("¡Casi!") : "Brutico";
+  const lvl = pct >= 90 ? "happy" : pct >= 60 ? "calm" : "oops"; combo = lvl === "happy" ? combo + 1 : lvl === "oops" ? 0 : combo; misses = lvl === "oops" ? misses + 1 : 0;
+  const three = lvl === "happy" && combo % 3 === 0, head = three ? "¡Ácido!" : lvl === "happy" ? say(GOOD) : lvl === "calm" ? tr("¡Casi!") : misses && misses % 3 === 0 ? "¡Mucha pedepla!" : say(MISS);
   const sub = lvl === "happy" ? (combo > 1 ? tr`${combo} seguidas` : tr("Así se hace.")) : shuffle(lvl === "calm" ? [tr("Te faltó un detalle."), tr("Ya casi la tienes.")] : [tr("Mira la corrección y la recuperas."), tr("Tranquilo, para eso es la práctica."), tr("Esa no se te vuelve a pasar.")])[0];
-  last && last.remove(); const n = last = el("div", { class: "react " + lvl + (three ? " acid" : ""), role: "status" }, toucan(lvl), el("div", null, el("b", null, head), el("span", null, sub)));
+  last && last.remove(); const n = last = el("div", { class: "react " + lvl + (three ? " acid" : ""), role: "status" }, toucan(lvl), el("div", null, el("b", { class: head.length > 12 ? "long" : "" }, head), el("span", null, sub)));
   document.body.append(n); setTimeout(() => n.remove(), 2300);
   if (three) { notes([[523, .1], [659, .1], [784, .1], [1047, .12], [1319, .35]], "triangle"); confetti(90); } else if (lvl === "happy") { notes([[523, .14], [659, .14], [784, .28]], "triangle"); confetti(28); } else if (lvl === "calm") notes([[523, .14], [587, .22]], "triangle"); else notes([[311, .2], [233, .35]], "triangle");
 }

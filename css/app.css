@@ -74,3 +74,4 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 .ordered{padding-left:26px;min-height:60px}.ordered li::marker{font-weight:800}.chain p{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}.chain mark,.opts~div mark,.box mark{background:var(--sun);color:#16203A;border-radius:6px;padding:0 5px}.why2{display:block;font-family:system-ui,sans-serif;font-size:.86rem;color:var(--mut)}.cols{columns:260px;padding-left:18px}
 .sethead{flex-wrap:nowrap}.sethead>.muted{flex:1;text-align:right}.mini{flex:none}
 .react.acid{background:#B6F23C;color:#16203A}.react.acid b{font-size:2.5rem}
+.react b.long{font-size:1.4rem}
