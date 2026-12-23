@@ -1,0 +1,230 @@
+[
+ {
+  "id": "ishee",
+  "w": 2,
+  "title": "ship / sheep",
+  "tip": "«sheep» es larga, con los labios estirados. «ship» es corta y relajada, entre la i y la e del español.",
+  "pairs": [
+   [
+    "ship",
+    "sheep"
+   ],
+   [
+    "live",
+    "leave"
+   ],
+   [
+    "fill",
+    "feel"
+   ],
+   [
+    "sit",
+    "seat"
+   ],
+   [
+    "hit",
+    "heat"
+   ],
+   [
+    "chip",
+    "cheap"
+   ]
+  ],
+  "lines": [
+   "Please fill in this form and leave it here.",
+   "The ship leaves at six in the evening.",
+   "These bins are full, so we need bigger ones.",
+   "Each team will meet the client this week."
+  ]
+ },
+ {
+  "id": "es",
+  "w": 1,
+  "title": "La «e» antes de la «s»",
+  "tip": "Empieza directamente con el aire de la s: sssschool. Si oyes «eschool», alarga la s antes de seguir.",
+  "pairs": [
+   [
+    "state",
+    "estate"
+   ],
+   [
+    "school",
+    "skill"
+   ],
+   [
+    "speak",
+    "peak"
+   ],
+   [
+    "street",
+    "treat"
+   ],
+   [
+    "study",
+    "steady"
+   ],
+   [
+    "space",
+    "pace"
+   ]
+  ],
+  "lines": [
+   "Students speak Spanish at school.",
+   "The study started in a small street.",
+   "Strong steel supports the station.",
+   "Special skills are still scarce."
+  ]
+ },
+ {
+  "id": "ed",
+  "w": 3,
+  "title": "Terminación -ed",
+  "tip": "Se dice /t/ después de sonidos sordos (worked), /d/ después de sonoros (planned) y /id/ solo después de t o d (started).",
+  "pairs": [
+   [
+    "work",
+    "worked"
+   ],
+   [
+    "plan",
+    "planned"
+   ],
+   [
+    "start",
+    "started"
+   ],
+   [
+    "help",
+    "helped"
+   ],
+   [
+    "need",
+    "needed"
+   ],
+   [
+    "reduce",
+    "reduced"
+   ]
+  ],
+  "lines": [
+   "The figure increased and then dropped.",
+   "They started late but finished on time.",
+   "The company reduced costs and hired more staff.",
+   "Researchers collected data and reported the results."
+  ]
+ },
+ {
+  "id": "s",
+  "w": 3,
+  "title": "Terminación -s",
+  "tip": "Pronuncia siempre la s final, aunque sea suave. Después de s, sh, ch o x se añade una sílaba: houses, boxes.",
+  "pairs": [
+   [
+    "cost",
+    "costs"
+   ],
+   [
+    "house",
+    "houses"
+   ],
+   [
+    "student",
+    "students"
+   ],
+   [
+    "change",
+    "changes"
+   ],
+   [
+    "month",
+    "months"
+   ],
+   [
+    "box",
+    "boxes"
+   ]
+  ],
+  "lines": [
+   "The results show three clear differences.",
+   "House prices rise and wages change slowly.",
+   "Most students buy their books online.",
+   "The graph compares costs in six cities."
+  ]
+ },
+ {
+  "id": "bv",
+  "w": 4,
+  "title": "b / v",
+  "tip": "Para la v, los dientes de arriba tocan el labio de abajo y el aire vibra. Para la b, los labios se cierran.",
+  "pairs": [
+   [
+    "boat",
+    "vote"
+   ],
+   [
+    "berry",
+    "very"
+   ],
+   [
+    "best",
+    "vest"
+   ],
+   [
+    "ban",
+    "van"
+   ],
+   [
+    "bet",
+    "vet"
+   ],
+   [
+    "curb",
+    "curve"
+   ]
+  ],
+  "lines": [
+   "Several visitors gave very positive views.",
+   "The value of the building has never been above average.",
+   "Both villages have benefited from the river.",
+   "Every variable has been removed."
+  ]
+ },
+ {
+  "id": "stress",
+  "w": 4,
+  "title": "Acento y ritmo",
+  "tip": "Alarga las palabras importantes y pasa rápido por las pequeñas (of, the, to, and). Las mayúsculas de la guía mental son las palabras fuertes.",
+  "pairs": [
+   [
+    "photograph",
+    "photographer"
+   ],
+   [
+    "economy",
+    "economic"
+   ],
+   [
+    "present",
+    "presentation"
+   ],
+   [
+    "industry",
+    "industrial"
+   ],
+   [
+    "analyse",
+    "analysis"
+   ],
+   [
+    "politics",
+    "political"
+   ]
+  ],
+  "lines": [
+   "The number of visitors reached a peak in the summer.",
+   "As a result, the cost of living has risen.",
+   "The lecture was about the history of the city.",
+   "In contrast, the figure for the second group fell."
+  ]
+ }
+]

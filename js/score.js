@@ -1,0 +1,58 @@
+// Scoring that follows the public PTE Academic Score Guide rules. Pure functions, covered by tools/test.mjs.
+export const words = s => String(s || "").trim().split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w));
+export const wordCount = s => words(s).length;
+export const norm = s => String(s || "").toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9'\s-]/g, " ").split(/\s+/).map(w => w.replace(/^['-]+|['-]+$/g, "")).filter(Boolean);
+
+// Longest common subsequence between target and typed/said words.
+export function align(target, said) {
+  const T = norm(target), S = norm(said), L = Array.from({ length: T.length + 1 }, () => Array(S.length + 1).fill(0));
+  for (let i = T.length - 1; i >= 0; i--) for (let j = S.length - 1; j >= 0; j--) L[i][j] = T[i] === S[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (i < T.length) {
+    if (j < S.length && T[i] === S[j]) { out.push({ w: T[i], ok: true }); i++; j++; }
+    else if (j < S.length && L[i][j + 1] >= L[i + 1][j]) j++;
+    else { out.push({ w: T[i], ok: false }); i++; }
+  }
+  return out;
+}
+// Write from Dictation: 1 per correct word spelled correctly.
+export function scoreDictation(target, typed) { const w = align(target, typed); return { pts: w.filter(x => x.ok).length, max: w.length, words: w }; }
+
+// Sentence count that ignores decimals and common abbreviations.
+export function sentences(s) {
+  const t = String(s || "").trim().replace(/\b(e\.g|i\.e|etc|dr|mr|mrs|ms|vs)\./gi, "$1").replace(/(\d)\.(\d)/g, "$1$2");
+  return t.split(/[.!?]+(?=\s|$)/).filter(x => /[A-Za-z]/.test(x)).length;
+}
+// Summarize Written Text form: one complete sentence, 5 to 75 words, not in capitals.
+export function formSWT(s) {
+  const n = wordCount(s), k = sentences(s), caps = /[A-Z]/.test(s) && !/[a-z]/.test(s), issues = [];
+  if (n < 5) issues.push("Menos de 5 palabras."); if (n > 75) issues.push("Más de 75 palabras.");
+  if (k > 1) issues.push("Hay más de una oración."); if (caps) issues.push("Está todo en mayúsculas.");
+  if (!/[.!?]["')]*\s*$/.test(String(s))) issues.push("Falta el punto final (no anula la forma, pero corrígelo).");
+  return { ok: n >= 5 && n <= 75 && k === 1 && !caps, n, k, issues };
+}
+// Highlight Incorrect Words: +1 right, -1 wrong, never below 0.
+export function scoreHIW(wrongIdx, chosen) {
+  const W = new Set(wrongIdx); let hit = 0, bad = 0;
+  for (const c of chosen) W.has(c) ? hit++ : bad++;
+  return { hit, bad, missed: W.size - hit, pts: Math.max(0, hit - bad), max: W.size };
+}
+// "text {{right|wrong|wrong|wrong}} text" and "text [[word]] text"
+export function parseDropdown(t) { return t.split(/(\{\{[^}]+\}\})/).map(p => p.startsWith("{{") ? { opts: p.slice(2, -2).split("|").map(x => x.trim()) } : p); }
+export function parseBank(t) { return t.split(/(\[\[[^\]]+\]\])/).map(p => p.startsWith("[[") ? { a: p.slice(2, -2).trim() } : p); }
+// "the [[shown|spoken]] word": tokens for the screen, and what the voice says.
+export function parseHIW(t) {
+  const toks = [], wrong = [], pairs = {};
+  for (const m of t.matchAll(/\[\[([^|\]]+)\|([^\]]+)\]\](\S*)|(\S+)/g)) {
+    if (m[1]) { wrong.push(toks.length); pairs[toks.length] = [m[1], m[2]]; toks.push(m[1] + (m[3] || "")); } else toks.push(m[4]);
+  }
+  return { toks, wrong, pairs, spoken: t.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1") };
+}
+// Speed and long pauses from recognised word timings (seconds).
+export function delivery(ws) {
+  if (!ws.length) return { wpm: 0, pauses: 0 };
+  const span = ws[ws.length - 1].end - ws[0].start; let pauses = 0;
+  for (let i = 1; i < ws.length; i++) if (ws[i].start - ws[i - 1].end > 0.8) pauses++;
+  return { wpm: span > 1 ? Math.round(ws.length / span * 60) : 0, pauses };
+}
+export const pct = (a, b) => b ? Math.round(a / b * 100) : 0;

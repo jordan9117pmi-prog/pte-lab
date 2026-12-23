@@ -1,0 +1,28 @@
+// Checks the scoring rules and every content file. Runs before each publish: node tools/test.mjs
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import * as Q from "../js/score.js";
+import { valid } from "../js/coach.js";
+const J = f => JSON.parse(readFileSync(new URL("../content/" + f + ".json", import.meta.url), "utf8")), T = J("tasks"), C = J("cards"), D = J("drills"), L = J("lessons");
+const eq = assert.deepEqual;
+eq(Q.scoreDictation("The results were published.", "the result were published").pts, 3); eq(Q.scoreDictation("The results were published.", "").pts, 0); eq(Q.scoreDictation("Don't stop.", "don’t stop").pts, 2);
+assert(Q.formSWT("Trees cool the city, although they need water.").ok); assert(!Q.formSWT("Trees cool the city. They need water.").ok); assert(!Q.formSWT("Trees cool cities.").ok); assert(!Q.formSWT("TREES COOL THE CITY AND HELP PEOPLE.").ok); assert(!Q.formSWT(Array(76).fill("word").join(" ") + ".").ok); assert(Q.formSWT(Array(75).fill("word").join(" ") + ".").ok); assert(Q.formSWT("Costs rose by 2.5 percent in the city.").ok);
+eq(Q.scoreHIW([1, 4, 7], [1, 4, 9]).pts, 1); eq(Q.scoreHIW([1], [2, 3]).pts, 0);
+const h = Q.parseHIW("A [[big|small]], dog"); eq(h.toks, ["A", "big,", "dog"]); eq(h.wrong, [1]); eq(h.spoken, "A small, dog");
+eq(Q.delivery([{ start: 0, end: 1 }, { start: 2.5, end: 3 }]).pauses, 1);
+const ids = new Set(), one = (t, x) => { assert(x.id && !ids.has(x.id), "id repetido " + x.id); ids.add(x.id); assert(x.w >= 1 && x.w <= 12, x.id + " semana"); };
+for (const [t, a] of Object.entries(T)) a.forEach(x => one(t, x));
+T.swt.forEach(x => { const f = Q.formSWT(x.model); assert(f.ok, x.id + " modelo"); const n = Q.wordCount(x.text); assert(n >= 100 && n <= 300, x.id + " largo " + n); assert(x.points.length >= 3); });
+["fibd", "fibw", "hiw"].forEach(t => T[t].forEach(x => assert(valid(t, { extra: [], ...x }), t + " " + x.id)));
+T.fibd.forEach(x => eq(x.why.length, Q.parseDropdown(x.text).filter(p => p.opts).length, x.id));
+T.wfd.forEach(x => assert(valid("wfd", x), x.id));
+T.di.forEach(x => { const n = Q.wordCount(x.model); assert(n >= 50 && n <= 100, x.id + " modelo " + n); if (x.chart.series) x.chart.series.forEach(s => eq(s.d.length, x.chart.labels.length, x.id)); if (x.chart.type === "pie") eq(x.chart.series[0].d.reduce((a, b) => a + b), 100, x.id); });
+T.rl.forEach(x => { const n = Q.wordCount(x.t); assert(n >= 120 && n <= 230, x.id + " largo " + n); assert(Q.wordCount(x.model) <= 95, x.id + " modelo"); });
+T.sgd.forEach(x => { const n = Q.wordCount(x.turns.map(u => u.t).join(" ")); assert(n >= 130 && n <= 450, x.id + " " + n); eq(new Set(x.turns.map(u => u.name)).size, 3); assert(Q.wordCount(x.model) <= 250); });
+C.forEach(c => { one("c", c); assert(/\[[^\]]+\]/.test(c.ex) && c.t && c.es, c.id); }); eq(new Set(C.map(c => c.t)).size, C.length);
+D.forEach(d => { one("d", d); assert(d.pairs.length && d.lines.length); }); L.forEach(l => { one("l", l); assert(T[l.type], l.id); });
+globalThis.localStorage = { getItem: () => null, setItem() {} };
+const { merge } = await import("../js/store.js");
+const a = { v: 1, updated: 2, hist: { di: [{ at: 1, id: "x", pct: 50 }] }, time: { d: { A: 30 } }, srs: { c1: { box: 2, at: 5 } }, use: { m: { A: 10 } } }, b = { v: 1, updated: 1, hist: { di: [{ at: 1, id: "x", pct: 50 }, { at: 2, id: "y", pct: 70 }] }, time: { d: { B: 60 } }, srs: { c1: { box: 1, at: 9 } }, use: { m: { B: 5 } } }, m = merge(a, b);
+eq(m.hist.di.length, 2); eq(m.time.d, { A: 30, B: 60 }); eq(m.srs.c1.box, 1); eq(m.use.m, { A: 10, B: 5 }); eq(merge(m, m).hist.di.length, 2);
+console.log("Pruebas correctas:", Object.entries(T).map(([k, v]) => k + " " + v.length).join(", ") + `, tarjetas ${C.length}, sonidos ${D.length}, lecciones ${L.length}`);

@@ -1,0 +1,126 @@
+// Audio out (saved MP3, live Azure voice, device voice) and audio in (recording + Azure speech assessment).
+import { S, addUse, micLeft } from "./store.js";
+import { voiceName, plain, audioId, toast } from "./util.js";
+import { norm, delivery } from "./score.js";
+
+let have = new Set();
+export async function loadManifest() { try { have = new Set((await (await fetch("audio/manifest.json", { cache: "no-cache" })).json()).files || []); } catch (e) {} }
+export const hasAzure = () => !!(S.azureKey && S.region);
+const host = () => S.region.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/* ---------- playback ---------- */
+const player = new Audio(); player.preload = "auto";
+let ended = null; // resolves the current playback, also when it is stopped
+let unlocked = false;
+function silent() { const n = 400, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, s) => [...s].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+  w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true); b.fill(128, 44); return URL.createObjectURL(new Blob([b], { type: "audio/wav" })); }
+// iPhone only lets a page play sound later if it played something during a tap first.
+addEventListener("pointerdown", () => { if (unlocked) return; unlocked = true; if (player.src) return; player.src = silent(); player.play().catch(() => {}); }, { passive: true });
+
+const live = new Map();
+async function liveTTS(text, v) {
+  const id = audioId(text, v); if (live.has(id)) return live.get(id);
+  const key = new Request(location.origin + "/__ptelab_tts/" + id + ".mp3");
+  try { const hit = await (await caches.open("ptelab-tts")).match(key); if (hit) { const u = URL.createObjectURL(await hit.blob()); live.set(id, u); return u; } } catch (e) {}
+  const esc = plain(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"), vn = voiceName(v);
+  const r = await fetch("https://" + host() + ".tts.speech.microsoft.com/cognitiveservices/v1", { method: "POST", headers: { "Ocp-Apim-Subscription-Key": S.azureKey.trim(), "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3" }, body: `<speak version='1.0' xml:lang='${vn.slice(0, 5)}'><voice name='${vn}'>${esc}</voice></speak>` });
+  if (!r.ok) throw new Error(r.status === 401 ? "la clave no es válida" : "Azure respondió " + r.status);
+  const blob = await r.blob(); addUse("tts", esc.length);
+  try { await (await caches.open("ptelab-tts")).put(key, new Response(blob, { headers: { "Content-Type": "audio/mpeg" } })); } catch (e) {}
+  const u = URL.createObjectURL(blob); live.set(id, u); return u;
+}
+export async function testAzure() { player.src = await liveTTS("Hello. Your voice service is working.", "au"); await player.play(); }
+
+let turn = 0;
+export function stop() { turn++; try { player.pause(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} if (ended) { ended(); ended = null; } }
+function deviceVoice(v) { const vs = speechSynthesis.getVoices(), l = voiceName(v).slice(0, 5); return vs.find(x => x.lang.replace("_", "-") === l) || vs.find(x => /^en/i.test(x.lang)); }
+// Plays one or more segments [{v, t}] in order. Resolves true when it reached the end, false if it was stopped.
+export async function play(segs, { rate = 1 } = {}) {
+  stop(); const me = turn; segs = Array.isArray(segs) ? segs : [segs];
+  for (const s of segs) {
+    if (me !== turn) return false;
+    const id = audioId(s.t, s.v); let src = null;
+    if (have.has(id)) src = "audio/" + id + ".mp3";
+    else if (hasAzure()) { try { src = await liveTTS(s.t, s.v); } catch (e) { console.warn(e); } }
+    if (me !== turn) return false;
+    let ok = false;
+    if (src) ok = await new Promise(res => { ended = () => res(true); player.src = src; player.playbackRate = rate; player.onended = () => { ended = null; res(true); }; player.onerror = () => { ended = null; res(false); }; player.play().catch(() => { ended = null; res(false); }); });
+    if (me !== turn) return false;
+    if (!ok) {
+      if (!("speechSynthesis" in window)) throw new Error("no hay audio disponible");
+      await new Promise(res => { ended = res; const u = new SpeechSynthesisUtterance(plain(s.t)), dv = deviceVoice(s.v); if (dv) u.voice = dv; u.lang = voiceName(s.v).slice(0, 5); u.rate = 0.95 * rate; u.onend = u.onerror = () => { ended = null; res(); }; speechSynthesis.speak(u); });
+    }
+    if (me !== turn) return false;
+  }
+  return true;
+}
+export function beep() { try { const c = beep.c || (beep.c = new (window.AudioContext || window.webkitAudioContext)()); c.resume(); const o = c.createOscillator(), g = c.createGain(); g.gain.value = .15; o.frequency.value = 660; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .25); } catch (e) {} }
+
+/* ---------- recording ---------- */
+let sdkP = null;
+export function loadSDK() {
+  if (window.SpeechSDK) return Promise.resolve(window.SpeechSDK);
+  return sdkP || (sdkP = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "vendor/speech-sdk.js"; s.onload = () => res(window.SpeechSDK); s.onerror = () => { sdkP = null; rej(new Error("no cargó el módulo de voz")); }; document.head.append(s); }));
+}
+let current = null;
+export const cancelRecording = () => { if (current) current.abort(); };
+
+// Records up to `max` seconds. With an Azure key it is also transcribed and assessed.
+// ref: text the learner reads (drills). Without ref the answer is free speech.
+export async function record({ max, ref = "", onTick }) {
+  cancelRecording(); stop();
+  if (!navigator.mediaDevices?.getUserMedia) throw new Error("este navegador no permite grabar");
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const chunks = []; let mr = null;
+  if (window.MediaRecorder) { try { mr = new MediaRecorder(stream); mr.ondataavailable = e => e.data.size && chunks.push(e.data); mr.start(1000); } catch (e) { mr = null; } }
+  const segs = []; let rec = null, problem = "", over = false;
+  const cloud = hasAzure() && micLeft() > max;
+  if (hasAzure() && !cloud) problem = "Llegaste al límite mensual de voz que tiene la app: queda la grabación, sin análisis.";
+  if (cloud) {
+    try {
+      const sdk = await loadSDK(), sc = sdk.SpeechConfig.fromSubscription(S.azureKey.trim(), host());
+      sc.speechRecognitionLanguage = "en-AU"; sc.outputFormat = sdk.OutputFormat.Detailed; sc.requestWordLevelTimestamps();
+      rec = new sdk.SpeechRecognizer(sc, sdk.AudioConfig.fromStreamInput(stream));
+      new sdk.PronunciationAssessmentConfig(ref, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, false).applyTo(rec);
+      rec.recognized = (_, e) => { if (e.result.reason === sdk.ResultReason.RecognizedSpeech) try { segs.push(JSON.parse(e.result.properties.getProperty(sdk.PropertyId.SpeechServiceResponse_JsonResult))); } catch (x) {} };
+      rec.canceled = (_, e) => { if (e.errorDetails) problem = /401|auth/i.test(e.errorDetails) ? "Azure rechazó la clave." : "Azure interrumpió el análisis."; };
+      await new Promise((ok, no) => rec.startContinuousRecognitionAsync(ok, x => no(new Error(String(x)))));
+    } catch (e) { problem = "No pude conectar con Azure: queda solo la grabación."; try { rec && rec.close(); } catch (x) {} rec = null; }
+  }
+  const t0 = performance.now(); let resolve; const done = new Promise(r => resolve = r);
+  const iv = setInterval(() => { const s = (performance.now() - t0) / 1000; onTick && onTick(s); if (s >= max) finish(); }, 200);
+  async function finish(aborted) {
+    if (over) return; over = true; clearInterval(iv); current = null;
+    const secs = Math.min(max, (performance.now() - t0) / 1000);
+    if (mr && mr.state !== "inactive") await new Promise(r => { mr.onstop = r; mr.stop(); });
+    if (rec) {
+      await Promise.race([new Promise(r => rec.stopContinuousRecognitionAsync(r, r)), new Promise(r => setTimeout(r, 6000))]);
+      try { rec.close(); } catch (e) {} addUse("mic", Math.round(secs));
+    }
+    stream.getTracks().forEach(t => t.stop());
+    if (aborted) return resolve(null);
+    const url = chunks.length ? URL.createObjectURL(new Blob(chunks, { type: chunks[0].type })) : null;
+    resolve({ secs, url, problem, ...read(segs, ref), cloud: !!rec && segs.length > 0 });
+  }
+  current = { abort: () => finish(true) };
+  return { stop: () => finish(false), done };
+}
+
+export function read(segs, ref) {
+  const ws = [], text = []; let flu = 0, n = 0;
+  for (const j of segs) {
+    const b = j.NBest?.[0] || {}, pa = b.PronunciationAssessment || b; text.push(j.DisplayText || b.Display || "");
+    const W = (b.Words || []).filter(w => !/Omission/.test((w.PronunciationAssessment || w).ErrorType || ""));
+    if (pa.FluencyScore != null) { flu += pa.FluencyScore * W.length; n += W.length; }
+    for (const w of W) ws.push({ w: w.Word, acc: Math.round((w.PronunciationAssessment || w).AccuracyScore ?? 0), start: (w.Offset || 0) / 1e7, end: ((w.Offset || 0) + (w.Duration || 0)) / 1e7 });
+  }
+  const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+  const out = { text: text.join(" ").trim(), words: ws, acc: avg(ws.map(w => w.acc)), flu: n ? Math.round(flu / n) : null, ...delivery(ws) };
+  if (ref) { // line the reading up with the sentence, so skipped words are visible
+    const R = norm(ref), A = ws.map(w => norm(w.w)[0] || ""), L = Array.from({ length: R.length + 1 }, () => Array(A.length + 1).fill(0));
+    for (let i = R.length - 1; i >= 0; i--) for (let j = A.length - 1; j >= 0; j--) L[i][j] = R[i] === A[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    out.line = []; let i = 0, j = 0;
+    while (i < R.length) { if (j < A.length && R[i] === A[j]) { out.line.push({ w: R[i], acc: ws[j].acc }); i++; j++; } else if (j < A.length && L[i][j + 1] >= L[i + 1][j]) j++; else { out.line.push({ w: R[i], acc: null }); i++; } }
+  }
+  return out;
+}

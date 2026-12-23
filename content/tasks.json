@@ -1,0 +1,1478 @@
+{
+ "swt": [
+  {
+   "id": "swt1",
+   "w": 1,
+   "title": "Timber in tall buildings",
+   "text": "For most of the last century, tall buildings were made almost entirely of concrete and steel. Recently, however, architects have returned to one of the oldest building materials: wood. Engineered timber is made by gluing layers of wood together so that the grain of each layer runs in a different direction. The result is a panel that is light, strong and stable.\n\nSupporters point to two main advantages. First, the panels are cut in a factory and arrive ready to install, so a building can go up faster, with fewer workers and less noise. Second, trees absorb carbon dioxide as they grow, and much of that carbon stays locked inside the timber for the life of the building.\n\nThere are still concerns. Many people assume that wooden towers burn easily, although thick timber chars slowly on the outside, which protects the inner layers. Moisture is a more serious problem, because panels that stay wet can lose strength. Building rules in many places were also written with concrete and steel in mind, so approval may take longer.",
+   "points": [
+    "Engineered timber is being used again for tall buildings",
+    "It is faster to build with and stores carbon",
+    "Fire fears, moisture and outdated rules are still obstacles"
+   ],
+   "model": "Engineered timber is returning to tall buildings because it is quick to install and stores carbon, although concerns about fire, moisture and outdated building rules still slow its use."
+  },
+  {
+   "id": "swt2",
+   "w": 1,
+   "title": "Why we forget names",
+   "text": "Almost everyone has had the experience of meeting a person, hearing their name and losing it a few seconds later. Psychologists suggest that this is not simply a sign of a poor memory. A name is an arbitrary label: it tells us nothing about the person who carries it. If we learn that someone is a baker, we can picture bread, an oven and early mornings, and each of these images gives the memory something to hold on to. The surname Baker offers none of those connections.\n\nAttention also plays a part. During an introduction we are often busy thinking about what to say next or about the impression we are making. The name is heard, but it is never properly processed.\n\nThe same research suggests some simple remedies. Repeating the name aloud, linking it to a visual image, and using it again before the conversation ends all give the brain extra chances to store it. None of these techniques requires special talent; they only require us to decide, for a moment, that the name matters.",
+   "points": [
+    "Names are hard to remember because they are arbitrary labels",
+    "We are often distracted during introductions",
+    "Repeating the name and linking it to an image helps"
+   ],
+   "model": "People forget names because they are arbitrary labels heard while attention is elsewhere, but repeating them aloud and linking them to images can help the brain store them."
+  },
+  {
+   "id": "swt3",
+   "w": 2,
+   "title": "Street trees and city heat",
+   "text": "Cities are usually warmer than the countryside around them. Dark roads and roofs absorb sunlight during the day and release the heat slowly at night, while vehicles and air conditioners add more warmth. On hot days this effect can be dangerous, particularly for older people and for those who work outdoors.\n\nPlanting trees is one of the cheapest ways to respond. Leaves provide shade that keeps surfaces cooler, and water evaporating from them lowers the temperature of the surrounding air. Streets with a wide canopy can feel noticeably more comfortable than treeless streets only a few blocks away.\n\nYet trees are rarely shared equally. In many cities, wealthier suburbs have far more of them than poorer ones, where houses are closer together and land is expensive. Planting alone does not solve the problem either, since young trees need regular water for several years and many die when nobody is responsible for their care. Planners therefore argue that councils should direct new planting to the hottest neighbourhoods first and set aside money for maintenance, not only for planting day.",
+   "points": [
+    "Cities trap heat, which can be dangerous",
+    "Trees cool streets cheaply through shade and evaporation",
+    "Trees are unequally distributed, so planting should target the hottest areas and include maintenance funds"
+   ],
+   "model": "Street trees are a cheap way to reduce dangerous city heat, but because poorer areas have fewer of them, councils should plant in the hottest neighbourhoods first and pay for long-term care."
+  },
+  {
+   "id": "swt4",
+   "w": 2,
+   "title": "The four-day week",
+   "text": "The idea of working four days instead of five, without a cut in pay, has moved from theory to practice in a growing number of organisations. The principle is that employees who are better rested can produce the same results in less time.\n\nCompanies that have tried it often report that staff feel less stressed and that fewer people resign. To make the change work, managers usually have to remove activities of little value. Meetings become shorter, instructions become clearer, and people protect periods of quiet work. In this sense, the extra day off is less important than the changes that make it possible.\n\nHowever, the model does not suit every workplace. Hospitals, shops and building sites need people present at particular times, so a shorter week may mean hiring more staff. Some employees also find that the pressure of finishing everything in four days cancels out the benefit of a longer weekend. Researchers therefore recommend that organisations begin with a limited trial, measure the results honestly and accept that different departments may need different arrangements.",
+   "points": [
+    "A four-day week aims to keep results and pay the same",
+    "It can reduce stress and resignations if low-value work is removed",
+    "It does not suit every workplace, so trials are recommended"
+   ],
+   "model": "A four-day week can reduce stress and resignations when companies remove low-value work, but since it does not suit every workplace, organisations should test it with a limited trial."
+  },
+  {
+   "id": "swt5",
+   "w": 3,
+   "title": "Seaweed as a crop",
+   "text": "Seaweed has been eaten in coastal communities for thousands of years, but it is now attracting interest far beyond the kitchen. Unlike crops grown on land, seaweed needs no soil, no fertiliser and no fresh water. It simply takes what it needs from the sea around it, and some species grow remarkably quickly.\n\nFarmers can sell it for many purposes, including food, animal feed, cosmetics and packaging that breaks down naturally. Underwater farms may also provide shelter for young fish and absorb some of the excess nutrients that wash into the sea from agriculture.\n\nTurning this promise into a large industry is not straightforward. Seaweed begins to spoil soon after it is harvested, so it must be dried or processed close to the coast, and drying uses a great deal of energy. Storms can destroy a season's work in one night. Scientists also warn that very large farms could block light from the plants below them. For these reasons, many experts favour steady growth supported by careful monitoring rather than a sudden rush into the water.",
+   "points": [
+    "Seaweed grows without soil, fertiliser or fresh water",
+    "It has many uses and some environmental benefits",
+    "Spoilage, energy use, storms and ecological risks mean growth should be gradual"
+   ],
+   "model": "Seaweed is a promising crop that needs no land or fresh water and has many uses, but processing costs, storms and possible ecological damage mean that the industry should grow gradually."
+  },
+  {
+   "id": "swt6",
+   "w": 3,
+   "title": "Learning by teaching",
+   "text": "Teachers often say that they never truly understood a subject until they had to explain it to somebody else. Studies of students suggest that there is some truth in this. When learners prepare to teach a topic, they tend to organise the information more carefully than when they prepare for a test. They look for the main ideas, notice how these are connected and think about which questions might be asked.\n\nThe act of explaining adds a second benefit. Speaking aloud exposes gaps in understanding that silent reading can hide. A student who reads a page three times may feel confident, but the same student may struggle to finish a simple explanation without looking at the book.\n\nSchools can use this effect without great expense. Older pupils can support younger ones, and classmates can take turns to present short sections of a lesson. Nevertheless, the method needs supervision, because a confident pupil can also pass on mistakes. It works best when a teacher listens, corrects errors and makes sure that quieter students also have the opportunity to explain.",
+   "points": [
+    "Preparing to teach makes learners organise information better",
+    "Explaining aloud reveals gaps in understanding",
+    "Schools can use it cheaply but need teacher supervision"
+   ],
+   "model": "Teaching others improves learning because students organise ideas more carefully and discover gaps in their understanding, although schools need teachers to supervise the process and correct mistakes."
+  },
+  {
+   "id": "swt7",
+   "w": 4,
+   "title": "Repair or replace?",
+   "text": "When a washing machine or a phone stops working, many owners do not consider having it fixed. New products are often cheap, while repairs can be slow and expensive. In some cases manufacturers make the job harder by gluing parts together, refusing to sell spare components or keeping instructions secret.\n\nCampaigners argue that this situation is wasteful. Producing a new device normally uses far more energy and raw material than replacing a single broken part, and discarded electronics can release harmful substances when they are handled badly. In response, several governments have introduced or discussed rules that would require companies to supply spare parts and repair information for a number of years.\n\nManufacturers reply that some products are sealed to keep out water, or because opening them could be unsafe. They also claim that open access to technical information may reveal commercial secrets. Even so, a compromise seems possible. If products were designed from the beginning with repair in mind, consumers would save money, local technicians would gain work and companies could compete on how long their goods last, not merely on price.",
+   "points": [
+    "Repairs are often difficult or expensive, so people replace products",
+    "Replacing is wasteful, so some governments want repair rules",
+    "Manufacturers have safety and secrecy concerns, but designing for repair would benefit everyone"
+   ],
+   "model": "Although manufacturers raise safety and secrecy concerns, designing products to be repaired would reduce waste, save consumers money and create local work, which is why some governments support repair rules."
+  },
+  {
+   "id": "swt8",
+   "w": 4,
+   "title": "What sleep does for athletes",
+   "text": "Professional athletes have long paid close attention to training and diet. Sleep, by contrast, was often treated as whatever time remained at the end of the day. That attitude is changing as coaches learn more about what happens in the body at night.\n\nDuring deep sleep the body repairs muscle tissue, and the brain strengthens the movements that were practised during the day. Athletes who sleep too little tend to react more slowly, make poorer decisions and report that the same effort feels harder. Some studies also link short sleep with a higher risk of injury, although it is difficult to prove that one directly causes the other.\n\nPutting this knowledge into practice is a challenge. Evening matches, long flights and bright screens all interfere with rest. Teams have responded by adjusting travel plans, darkening hotel rooms and moving early training sessions to later in the morning. The lesson is not limited to elite sport. Anyone who does physical work or learns a new skill may gain more from an extra hour in bed than from an extra hour of practice.",
+   "points": [
+    "Sleep used to be neglected but is now valued by coaches",
+    "Sleep repairs muscles, strengthens skills, and lack of it harms performance",
+    "Teams are adapting schedules, and the lesson applies to anyone doing physical work or learning"
+   ],
+   "model": "Coaches now value sleep because it repairs muscles and strengthens skills, so teams are adjusting their schedules, a lesson that also applies to anyone who does physical work or learns new skills."
+  }
+ ],
+ "di": [
+  {
+   "id": "di1",
+   "w": 1,
+   "title": "Bicycle trips by season",
+   "chart": {
+    "type": "bar",
+    "unit": "trips (thousands)",
+    "labels": [
+     "Summer",
+     "Autumn",
+     "Winter",
+     "Spring"
+    ],
+    "series": [
+     {
+      "n": "City A",
+      "d": [
+       42,
+       35,
+       18,
+       38
+      ]
+     },
+     {
+      "n": "City B",
+      "d": [
+       30,
+       28,
+       25,
+       29
+      ]
+     }
+    ]
+   },
+   "points": [
+    "Compares bicycle trips in two cities across four seasons",
+    "City A is highest in summer, 42 thousand, and lowest in winter, 18 thousand",
+    "City B is much more stable, between 25 and 30 thousand",
+    "In winter City B overtakes City A"
+   ],
+   "model": "This bar chart compares bicycle trips in two cities across the four seasons. In City A, the figure peaks in summer at forty-two thousand and drops to only eighteen thousand in winter. City B, on the other hand, stays quite stable, between twenty-five and thirty thousand. Interestingly, winter is the only season when City B is ahead. Overall, cycling in City A seems to depend much more on the season."
+  },
+  {
+   "id": "di2",
+   "w": 2,
+   "title": "Library visitors",
+   "chart": {
+    "type": "line",
+    "unit": "visitors (thousands)",
+    "labels": [
+     "2016",
+     "2018",
+     "2020",
+     "2022",
+     "2024"
+    ],
+    "series": [
+     {
+      "n": "In person",
+      "d": [
+       80,
+       74,
+       30,
+       48,
+       60
+      ]
+     },
+     {
+      "n": "Online",
+      "d": [
+       12,
+       20,
+       55,
+       58,
+       64
+      ]
+     }
+    ]
+   },
+   "points": [
+    "Shows in-person and online library visitors from 2016 to 2024",
+    "In-person visits fell from 80 to 30 thousand in 2020, then partly recovered to 60",
+    "Online visits rose steadily from 12 to 64 thousand",
+    "By 2024 online is slightly higher"
+   ],
+   "model": "This line graph shows library visitors from two thousand and sixteen to twenty twenty-four. Visits in person started at eighty thousand, fell sharply to thirty thousand in twenty twenty, and then recovered to sixty thousand. Meanwhile, online visitors rose from just twelve to sixty-four thousand. As a result, the two lines crossed, and online use is now slightly higher. In short, readers have not disappeared, but they have changed how they use the library."
+  },
+  {
+   "id": "di3",
+   "w": 1,
+   "title": "Household water use",
+   "chart": {
+    "type": "pie",
+    "unit": "%",
+    "labels": [
+     "Shower",
+     "Garden",
+     "Toilet",
+     "Washing clothes",
+     "Kitchen",
+     "Other"
+    ],
+    "series": [
+     {
+      "n": "Share",
+      "d": [
+       32,
+       24,
+       18,
+       14,
+       8,
+       4
+      ]
+     }
+    ]
+   },
+   "points": [
+    "Shows how a household uses water",
+    "Shower is largest at 32%, garden second at 24%",
+    "Kitchen is only 8%",
+    "Shower and garden together are more than half"
+   ],
+   "model": "This pie chart illustrates how water is used in a household. The shower takes the largest share, at thirty-two percent, followed by the garden at twenty-four percent. Together, these two areas account for more than half of the total. By contrast, the kitchen uses only eight percent. Therefore, shorter showers and a dry-climate garden would probably save the most water."
+  },
+  {
+   "id": "di4",
+   "w": 2,
+   "title": "How paper is recycled",
+   "chart": {
+    "type": "process",
+    "labels": [
+     "Collect used paper",
+     "Sort by quality",
+     "Mix with water into pulp",
+     "Remove ink",
+     "Press and dry",
+     "Roll new paper"
+    ]
+   },
+   "points": [
+    "Shows six stages of recycling paper",
+    "Starts with collecting and sorting",
+    "Paper is mixed with water, then ink is removed",
+    "Ends with pressing, drying and rolling new paper"
+   ],
+   "model": "This diagram shows the six stages of recycling paper. First, used paper is collected and sorted by quality. After that, it is mixed with water to make pulp, and the ink is removed. Next, the clean pulp is pressed and dried. Finally, it is rolled into new paper. Overall, the process turns waste into a useful product, and it could be repeated."
+  },
+  {
+   "id": "di5",
+   "w": 3,
+   "title": "Student housing costs",
+   "chart": {
+    "type": "table",
+    "head": [
+     "Type",
+     "Weekly rent ($)",
+     "Travel (min)"
+    ],
+    "rows": [
+     [
+      "Campus room",
+      "310",
+      "5"
+     ],
+     [
+      "Shared house",
+      "220",
+      "25"
+     ],
+     [
+      "Studio flat",
+      "420",
+      "20"
+     ],
+     [
+      "Family stay",
+      "280",
+      "35"
+     ]
+    ]
+   },
+   "points": [
+    "Compares rent and travel time for four types of housing",
+    "Studio flat is most expensive at 420 dollars",
+    "Shared house is cheapest at 220 with 25 minutes of travel",
+    "Campus room is closest, 5 minutes"
+   ],
+   "model": "This table compares four types of student housing by weekly rent and travel time. The studio flat is the most expensive, at four hundred and twenty dollars, while a shared house is the cheapest, at two hundred and twenty. In terms of location, the campus room is clearly the closest, only five minutes away, whereas a family stay is thirty-five minutes away. To sum up, the campus room offers a good balance between price and distance."
+  },
+  {
+   "id": "di6",
+   "w": 3,
+   "title": "Energy sources in a region",
+   "chart": {
+    "type": "bar",
+    "unit": "% of electricity",
+    "labels": [
+     "2010",
+     "2015",
+     "2020",
+     "2025"
+    ],
+    "series": [
+     {
+      "n": "Coal",
+      "d": [
+       70,
+       61,
+       48,
+       33
+      ]
+     },
+     {
+      "n": "Solar and wind",
+      "d": [
+       8,
+       17,
+       31,
+       47
+      ]
+     }
+    ]
+   },
+   "points": [
+    "Compares coal with solar and wind from 2010 to 2025",
+    "Coal fell from 70 to 33 percent",
+    "Solar and wind grew from 8 to 47 percent",
+    "Renewables overtook coal by 2025"
+   ],
+   "model": "This bar chart shows the share of electricity from coal and from solar and wind between twenty ten and twenty twenty-five. Coal was dominant at first, with seventy percent, but it dropped steadily to thirty-three percent. In contrast, solar and wind climbed from only eight to forty-seven percent. Consequently, renewable sources overtook coal in the final year. Overall, the region has clearly moved towards cleaner energy."
+  },
+  {
+   "id": "di7",
+   "w": 3,
+   "title": "Commuting methods",
+   "chart": {
+    "type": "pie",
+    "unit": "%",
+    "labels": [
+     "Car",
+     "Train",
+     "Bus",
+     "Bicycle",
+     "Walking"
+    ],
+    "series": [
+     {
+      "n": "Share",
+      "d": [
+       46,
+       22,
+       15,
+       10,
+       7
+      ]
+     }
+    ]
+   },
+   "points": [
+    "Shows how people travel to work",
+    "Car is the largest at 46%",
+    "Train and bus together are 37%",
+    "Cycling and walking are only 17%"
+   ],
+   "model": "This pie chart presents the ways people travel to work. Driving is by far the most common, at forty-six percent, which is more than double the train at twenty-two percent. Public transport as a whole reaches thirty-seven percent. Cycling and walking are the least popular, with ten and seven percent. In conclusion, almost half of these workers still depend on their cars."
+  },
+  {
+   "id": "di8",
+   "w": 3,
+   "title": "Temperature and ice cream sales",
+   "chart": {
+    "type": "line",
+    "unit": "sales (hundreds)",
+    "labels": [
+     "15°",
+     "20°",
+     "25°",
+     "30°",
+     "35°"
+    ],
+    "series": [
+     {
+      "n": "Ice cream",
+      "d": [
+       10,
+       22,
+       41,
+       63,
+       58
+      ]
+     },
+     {
+      "n": "Hot coffee",
+      "d": [
+       55,
+       47,
+       33,
+       21,
+       14
+      ]
+     }
+    ]
+   },
+   "points": [
+    "Shows how sales change with temperature",
+    "Ice cream rises from 10 to a peak of 63 at 30 degrees",
+    "Coffee falls from 55 to 14",
+    "Ice cream drops slightly at 35 degrees"
+   ],
+   "model": "This graph shows how temperature affects sales of ice cream and hot coffee. As the weather gets warmer, ice cream sales rise from ten to a peak of sixty-three hundred at thirty degrees. Hot coffee follows the opposite pattern and falls from fifty-five to fourteen. Surprisingly, ice cream drops slightly at thirty-five degrees, perhaps because people stay at home. Overall, the two products are closely linked to temperature, but in opposite directions."
+  },
+  {
+   "id": "di9",
+   "w": 4,
+   "title": "From idea to building",
+   "chart": {
+    "type": "process",
+    "labels": [
+     "Client brief",
+     "Concept design",
+     "Council approval",
+     "Detailed drawings",
+     "Construction",
+     "Final inspection"
+    ]
+   },
+   "points": [
+    "Shows the six steps of a building project",
+    "Begins with a client brief and a concept design",
+    "Council approval is needed before detailed drawings",
+    "Ends with construction and a final inspection"
+   ],
+   "model": "This flow chart describes how a building project develops. It begins with a brief from the client, which leads to a concept design. Before anything else can happen, the council has to approve it. Then detailed drawings are prepared and construction starts. The last step is a final inspection. What stands out is that four of the six stages happen before any building work begins."
+  },
+  {
+   "id": "di10",
+   "w": 4,
+   "title": "Reasons for studying online",
+   "chart": {
+    "type": "bar",
+    "unit": "students",
+    "labels": [
+     "Flexible time",
+     "Lower cost",
+     "No travel",
+     "Wide choice",
+     "Other"
+    ],
+    "series": [
+     {
+      "n": "Answers",
+      "d": [
+       184,
+       120,
+       96,
+       61,
+       19
+      ]
+     }
+    ]
+   },
+   "points": [
+    "Shows why students choose online study",
+    "Flexible time is first with 184",
+    "Lower cost is second with 120",
+    "Wide choice is only 61, about a third of the top reason"
+   ],
+   "model": "This bar chart shows the reasons why students choose to study online. Flexible time is the leading reason, mentioned by one hundred and eighty-four students. Lower cost comes second, with one hundred and twenty, followed by not having to travel. A wide choice of courses matters much less, with only sixty-one answers. All in all, convenience appears to be more important than the courses themselves."
+  },
+  {
+   "id": "di11",
+   "w": 4,
+   "title": "Two towns compared",
+   "chart": {
+    "type": "table",
+    "head": [
+     "",
+     "Riverton",
+     "Hillside"
+    ],
+    "rows": [
+     [
+      "Population",
+      "48,000",
+      "12,500"
+     ],
+     [
+      "Average age",
+      "34",
+      "51"
+     ],
+     [
+      "Schools",
+      "19",
+      "4"
+     ],
+     [
+      "Parks",
+      "11",
+      "14"
+     ]
+    ]
+   },
+   "points": [
+    "Compares two towns",
+    "Riverton has almost four times the population",
+    "Hillside residents are older on average, 51 against 34",
+    "Hillside has more parks despite being smaller"
+   ],
+   "model": "This table compares two towns called Riverton and Hillside. Riverton is far larger, with forty-eight thousand people, almost four times the population of Hillside. Its residents are also younger, with an average age of thirty-four compared with fifty-one. As we might expect, Riverton has more schools. However, Hillside has more parks even though it is smaller. So Riverton looks like a town for families, while Hillside may suit retired people."
+  },
+  {
+   "id": "di12",
+   "w": 4,
+   "title": "Museum income",
+   "chart": {
+    "type": "line",
+    "unit": "$ million",
+    "labels": [
+     "Year 1",
+     "Year 2",
+     "Year 3",
+     "Year 4",
+     "Year 5"
+    ],
+    "series": [
+     {
+      "n": "Tickets",
+      "d": [
+       5,
+       6,
+       6.5,
+       8,
+       9
+      ]
+     },
+     {
+      "n": "Government",
+      "d": [
+       9,
+       8.5,
+       7,
+       6,
+       5
+      ]
+     }
+    ]
+   },
+   "points": [
+    "Shows two sources of museum income over five years",
+    "Tickets rise from 5 to 9 million",
+    "Government money falls from 9 to 5 million",
+    "The total stays about the same, near 14 million"
+   ],
+   "model": "This line graph shows two sources of income for a museum over five years. Money from tickets increased from five to nine million dollars, while government support fell from nine to five million. The lines cross between year three and year four. Interestingly, the total has hardly changed; it is still about fourteen million. This means that the museum now relies on its visitors more than on public money."
+  }
+ ],
+ "fibd": [
+  {
+   "id": "fibd1",
+   "w": 1,
+   "title": "Coffee and concentration",
+   "text": "Many people drink coffee to help them {{concentrate on|concentrate in|concentrate at|concentrate for}} their work. Caffeine blocks a chemical in the brain that makes us feel tired, and as a {{result|cause|reason|fact}} we feel more awake. The effect, however, does not {{last|spend|keep|long}} forever. When the caffeine wears off, tiredness can return quickly, {{which|what|who|whose}} is why some people drink several cups a day.",
+   "why": [
+    "concentrate on + actividad",
+    "as a result = como resultado",
+    "last = durar",
+    "which se refiere a toda la idea anterior"
+   ]
+  },
+  {
+   "id": "fibd2",
+   "w": 1,
+   "title": "Early maps",
+   "text": "The first maps were not always designed to help travellers. Some of them were {{drawn|drew|drawing|draws}} to show who owned the land, while others expressed religious beliefs. Accuracy became more {{important|importance|importantly|import}} when sailors began to cross open seas. A small mistake on a chart could {{lead to|lead in|bring at|result of}} disaster, so navigators constantly corrected {{their|its|there|his}} maps after each voyage.",
+   "why": [
+    "Voz pasiva: were + participio",
+    "become + adjetivo",
+    "lead to = llevar a",
+    "navigators es plural: their"
+   ]
+  },
+  {
+   "id": "fibd3",
+   "w": 2,
+   "title": "Noise in the ocean",
+   "text": "Whales depend {{on|of|in|from}} sound to find food and to communicate with one another. Over the past decades, the ocean has become much {{noisier|noisy|noisiest|noise}} because of shipping. In some areas, whales have been observed {{changing|change|changed|to changed}} the pitch of their calls, apparently to make themselves heard. Researchers are now working with shipping companies to {{reduce|decline|fall|drop out}} engine noise in important feeding areas.",
+   "why": [
+    "depend on",
+    "much + comparativo",
+    "observe + objeto + -ing",
+    "reduce lleva objeto directo; decline y fall no"
+   ]
+  },
+  {
+   "id": "fibd4",
+   "w": 2,
+   "title": "Handwriting",
+   "text": "Although most of us now type more than we write, handwriting still {{plays|makes|does|takes}} an important role in learning. Students who take notes by hand cannot write down every word, so they are {{forced|made|obligation|let}} to select the main ideas. This extra effort seems to {{improve|better|rise|grow up}} understanding. Typing is faster, but speed is not always {{an advantage|a profit|a win|an increase}}.",
+   "why": [
+    "play a role",
+    "be forced to",
+    "improve + objeto",
+    "an advantage = una ventaja"
+   ]
+  },
+  {
+   "id": "fibd5",
+   "w": 2,
+   "title": "Bridges that move",
+   "text": "Every bridge moves, even when we do not {{notice|look|watch|realise of}} it. Steel and concrete expand when the temperature {{rises|raises|lifts|arises}} and shrink when it falls. Engineers therefore leave small gaps between sections, {{known as|known like|called as|named by}} expansion joints. Without them, the structure would push {{against|toward to|versus|opposite}} itself and eventually crack.",
+   "why": [
+    "notice = darse cuenta",
+    "rise no lleva objeto; raise sí",
+    "known as",
+    "push against"
+   ]
+  },
+  {
+   "id": "fibd6",
+   "w": 3,
+   "title": "The value of boredom",
+   "text": "Boredom has a bad reputation, yet some psychologists believe it can be useful. When there is {{nothing|anything|none|no}} to occupy the mind, attention turns inwards and people begin to daydream. In one type of experiment, volunteers who first {{carried out|carried on with it|made out|did up}} a dull task later produced more creative ideas {{than|that|as|then}} those who had not. The findings suggest that filling every spare moment with a screen may {{come at a cost|come to a price of|arrive a cost|have cost of}}.",
+   "why": [
+    "there is nothing",
+    "carry out a task",
+    "more ... than",
+    "come at a cost = tener un costo"
+   ]
+  },
+  {
+   "id": "fibd7",
+   "w": 3,
+   "title": "Volcanic soil",
+   "text": "It may seem strange that people choose to live near volcanoes, {{given|giving|gave|by given}} the obvious danger. One explanation is the soil. Volcanic ash is {{rich in|rich of|full with|high of}} minerals, and over time it breaks down into some of the most fertile land in the world. For farming communities, the benefits of good harvests may {{outweigh|overweight|weigh over|outgrow of}} the risk of an eruption, {{especially|special|specially when if|especial}} when eruptions are separated by many generations.",
+   "why": [
+    "given = dado",
+    "rich in",
+    "outweigh the risk",
+    "especially = sobre todo"
+   ]
+  },
+  {
+   "id": "fibd8",
+   "w": 3,
+   "title": "Second-hand clothing",
+   "text": "The market for second-hand clothing has grown {{rapidly|rapid|quick|speed}} in recent years. Some shoppers are {{motivated|motivating|motivation|motive}} by price, while others want to reduce waste. Online platforms have {{made it|made|done it|let it}} easier to sell clothes that are no longer worn. Critics point out, however, that cheap second-hand items may simply encourage people to buy more than they need, which {{undermines|under|lowers down|underneath}} the environmental benefit.",
+   "why": [
+    "grow + adverbio",
+    "be motivated by",
+    "make it easier to",
+    "undermine = debilitar"
+   ]
+  },
+  {
+   "id": "fibd9",
+   "w": 3,
+   "title": "Bees and buildings",
+   "text": "Beehives are appearing on city rooftops {{around|round about of|among|through of}} the world. Urban areas can be surprisingly good for bees, since parks and gardens offer a wide {{range|rank|scale|length}} of flowers throughout the year. Some ecologists nevertheless {{warn|advert|notice|threat}} that too many hives in one area may leave {{less|fewer|few|lesser of}} food for wild species, which are often in greater need of protection.",
+   "why": [
+    "around the world",
+    "a wide range of",
+    "warn that = advertir",
+    "food es incontable: less"
+   ]
+  },
+  {
+   "id": "fibd10",
+   "w": 4,
+   "title": "Reading on screens",
+   "text": "Researchers have compared how well people understand texts {{read|reading|to reading|reads}} on paper and on screens. For short, simple passages there appears to be {{little|few|a few|small}} difference. With longer and more demanding material, however, paper often has a slight {{edge|corner|border|side}}. One possible reason is that readers tend to move more quickly on a screen and {{overestimate|overcome|overlook at|exceed}} how much they have understood.",
+   "why": [
+    "texts (that are) read = participio",
+    "difference en singular: little",
+    "have an edge = tener ventaja",
+    "overestimate = sobrestimar"
+   ]
+  },
+  {
+   "id": "fibd11",
+   "w": 4,
+   "title": "Desert architecture",
+   "text": "Traditional houses in hot, dry regions were designed long before air conditioning {{existed|has existed|exists|existing}}. Thick walls absorb heat during the day and release it {{gradually|gradual|graduate|by gradually}} after sunset. Small windows limit the {{amount|number|quantity of a|figure}} of sunlight that enters, and inner courtyards create moving air. Modern architects are now {{taking a fresh look at|taking a new look for|making a look to|having look in}} these methods in order to cut energy use.",
+   "why": [
+    "Pasado con before",
+    "release + adverbio",
+    "sunlight es incontable: amount",
+    "take a fresh look at"
+   ]
+  },
+  {
+   "id": "fibd12",
+   "w": 4,
+   "title": "Trust in science",
+   "text": "Public trust in science does not depend {{solely|sole|alone of|lonely}} on facts. People are more likely to accept a finding when scientists are {{open about|open of|opened for|open on}} what they do not know. Admitting uncertainty may seem risky, but it can {{strengthen|strength|strong|be strengthen}} credibility in the long run. By contrast, claims that are later proved wrong tend to {{do damage|make damage|do damaging|make a harm}} that is difficult to repair.",
+   "why": [
+    "Adverbio: depend solely on",
+    "be open about",
+    "can + verbo: strengthen",
+    "do damage"
+   ]
+  }
+ ],
+ "fibw": [
+  {
+   "id": "fibw1",
+   "w": 3,
+   "title": "Coral reefs",
+   "text": "Coral reefs cover only a small [[fraction]] of the ocean floor, yet they support an enormous [[variety]] of marine life. They also protect coastlines by reducing the [[force]] of waves. Rising sea temperatures now [[threaten]] many of them.",
+   "extra": [
+    "discuss",
+    "speech",
+    "narrowly"
+   ]
+  },
+  {
+   "id": "fibw2",
+   "w": 3,
+   "title": "Sleep and memory",
+   "text": "Sleep is far more than a period of [[rest]]. While we sleep, the brain sorts through the events of the day and [[decides]] what to keep. Students who stay up all night before an exam may therefore be making a serious [[mistake]], because new information has not been properly [[stored]].",
+   "extra": [
+    "borrowed",
+    "distance",
+    "refuses"
+   ]
+  },
+  {
+   "id": "fibw3",
+   "w": 3,
+   "title": "Public squares",
+   "text": "A successful public square gives people a [[reason]] to stay. Shade, seating and nearby cafes all [[encourage]] visitors to linger. Squares that are simply large and [[empty]], on the other hand, are often crossed quickly and soon [[forgotten]].",
+   "extra": [
+    "prevent",
+    "solved",
+    "rapid"
+   ]
+  },
+  {
+   "id": "fibw4",
+   "w": 3,
+   "title": "Invention of the pencil",
+   "text": "The pencil does not contain lead, despite its common [[name]]. The dark centre is a [[mixture]] of graphite and clay. By changing the [[proportion]] of each material, manufacturers can make a pencil that is harder or [[softer]].",
+   "extra": [
+    "temperature",
+    "louder",
+    "argument"
+   ]
+  },
+  {
+   "id": "fibw5",
+   "w": 3,
+   "title": "Small businesses",
+   "text": "Most new businesses begin with very [[limited]] resources. Owners often have to handle sales, accounts and customer service by [[themselves]]. Advice from someone with more [[experience]] can help them avoid common errors and [[save]] both time and money.",
+   "extra": [
+    "ourselves",
+    "injure",
+    "ancient"
+   ]
+  },
+  {
+   "id": "fibw6",
+   "w": 4,
+   "title": "Antarctic research",
+   "text": "Scientists who spend the winter in Antarctica live in complete [[darkness]] for several months. Supplies cannot reach them, so everything must be [[planned]] in advance. Many say that the greatest [[challenge]] is not the cold but the [[lack]] of privacy.",
+   "extra": [
+    "surplus",
+    "brightly",
+    "invited"
+   ]
+  },
+  {
+   "id": "fibw7",
+   "w": 4,
+   "title": "Language change",
+   "text": "Languages never stand [[still]]. New words appear whenever people need to [[describe]] something new, while others slowly fall out of [[use]]. Older speakers sometimes complain about these changes, but every generation has [[done]] the same.",
+   "extra": [
+    "made",
+    "quick",
+    "agree"
+   ]
+  },
+  {
+   "id": "fibw8",
+   "w": 4,
+   "title": "Food labels",
+   "text": "Labels on food are intended to help shoppers make [[informed]] choices. In practice, many people find them [[confusing]]. A simple system of colours may be easier to [[interpret]] than a long list of figures, particularly when customers are in a [[hurry]].",
+   "extra": [
+    "calm",
+    "delicious",
+    "prescribe"
+   ]
+  },
+  {
+   "id": "fibw9",
+   "w": 4,
+   "title": "Glass",
+   "text": "Glass is made by [[heating]] sand and other minerals until they melt. It can be recycled again and again without any [[loss]] of quality. Even so, large [[quantities]] still end up in landfill, partly because mixed colours are [[costly]] to separate.",
+   "extra": [
+    "gain",
+    "freezing",
+    "politely"
+   ]
+  },
+  {
+   "id": "fibw10",
+   "w": 4,
+   "title": "Working from home",
+   "text": "Working from home removes the daily [[journey]] to the office, but it can also blur the [[boundary]] between work and private life. Some employees find it helpful to follow a fixed [[routine]] and to switch off their computers at the same time each [[evening]].",
+   "extra": [
+    "harvest",
+    "building",
+    "opposite"
+   ]
+  }
+ ],
+ "wfd": [
+  {
+   "id": "wfd1",
+   "w": 1,
+   "v": "au",
+   "t": "The lecture will begin ten minutes later than usual."
+  },
+  {
+   "id": "wfd2",
+   "w": 1,
+   "v": "uk",
+   "t": "Students must return all library books before Friday."
+  },
+  {
+   "id": "wfd3",
+   "w": 1,
+   "v": "usf",
+   "t": "The results of the survey were published last month."
+  },
+  {
+   "id": "wfd4",
+   "w": 1,
+   "v": "ukf",
+   "t": "Please submit your assignment through the online system."
+  },
+  {
+   "id": "wfd5",
+   "w": 1,
+   "v": "au",
+   "t": "Climate change affects farmers in many different regions."
+  },
+  {
+   "id": "wfd6",
+   "w": 1,
+   "v": "us",
+   "t": "The museum offers free entry to university students."
+  },
+  {
+   "id": "wfd7",
+   "w": 1,
+   "v": "au",
+   "t": "Several factors influence the price of new houses."
+  },
+  {
+   "id": "wfd8",
+   "w": 1,
+   "v": "uk",
+   "t": "You should check your sources before writing the essay."
+  },
+  {
+   "id": "wfd9",
+   "w": 1,
+   "v": "usf",
+   "t": "The new laboratory opens at the beginning of March."
+  },
+  {
+   "id": "wfd10",
+   "w": 1,
+   "v": "ukf",
+   "t": "Good managers listen carefully to their employees."
+  },
+  {
+   "id": "wfd11",
+   "w": 1,
+   "v": "au",
+   "t": "The bus to the main campus leaves every fifteen minutes."
+  },
+  {
+   "id": "wfd12",
+   "w": 1,
+   "v": "us",
+   "t": "Early trade routes connected distant cities and cultures."
+  },
+  {
+   "id": "wfd13",
+   "w": 2,
+   "v": "uk",
+   "t": "The government has announced changes to the education system."
+  },
+  {
+   "id": "wfd14",
+   "w": 2,
+   "v": "usf",
+   "t": "Most plants need sunlight, water and minerals to grow."
+  },
+  {
+   "id": "wfd15",
+   "w": 2,
+   "v": "ukf",
+   "t": "The deadline for applications has been extended by a week."
+  },
+  {
+   "id": "wfd16",
+   "w": 2,
+   "v": "au",
+   "t": "Researchers interviewed two hundred people for this study."
+  },
+  {
+   "id": "wfd17",
+   "w": 2,
+   "v": "us",
+   "t": "Scientists are looking for cheaper ways to store energy."
+  },
+  {
+   "id": "wfd18",
+   "w": 2,
+   "v": "au",
+   "t": "The professor recommended three books on modern history."
+  },
+  {
+   "id": "wfd19",
+   "w": 2,
+   "v": "uk",
+   "t": "Regular exercise reduces the risk of serious disease."
+  },
+  {
+   "id": "wfd20",
+   "w": 2,
+   "v": "usf",
+   "t": "Your student card gives you access to the sports centre."
+  },
+  {
+   "id": "wfd21",
+   "w": 2,
+   "v": "ukf",
+   "t": "The company increased its profits by reducing waste."
+  },
+  {
+   "id": "wfd22",
+   "w": 2,
+   "v": "au",
+   "t": "Many ancient buildings were damaged by the earthquake."
+  },
+  {
+   "id": "wfd23",
+   "w": 2,
+   "v": "us",
+   "t": "The seminar has been moved to a larger room upstairs."
+  },
+  {
+   "id": "wfd24",
+   "w": 2,
+   "v": "au",
+   "t": "Children learn languages more easily than most adults."
+  },
+  {
+   "id": "wfd25",
+   "w": 3,
+   "v": "usf",
+   "t": "The author challenges several widely accepted theories."
+  },
+  {
+   "id": "wfd26",
+   "w": 3,
+   "v": "ukf",
+   "t": "Economic growth does not always improve living standards."
+  },
+  {
+   "id": "wfd27",
+   "w": 3,
+   "v": "au",
+   "t": "All visitors are required to wear safety glasses."
+  },
+  {
+   "id": "wfd28",
+   "w": 3,
+   "v": "us",
+   "t": "The experiment was repeated under controlled conditions."
+  },
+  {
+   "id": "wfd29",
+   "w": 3,
+   "v": "au",
+   "t": "Tourism provides jobs for thousands of local residents."
+  },
+  {
+   "id": "wfd30",
+   "w": 3,
+   "v": "uk",
+   "t": "The committee discussed the proposal but reached no agreement."
+  },
+  {
+   "id": "wfd31",
+   "w": 3,
+   "v": "usf",
+   "t": "Clean drinking water is essential for public health."
+  },
+  {
+   "id": "wfd32",
+   "w": 3,
+   "v": "ukf",
+   "t": "The course combines practical training with academic study."
+  },
+  {
+   "id": "wfd33",
+   "w": 3,
+   "v": "au",
+   "t": "Newspapers played a central role in political debate."
+  },
+  {
+   "id": "wfd34",
+   "w": 3,
+   "v": "us",
+   "t": "These figures should be interpreted with great caution."
+  },
+  {
+   "id": "wfd35",
+   "w": 3,
+   "v": "au",
+   "t": "Some species have adapted successfully to urban environments."
+  },
+  {
+   "id": "wfd36",
+   "w": 3,
+   "v": "uk",
+   "t": "The final exam covers topics from the whole semester."
+  },
+  {
+   "id": "wfd37",
+   "w": 4,
+   "v": "ukf",
+   "t": "Advances in technology have transformed the way we communicate."
+  },
+  {
+   "id": "wfd38",
+   "w": 4,
+   "v": "au",
+   "t": "The study found no significant difference between the groups."
+  },
+  {
+   "id": "wfd39",
+   "w": 4,
+   "v": "us",
+   "t": "Financial support is available for students from rural areas."
+  },
+  {
+   "id": "wfd40",
+   "w": 4,
+   "v": "au",
+   "t": "The river has changed its course several times over the centuries."
+  },
+  {
+   "id": "wfd41",
+   "w": 4,
+   "v": "uk",
+   "t": "Architects must consider both appearance and safety."
+  },
+  {
+   "id": "wfd42",
+   "w": 4,
+   "v": "usf",
+   "t": "The second chapter describes the methods used in the research."
+  },
+  {
+   "id": "wfd43",
+   "w": 4,
+   "v": "ukf",
+   "t": "Consumers are becoming more aware of environmental issues."
+  },
+  {
+   "id": "wfd44",
+   "w": 4,
+   "v": "au",
+   "t": "Applicants are expected to have relevant work experience."
+  },
+  {
+   "id": "wfd45",
+   "w": 4,
+   "v": "us",
+   "t": "The population of the city has doubled since the war."
+  },
+  {
+   "id": "wfd46",
+   "w": 4,
+   "v": "au",
+   "t": "Critics praised the film for its original approach to history."
+  },
+  {
+   "id": "wfd47",
+   "w": 4,
+   "v": "uk",
+   "t": "Participants were asked to complete a short questionnaire."
+  },
+  {
+   "id": "wfd48",
+   "w": 4,
+   "v": "usf",
+   "t": "Reliable evidence is necessary before any decision is made."
+  }
+ ],
+ "hiw": [
+  {
+   "id": "hiw1",
+   "w": 3,
+   "v": "au",
+   "title": "Penguins",
+   "text": "Emperor penguins survive some of the coldest [[weather|conditions]] on Earth. During the winter storms they stand together in large groups to [[share|conserve]] heat. The birds take turns, moving slowly from the outside of the group to the warmer [[middle|centre]]. This constant [[motion|movement]] means that no single penguin is exposed to the wind for [[long|too]] long."
+  },
+  {
+   "id": "hiw2",
+   "w": 3,
+   "v": "uk",
+   "title": "The printing press",
+   "text": "Before the printing press, books in Europe were copied by hand, which made them rare and [[precious|expensive]]. Printing allowed ideas to [[travel|spread]] far more quickly. Within a few [[decades|generations]], ordinary people were able to own books, and the demand for [[teachers|schools]] increased. Some rulers saw this as a [[danger|threat]] and tried to control what could be printed."
+  },
+  {
+   "id": "hiw3",
+   "w": 3,
+   "v": "usf",
+   "title": "Urban farming",
+   "text": "Growing vegetables in cities is not a new idea, but it is becoming more [[common|popular]]. Rooftops and empty [[blocks|lots]] can be turned into productive gardens at a fairly low cost. These projects rarely [[feed|supply]] an entire neighbourhood. Their main [[value|benefit]] may be social, because they bring together residents who would otherwise never [[speak|meet]]."
+  },
+  {
+   "id": "hiw4",
+   "w": 3,
+   "v": "ukf",
+   "title": "Memory and smell",
+   "text": "A particular smell can bring back a memory from childhood with surprising [[strength|force]]. One explanation is that the part of the brain that [[detects|processes]] smell is closely connected to areas involved in [[feeling|emotion]]. Memories triggered in this way tend to be older and more [[personal|vivid]] than those triggered by words or [[photographs|pictures]]."
+  },
+  {
+   "id": "hiw5",
+   "w": 4,
+   "v": "us",
+   "title": "Bridge inspection",
+   "text": "Large bridges must be inspected on a regular [[schedule|basis]]. In the past, engineers had to climb the structure or close a lane of [[cars|traffic]]. Today, small drones can take detailed [[images|photographs]] of places that are hard to reach. The final [[decision|judgement]], however, still depends on an experienced engineer who knows what a dangerous [[crack|fault]] looks like."
+  },
+  {
+   "id": "hiw6",
+   "w": 4,
+   "v": "au",
+   "title": "Desert plants",
+   "text": "Plants in the desert have developed clever ways to [[find|collect]] water. Some send roots deep into the ground, while others spread them just below the [[soil|surface]] to catch light rain. Many have thick [[leaves|stems]] that can hold water for months. Their flowers often open at [[dawn|night]], when the air is cooler and [[birds|insects]] are active."
+  },
+  {
+   "id": "hiw7",
+   "w": 4,
+   "v": "uk",
+   "title": "Economic forecasts",
+   "text": "Economists are often asked to [[explain|predict]] the future, and they are often wrong. An economy is made up of millions of people whose [[choices|decisions]] depend on what they expect others to do. A single unexpected [[event|shock]] can make a careful forecast useless. Forecasts are still [[valuable|useful]], because they force governments to examine their [[plans|assumptions]]."
+  },
+  {
+   "id": "hiw8",
+   "w": 4,
+   "v": "usf",
+   "title": "Music practice",
+   "text": "Musicians who practise for the same number of hours do not always [[improve|progress]] at the same rate. What matters is how that time is [[used|spent]]. Skilled players identify the most difficult [[section|passage]] and repeat it slowly until it is [[perfect|secure]]. Beginners, in contrast, often play the whole [[song|piece]] from beginning to end."
+  }
+ ],
+ "rl": [
+  {
+   "id": "rl1",
+   "w": 4,
+   "v": "au",
+   "title": "Why cities have edges",
+   "t": "Today I'd like to talk about green belts, the areas of open land that some cities protect around their borders. The original idea was quite simple. Planners were worried that cities would keep growing until neighbouring towns joined together, so they drew a line and limited building beyond it. Now, this has had some clear benefits. Residents can reach the countryside easily, farmland close to the city has survived, and wildlife has space to move. But there's another side to the story. When land inside the city becomes scarce, house prices tend to rise, and some people are pushed out to towns on the far side of the green belt. They then travel longer distances to work, usually by car. So a policy that was meant to protect the environment can, in some cases, create more traffic. That's why many planners today argue for a more flexible approach, where some land is protected strictly and other areas, especially near train stations, are opened for housing.",
+   "points": [
+    "Green belts protect open land around cities",
+    "They were created to stop towns joining together",
+    "Benefits: access to countryside, farmland, wildlife",
+    "Problem: higher house prices and longer commutes",
+    "Planners now suggest a flexible approach"
+   ],
+   "model": "The lecture was about green belts, which are areas of protected land around cities. The speaker explained that they were created to stop towns from joining together, and they give residents, farms and wildlife more space. However, they can also push house prices up, so people live further away and drive more. For this reason, many planners now prefer a flexible approach, with housing near train stations."
+  },
+  {
+   "id": "rl2",
+   "w": 4,
+   "v": "uk",
+   "title": "The placebo effect",
+   "t": "Let's look at something doctors have known about for a very long time: the placebo effect. A placebo is a treatment with no active ingredient, a sugar pill, for example. What's remarkable is that some patients who take one actually report feeling better, particularly when the problem involves pain or stress. Why does this happen? Part of the answer is expectation. If we believe a treatment will work, the brain may release its own natural painkillers. The behaviour of the doctor matters too. Patients seem to respond more strongly when the doctor is warm and spends time with them. Now, I should be careful here. A placebo will not cure an infection or repair a broken bone. What it changes is mostly how we experience symptoms. But this has a practical consequence. When researchers test a new medicine, they compare it with a placebo, because they need to be sure that the drug does more than expectation alone.",
+   "points": [
+    "A placebo has no active ingredient",
+    "Some patients feel better, especially with pain or stress",
+    "Expectation and a warm doctor increase the effect",
+    "It does not cure infections or broken bones",
+    "New medicines are compared with a placebo"
+   ],
+   "model": "This lecture discussed the placebo effect, which happens when patients feel better after a treatment with no active ingredient. According to the speaker, this works because of expectation, and also because of a warm doctor. It can reduce pain, but it can't cure an infection. As a result, researchers always compare new medicines with a placebo to check that they really work."
+  },
+  {
+   "id": "rl3",
+   "w": 4,
+   "v": "usf",
+   "title": "How rivers shape history",
+   "t": "If you look at a map of the world's oldest cities, you'll notice that most of them have something in common: they're next to a river. That's no accident. Rivers gave early communities three things. The first was water, for drinking and for crops. The second was fertile soil, because when a river floods it leaves behind a layer of rich mud. And the third was transport. Moving heavy goods by boat was far easier than carrying them across land, so river towns became centres of trade. But living beside a river was also risky. Floods could destroy a year's harvest. So people had to work together to build canals and walls, and somebody had to organise that work and record who had contributed. Some historians believe that this need for cooperation helped to produce the first governments and even early forms of writing. In other words, rivers didn't just feed people. They encouraged them to organise themselves.",
+   "points": [
+    "Most old cities are beside rivers",
+    "Rivers gave water, fertile soil and transport",
+    "Floods were a serious risk",
+    "People cooperated to build canals and walls",
+    "This may have led to governments and writing"
+   ],
+   "model": "The speaker talked about how rivers influenced early cities. Firstly, rivers provided water, fertile soil and an easy way to transport goods. On the other hand, floods were dangerous, so people had to cooperate and build canals and walls. Because of this, some historians believe that rivers helped to create the first governments and even writing. In short, rivers encouraged people to organise themselves."
+  },
+  {
+   "id": "rl4",
+   "w": 4,
+   "v": "ukf",
+   "title": "Choice overload",
+   "t": "You might assume that the more options customers have, the happier they are. In fact, that isn't always the case. Imagine a shop with six kinds of jam and another with twenty-four. The larger display may attract more people, but some studies have found that shoppers facing many options are less likely to buy anything at all. Psychologists call this choice overload. There seem to be two reasons. First, comparing a large number of similar products takes effort, and we get tired. Second, the more alternatives we reject, the easier it is to imagine that one of them would have been better, so we feel less satisfied afterwards. I should add that not every study has found this effect. It appears mainly when people don't know what they want. An expert can enjoy a long list. So the lesson for businesses isn't simply to offer less. It's to help customers choose, for example by grouping products or recommending one.",
+   "points": [
+    "More options do not always make customers happier",
+    "With many options people may not buy",
+    "Comparing takes effort and causes regret",
+    "The effect is not always found; experts are different",
+    "Businesses should help customers choose"
+   ],
+   "model": "The lecture dealt with choice overload, the idea that too many options can be a problem. The speaker said that customers get tired when they compare many products, and later they feel less satisfied. However, not every study agrees, and experts may enjoy a long list. Therefore, businesses should help people to choose, for instance by grouping or recommending products."
+  },
+  {
+   "id": "rl5",
+   "w": 4,
+   "v": "us",
+   "title": "Concrete",
+   "t": "Concrete is the most widely used building material in the world, and yet most of us never think about it. It's popular for good reasons. It's cheap, it can be poured into almost any shape, and it becomes stronger with time. The problem is cement, the powder that holds concrete together. To make it, limestone has to be heated to a very high temperature. That uses a lot of fuel, and the limestone itself also releases carbon dioxide as it breaks down. So even a factory running on clean energy would still produce emissions. What can be done? One option is to replace part of the cement with other materials, such as waste from power stations or steel plants. Another is simply to use less, by designing structures more carefully and by keeping old buildings instead of knocking them down. My own view is that the second option deserves more attention, because the cleanest concrete is the concrete we never have to make.",
+   "points": [
+    "Concrete is popular because it is cheap, flexible and strong",
+    "Making cement produces a lot of carbon dioxide",
+    "Clean energy alone does not solve it",
+    "Part of the cement can be replaced with waste materials",
+    "The speaker prefers using less and keeping old buildings"
+   ],
+   "model": "The topic of this lecture was concrete, the most common building material. It is cheap, strong and easy to shape, but producing cement releases a lot of carbon dioxide, even with clean energy. The speaker suggested two solutions: replacing part of the cement with waste materials, or using less concrete. In the speaker's opinion, the second one is better, so we should keep old buildings."
+  },
+  {
+   "id": "rl6",
+   "w": 4,
+   "v": "au",
+   "title": "Learning from mistakes",
+   "t": "In many classrooms, a mistake is something to avoid. But research on learning suggests we should think again. When students try to answer a question before they've been taught the answer, they usually get it wrong. You'd expect that to be a waste of time. In fact, they often remember the correct answer better afterwards than students who were simply told. It seems that making a guess prepares the mind; it creates curiosity and shows us exactly what we don't know. There's one important condition, though. The correction has to come, and it has to come fairly soon. If a mistake is never corrected, it can become a habit. The atmosphere matters as well. Students who are afraid of looking foolish won't guess at all. So a good teacher does two things: asks difficult questions early, and makes it safe to be wrong.",
+   "points": [
+    "Mistakes can help learning",
+    "Guessing before being taught improves memory",
+    "Guessing creates curiosity and shows gaps",
+    "Correction must come soon",
+    "Teachers should make it safe to be wrong"
+   ],
+   "model": "The speaker explained why mistakes can be useful for learning. When students guess an answer before they are taught, they often remember the correct one better, because guessing creates curiosity. However, the mistake has to be corrected quickly, otherwise it becomes a habit. To conclude, good teachers ask difficult questions early and make students feel safe when they are wrong."
+  }
+ ],
+ "sgd": [
+  {
+   "id": "sgd1",
+   "w": 4,
+   "title": "Phones in the library",
+   "turns": [
+    {
+     "v": "au",
+     "name": "Mia",
+     "t": "So the student council wants to ban phones in the library completely. I actually think it's a good idea. Last week I counted, and in one hour I was interrupted five times by people talking on their phones."
+    },
+    {
+     "v": "uk",
+     "name": "Daniel",
+     "t": "I understand that, but a complete ban seems too strong. I use my phone to scan pages and to look up references. If they take that away, I'd have to carry my laptop every day."
+    },
+    {
+     "v": "usf",
+     "name": "Priya",
+     "t": "Isn't the real problem the noise, not the phone? People who chat without a phone are just as annoying."
+    },
+    {
+     "v": "au",
+     "name": "Mia",
+     "t": "That's true, but noise is hard to control. A ban is simple. Everybody understands it, and staff don't have to argue."
+    },
+    {
+     "v": "uk",
+     "name": "Daniel",
+     "t": "Staff would still have to check hundreds of students, though. What about keeping one floor completely silent, with no devices, and leaving the other floors as they are?"
+    },
+    {
+     "v": "usf",
+     "name": "Priya",
+     "t": "I like that. And we could put phone booths near the entrance, like some offices do, so there's somewhere to take an urgent call."
+    },
+    {
+     "v": "au",
+     "name": "Mia",
+     "t": "Hmm, if the silent floor is really silent, I could live with that. But someone has to enforce it."
+    },
+    {
+     "v": "uk",
+     "name": "Daniel",
+     "t": "Then let's suggest a trial for one semester, and ask students at the end whether it worked."
+    }
+   ],
+   "points": [
+    "The topic is a proposal to ban phones in the library",
+    "Mia supports the ban because of interruptions and because it is simple",
+    "Daniel opposes it because he uses his phone to study; he proposes a silent floor",
+    "Priya says the problem is noise and suggests phone booths",
+    "They agree on a one-semester trial of a silent floor, and Mia wants it enforced"
+   ],
+   "model": "The three students were discussing a proposal to ban phones in the library. Mia supported the ban at first, because people talking on their phones had interrupted her several times, and she felt that a simple rule would be easy to understand. Daniel disagreed. He uses his phone to scan pages and find references, so he thought that a complete ban was too strong. Priya took a middle position and pointed out that the real problem is noise, not phones. After that, Daniel suggested keeping one floor completely silent, and Priya added that phone booths could be placed near the entrance. Mia was willing to accept this idea, as long as somebody enforces the rule. In the end, they agreed to recommend a trial for one semester and then ask students for their opinion. So, although they started with different views, they found a compromise."
+  },
+  {
+   "id": "sgd2",
+   "w": 4,
+   "title": "Choosing a group project",
+   "turns": [
+    {
+     "v": "us",
+     "name": "Tom",
+     "t": "We need to choose a topic for the project today. I'd like to do something on public transport, because there's plenty of data on the council website."
+    },
+    {
+     "v": "ukf",
+     "name": "Helen",
+     "t": "Data's useful, but three other groups are doing transport. I'm afraid ours would look the same as everyone else's. What about food waste on campus?"
+    },
+    {
+     "v": "au",
+     "name": "Sarah",
+     "t": "Food waste is more interesting, I agree. My concern is time. We'd have to collect our own data, and we've only got four weeks."
+    },
+    {
+     "v": "ukf",
+     "name": "Helen",
+     "t": "It doesn't have to be complicated. The cafeteria manager told me they weigh their bins every day. We could just ask for those records."
+    },
+    {
+     "v": "us",
+     "name": "Tom",
+     "t": "Oh, I didn't know that. That changes things. But what if the manager says no?"
+    },
+    {
+     "v": "au",
+     "name": "Sarah",
+     "t": "Then we go back to transport. Let's set a deadline. If we don't have the records by Friday, we switch."
+    },
+    {
+     "v": "ukf",
+     "name": "Helen",
+     "t": "Fine with me. I'll email the manager this afternoon."
+    },
+    {
+     "v": "us",
+     "name": "Tom",
+     "t": "And I'll start a short outline for both topics, so we don't lose any time either way."
+    }
+   ],
+   "points": [
+    "They must choose a project topic",
+    "Tom prefers public transport because data is available",
+    "Helen prefers food waste because other groups are doing transport",
+    "Sarah likes food waste but worries about the four-week limit",
+    "They will ask for cafeteria records and switch to transport if they do not have them by Friday"
+   ],
+   "model": "In this discussion, three students were trying to choose a topic for their group project. Tom wanted to work on public transport, since a lot of data is already available. Helen, however, was worried that their project would look like the others, because three groups had chosen the same topic, so she proposed food waste on campus. Sarah found this idea more interesting, but her concern was time, as they only have four weeks. Helen then explained that the cafeteria weighs its bins every day, which means they could simply ask for the records. This changed Tom's opinion, although he wondered what would happen if the manager refused. Finally, they agreed on a plan. Helen will email the manager, Tom will prepare an outline for both topics, and if they don't have the records by Friday, they will go back to transport."
+  },
+  {
+   "id": "sgd3",
+   "w": 4,
+   "title": "Should attendance count?",
+   "turns": [
+    {
+     "v": "uk",
+     "name": "James",
+     "t": "The department is thinking about giving ten percent of the final mark for attending lectures. I think it's fair. People who make the effort should get something for it."
+    },
+    {
+     "v": "usf",
+     "name": "Laura",
+     "t": "I'm not so sure. I work three mornings a week to pay my rent. I watch the recordings at night, and my marks are fine. Why should I lose points?"
+    },
+    {
+     "v": "ukf",
+     "name": "Nina",
+     "t": "I'm somewhere in between. Attendance on its own doesn't prove that you've learned anything. Half the people in the back row are shopping online."
+    },
+    {
+     "v": "uk",
+     "name": "James",
+     "t": "Okay, but discussion suffers when only ten people turn up. Last week the lecturer cancelled the group activity."
+    },
+    {
+     "v": "usf",
+     "name": "Laura",
+     "t": "Then reward participation, not presence. I could post questions online, for example."
+    },
+    {
+     "v": "ukf",
+     "name": "Nina",
+     "t": "That makes sense. Maybe students could choose: either take part in class, or complete a short online task each week."
+    },
+    {
+     "v": "uk",
+     "name": "James",
+     "t": "I'd support that, provided the online task takes real effort."
+    },
+    {
+     "v": "usf",
+     "name": "Laura",
+     "t": "Agreed. It would be much fairer to people with jobs."
+    }
+   ],
+   "points": [
+    "The department may give ten percent for attendance",
+    "James supports it because effort should be rewarded and discussion suffers",
+    "Laura is against it because she works and watches recordings",
+    "Nina says attendance does not prove learning",
+    "They agree on choosing between class participation and a weekly online task"
+   ],
+   "model": "The speakers were talking about whether attendance should count for ten percent of the final mark. James was in favour, because he believes effort should be rewarded and because group activities suffer when few people come. Laura strongly disagreed. She works three mornings a week and watches the recordings at night, so she would lose points unfairly. Nina was somewhere in the middle, and argued that being present doesn't prove that a student is learning. Laura then suggested rewarding participation instead of presence, and Nina developed this idea: students could either take part in class or complete a short online task every week. James accepted the proposal on condition that the task requires real effort. To sum up, they moved from a disagreement to a solution which is fairer for students who have jobs."
+  },
+  {
+   "id": "sgd4",
+   "w": 4,
+   "title": "A garden on campus",
+   "turns": [
+    {
+     "v": "ukf",
+     "name": "Grace",
+     "t": "The university has asked for ideas for the empty land behind the science building. I'd love to see a community garden there."
+    },
+    {
+     "v": "us",
+     "name": "Ben",
+     "t": "It's a nice idea, but who's going to look after it in the summer, when everyone goes home? I'd rather have a covered area with tables. There's nowhere to sit when it rains."
+    },
+    {
+     "v": "au",
+     "name": "Chloe",
+     "t": "Couldn't we have both? The land's quite big. I walked around it yesterday."
+    },
+    {
+     "v": "ukf",
+     "name": "Grace",
+     "t": "Local residents could help over the summer. There's a waiting list for gardens in this suburb, so people would be keen."
+    },
+    {
+     "v": "us",
+     "name": "Ben",
+     "t": "I hadn't thought of that. But wouldn't the university worry about security, with people from outside coming in?"
+    },
+    {
+     "v": "au",
+     "name": "Chloe",
+     "t": "There's a separate gate on the road side. They wouldn't need to enter the buildings at all."
+    },
+    {
+     "v": "us",
+     "name": "Ben",
+     "t": "All right. In that case, I'd put the tables next to the building and the garden beside the gate."
+    },
+    {
+     "v": "ukf",
+     "name": "Grace",
+     "t": "Perfect. Let's draw a simple plan and work out the cost before the meeting on Monday."
+    }
+   ],
+   "points": [
+    "They discuss how to use empty land on campus",
+    "Grace wants a community garden",
+    "Ben prefers a covered area with tables and worries about summer care and security",
+    "Chloe suggests doing both and mentions a separate gate",
+    "They will draw a plan with both and calculate the cost before Monday"
+   ],
+   "model": "This conversation was about how to use some empty land behind the science building. Grace would like to create a community garden, whereas Ben would prefer a covered area with tables, because there is nowhere to sit when it rains. He was also worried that nobody would look after a garden in the summer. Chloe suggested that there is enough space for both. Grace then explained that local residents are waiting for gardens, so they could help during the holidays. Ben raised another concern, which was security, but Chloe pointed out that there is a separate gate, so visitors wouldn't have to enter the buildings. As a result, Ben changed his mind and agreed to combine the two ideas. Finally, they decided to draw a simple plan and calculate the cost before the meeting on Monday."
+  }
+ ]
+}

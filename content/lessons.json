@@ -1,0 +1,216 @@
+[
+ {
+  "id": "l-forma",
+  "w": 1,
+  "type": "swt",
+  "title": "Reglas que anulan una respuesta",
+  "min": 6,
+  "body": [
+   "Antes de mejorar tu inglés, evita los ceros. Si el contenido o la forma valen 0, la respuesta completa vale 0.",
+   "#Resumen escrito",
+   "*Una sola oración completa.",
+   "*Entre 5 y 75 palabras.",
+   "*Nunca todo en mayúsculas.",
+   "#Respuestas memorizadas",
+   "Puedes usar una estructura, pero el contenido tiene que ser del tema. Una respuesta genérica aprendida de memoria puede recibir 0.",
+   "#Dónde se resta",
+   "Solo hay tres tipos que restan por error: las dos de opción múltiple con varias respuestas y Highlight Incorrect Words. En todo lo demás, responde siempre."
+  ]
+ },
+ {
+  "id": "l-wfd",
+  "w": 1,
+  "type": "wfd",
+  "title": "Write from Dictation",
+  "min": 6,
+  "body": [
+   "Suma a Listening y a Writing. Cada palabra bien escrita vale 1 punto.",
+   "#Pasos",
+   "*Escucha la oración completa y piensa en el sentido.",
+   "*Escribe de inmediato. Si dudas, escribe la primera letra y sigue.",
+   "*Completa los huecos con gramática: ¿falta un artículo, una -s, una -ed?",
+   "*Revisa la ortografía.",
+   "#Error frecuente",
+   "Olvidar la s del plural. Si oyes «many», «several» o «two», casi siempre viene un plural."
+  ]
+ },
+ {
+  "id": "l-swt",
+  "w": 1,
+  "type": "swt",
+  "title": "Summarize Written Text",
+  "min": 10,
+  "body": [
+   "Suma a Reading y a Writing. Tienes 10 minutos por texto.",
+   "#Pasos",
+   "*Minutos 1 a 3: lee y anota en 3 o 4 palabras la idea de cada párrafo.",
+   "*Minutos 4 a 8: une las ideas en una oración.",
+   "*Minutos 9 y 10: revisa el verbo, las comas y el punto final.",
+   "#Formas de unir ideas",
+   "*[Tema] + verbo + idea 1, **although** + problema.",
+   "***Because** + causa, + resultado, **so** + consecuencia.",
+   "*Idea 1, **which** + detalle, **but** + idea 2.",
+   "Apunta a 25–45 palabras: caben las ideas y es más fácil controlar la gramática."
+  ]
+ },
+ {
+  "id": "l-art",
+  "w": 1,
+  "type": "fibd",
+  "title": "Artículos y plurales",
+  "min": 8,
+  "body": [
+   "En español decimos «la vida es corta». En inglés, si hablas en general, no uses the: Life is short.",
+   "*Singular contable: siempre lleva a, an, the o my. «I need **a** report», nunca «I need report».",
+   "*Plural en general: sin artículo. «**Students** need sleep».",
+   "*Incontables: information, advice, research, equipment, evidence. No llevan -s ni a.",
+   "*Algo ya mencionado o único: the. «**The** report was late»."
+  ]
+ },
+ {
+  "id": "l-di",
+  "w": 1,
+  "type": "di",
+  "title": "Describe Image",
+  "min": 8,
+  "body": [
+   "Es la tarea con más peso en Speaking. Tienes 25 segundos para mirar y 40 para hablar.",
+   "#Pasos",
+   "*Qué es y de qué trata.",
+   "*El dato más alto y el más bajo, con números.",
+   "*Una relación: diferencia, cambio o cruce.",
+   "*Una conclusión corta.",
+   "#Cómo sumar",
+   "Habla unos 30–38 segundos, sin parar a corregirte. Es mejor decir cuatro datos con fluidez que ocho con pausas.",
+   "Cambia tus frases según la imagen. No uses siempre el mismo texto."
+  ]
+ },
+ {
+  "id": "l-fib",
+  "w": 2,
+  "type": "fibd",
+  "title": "Fill in the Blanks: cómo decidir",
+  "min": 8,
+  "body": [
+   "Los dos tipos juntos son el 45% del peso de Reading.",
+   "#Orden para decidir",
+   "*Lee la oración completa, no solo el hueco.",
+   "*Gramática: ¿falta un verbo, un sustantivo, un adjetivo? Elimina lo que no cabe.",
+   "*Combinación: ¿qué preposición o palabra viene después? depend **on**, rich **in**.",
+   "*Sentido: relee con tu opción puesta.",
+   "Calcula unos 2 minutos por texto. Si dudas, elige y sigue: aquí no se resta."
+  ]
+ },
+ {
+  "id": "l-prep",
+  "w": 2,
+  "type": "fibd",
+  "title": "Preposiciones y formas de palabra",
+  "min": 8,
+  "body": [
+   "*Después de una preposición, el verbo va con -ing: «without **checking**».",
+   "*Después de un verbo modal, forma base: «can **improve**».",
+   "*Antes de un sustantivo, adjetivo; junto a un verbo, adverbio: «a **rapid** change», «changed **rapidly**».",
+   "#Terminaciones que ayudan",
+   "*Sustantivo: -tion, -ment, -ness, -ity.",
+   "*Adjetivo: -al, -ive, -ous, -ful.",
+   "*Adverbio: -ly."
+  ]
+ },
+ {
+  "id": "l-hiw",
+  "w": 3,
+  "type": "hiw",
+  "title": "Highlight Incorrect Words",
+  "min": 5,
+  "body": [
+   "Suma a Listening y a Reading. Lees un texto mientras oyes una versión con algunas palabras distintas.",
+   "#Pasos",
+   "*Pon el cursor en la primera palabra antes de que empiece el audio.",
+   "*Muévelo palabra por palabra al ritmo de la voz.",
+   "*Haz clic solo cuando estés seguro.",
+   "Cada error resta 1. Si perdiste el ritmo, no marques nada y retoma en la siguiente oración."
+  ]
+ },
+ {
+  "id": "l-fibw",
+  "w": 3,
+  "type": "fibw",
+  "title": "Fill in the Blanks con banco de palabras",
+  "min": 6,
+  "body": [
+   "#Pasos",
+   "*Mira el banco y clasifica: verbo, sustantivo, adjetivo.",
+   "*Llena primero los huecos seguros.",
+   "*Con lo que queda, prueba el sentido.",
+   "Sobran palabras: es normal. Calcula unos 75 segundos y no dejes huecos vacíos."
+  ]
+ },
+ {
+  "id": "l-rel",
+  "w": 3,
+  "type": "swt",
+  "title": "Oraciones complejas sin perder el control",
+  "min": 8,
+  "body": [
+   "Para resumir en una oración necesitas unir ideas. Practica con cuatro herramientas:",
+   "***which** para añadir información: «Trees give shade, **which** cools the street».",
+   "***although** para contrastar: «**Although** it is cheap, it needs care».",
+   "***because / so** para causa y consecuencia, solo uno a la vez.",
+   "***-ing** para el resultado: «The plan failed, **leaving** the town without water».",
+   "Revisa que cada sujeto tenga su verbo y que concuerden: «The number of trees **is**»."
+  ]
+ },
+ {
+  "id": "l-notas",
+  "w": 4,
+  "type": "rl",
+  "title": "Tomar notas que sirvan",
+  "min": 8,
+  "body": [
+   "No escribas oraciones. Anota palabras clave y flechas.",
+   "#Conferencia",
+   "*Una línea para el tema.",
+   "*Dos o tres líneas para ideas, con ↑ ↓ → y ≠.",
+   "*Una línea para el final. Suele empezar con «so» o «that's why».",
+   "#Discusión",
+   "*Divide la hoja en tres columnas, una por persona.",
+   "*Anota + si está a favor, − si está en contra, y el motivo.",
+   "*Deja espacio abajo para el acuerdo final."
+  ]
+ },
+ {
+  "id": "l-rl",
+  "w": 4,
+  "type": "rl",
+  "title": "Retell Lecture",
+  "min": 6,
+  "body": [
+   "Tienes 10 segundos para prepararte y 40 para hablar. Suma a Listening y a Speaking.",
+   "#Estructura",
+   "*De qué trató.",
+   "*Dos o tres ideas, conectadas con because, however o as a result.",
+   "*La conclusión del profesor.",
+   "No repitas palabras sueltas de tus notas: conviértelas en oraciones cortas."
+  ]
+ },
+ {
+  "id": "l-sgd",
+  "w": 4,
+  "type": "sgd",
+  "title": "Summarize Group Discussion",
+  "min": 8,
+  "body": [
+   "Es la tarea con más peso en Listening y la segunda en Speaking. Tienes 10 segundos para prepararte y hasta 2 minutos para hablar.",
+   "#Estructura",
+   "*Tema de la discusión.",
+   "*Postura de cada persona, con su motivo.",
+   "*En qué están de acuerdo o en desacuerdo.",
+   "*Cómo termina.",
+   "#Para comparar",
+   "*supported / was against / was somewhere in the middle",
+   "*pointed out / suggested / was willing to accept",
+   "No hagas una lista de turnos. Agrupa por postura."
+  ]
+ }
+]
