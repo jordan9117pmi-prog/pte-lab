@@ -1,4 +1,4 @@
-// Progress (P, synced) and settings (S, this device only). Nothing here is ever written to the repository.
+// Progress (P, synced) and settings (S, this device only). Neither is ever written to the repository.
 import { todayKey, addDays, daysBetween } from "./util.js";
 const PK = "ptelab.progress.v1", SK = "ptelab.settings.v1"; // own names: English Lab lives on the same web origin
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
@@ -11,10 +11,13 @@ saveSettings();
 
 export const MIN = { l: 47, r: 48, w: 51, s: 54 };
 const blank = () => ({ v: 1, epoch: 0, updated: 0, start: "", startAt: 0, time: {}, srs: {}, weak: {}, hist: {}, voice: [], done: {}, lessons: {}, seen: {}, tips: {}, games: {}, official: {}, gen: {}, use: {}, me: { name: "", at: 0 } });
-export let P = Object.assign(blank(), read(PK, {}));
+// The last exam, the starting point of the course. Kept here with permission. at: 1, so any later edit or deletion wins.
+const FIRST = { "2026-12-21-examen": { d: "2026-12-21", kind: "examen", l: 49, r: 40, w: 50, s: 49, o: 48, at: 1 } };
+const fill = p => { const n = Object.assign(blank(), p); n.official = { ...FIRST, ...n.official }; return n; };
+export let P = fill(read(PK, {}));
 const subs = new Set(); export const onSave = f => subs.add(f);
 export function save(silent) { P.updated = Date.now(); try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} if (!silent) subs.forEach(f => f()); }
-export function replaceP(n) { P = Object.assign(blank(), n); save(true); }
+export function replaceP(n) { P = fill(n); save(true); }
 
 // Start again from zero. Monthly paid use and official scores stay. The new epoch makes this copy win over older ones on other devices.
 export function resetProgress() { const { use, official, me, epoch } = P; replaceP({ use, official, me, epoch: Math.max(Date.now(), (epoch || 0) + 1) }); save(); }

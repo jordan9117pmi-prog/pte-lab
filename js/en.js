@@ -724,5 +724,7 @@ export default {
   "Hoy llevas {}% de la sesión. Toca para ver el viaje completo.": "You have done {}% of today's session. Tap to see the whole trip.",
   "PR: {}% del curso": "PR: {}% of the course", "{}% del curso": "{}% of the course",
   "Haz tu primer ejercicio y se activan los juegos y el botón de compartir. ": "Do your first exercise to unlock the games and the share button. ",
-  "Ver las tareas": "See the tasks", "Se activa con tu primer ejercicio.": "It unlocks with your first exercise."
+  "Ver las tareas": "See the tasks", "Se activa con tu primer ejercicio.": "It unlocks with your first exercise.",
+  "Puntaje total: {}. ": "Overall score: {}. ",
+  "Último examen: tu punto de partida": "Last exam: your starting point", "Último examen": "Last exam", "Agregar otro examen": "Add another exam"
 };

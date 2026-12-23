@@ -37,7 +37,8 @@ T.sgd.forEach(x => { const n = Q.wordCount(x.turns.map(u => u.t).join(" ")); ass
 C.forEach(c => { one("c", c); assert(/\[[^\]]+\]/.test(c.ex) && c.t && c.es, c.id); }); eq(new Set(C.map(c => c.t)).size, C.length);
 D.forEach(d => { one("d", d); assert(d.pairs.length && d.lines.length); }); L.forEach(l => { one("l", l); assert(T[l.type], l.id); });
 globalThis.localStorage = { getItem: () => null, setItem() {} };
-const { merge } = await import("../js/store.js");
+const { merge, P: P0, replaceP } = await import("../js/store.js"), KEY = "2026-12-21-examen";
+eq(P0.official[KEY].d, "2026-12-21"); replaceP({ v: 1, official: { [KEY]: { gone: true, at: 5 } } }); eq((await import("../js/store.js")).P.official[KEY].gone, true); replaceP({ v: 1 });
 const a = { v: 1, updated: 2, hist: { di: [{ at: 1, id: "x", pct: 50 }] }, time: { d: { A: 30 } }, srs: { c1: { box: 2, at: 5 } }, use: { m: { A: 10 } } }, b = { v: 1, updated: 1, hist: { di: [{ at: 1, id: "x", pct: 50 }, { at: 2, id: "y", pct: 70 }] }, time: { d: { B: 60 } }, srs: { c1: { box: 1, at: 9 } }, use: { m: { B: 5 } } }, m = merge(a, b);
 eq(m.hist.di.length, 2); eq(m.time.d, { A: 30, B: 60 }); eq(m.srs.c1.box, 1); eq(m.use.m, { A: 10, B: 5 }); eq(merge(m, m).hist.di.length, 2);
 const z = merge(a, { v: 1, epoch: 9, use: { m: { C: 1 } }, official: {} }); eq([z.epoch, z.hist, z.srs, z.time], [9, {}, {}, {}]); eq(z.use.m, { A: 10, C: 1 }); eq(merge({ v: 1, epoch: 9, hist: {} }, a).hist, {}); eq(merge(z, z).epoch, 9);
