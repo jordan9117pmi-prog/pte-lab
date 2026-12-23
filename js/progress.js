@@ -38,3 +38,11 @@ export function estimate(TYPES, P) {
   }
   return { last, skills: out };
 }
+
+// Medals for real work. Everything comes from the progress itself, so they sync and nothing is lost.
+export function medals(P, kinds, minutes) {
+  const days = Object.keys(P.time).filter(k => minutes(k) >= 10).sort(); let run = 0, best = 0, prev = 0;
+  for (const k of days) { const d = Math.round(day(k) / 864e5); run = d - prev === 1 ? run + 1 : 1; prev = d; best = Math.max(best, run); }
+  const ex = kinds.task?.done || 0, fluent = P.voice.filter(v => v.type !== "drill" && v.flu >= 70).length, all = Object.values(P.done), mock = ["mockA", "mockB"].filter(k => all.some(d => d[k])).length;
+  return [["d1", "hoy", days.length, 1], ["s3", "fire", best, 3], ["s7", "fire", best, 7], ["s21", "fire", best, 21], ["e50", "tareas", ex, 50], ["e200", "tareas", ex, 200], ["e640", "tareas", ex, kinds.task?.total || 640], ["x100", "repaso", kinds.card?.done || 0, 100], ["t12", "rapido", kinds.trainer?.done || 0, kinds.trainer?.total || 12], ["f20", "speak", fluent, 20], ["g25", "rapido", Math.max(0, ...Object.values(P.games)), 25], ["m2", "avance", mock, 2]].map(([id, icon, n, goal]) => ({ id, icon, n: Math.min(n, goal), goal, got: n >= goal }));
+}

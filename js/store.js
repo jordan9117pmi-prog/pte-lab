@@ -10,7 +10,7 @@ export function saveSettings() { try { localStorage.setItem(SK, JSON.stringify(S
 saveSettings();
 
 export const MIN = { l: 47, r: 48, w: 51, s: 54 };
-const blank = () => ({ v: 1, epoch: 0, updated: 0, start: "", startAt: 0, time: {}, srs: {}, weak: {}, hist: {}, voice: [], done: {}, lessons: {}, seen: {}, tips: {}, official: {}, gen: {}, use: {}, me: { name: "", at: 0 } });
+const blank = () => ({ v: 1, epoch: 0, updated: 0, start: "", startAt: 0, time: {}, srs: {}, weak: {}, hist: {}, voice: [], done: {}, lessons: {}, seen: {}, tips: {}, games: {}, official: {}, gen: {}, use: {}, me: { name: "", at: 0 } });
 export let P = Object.assign(blank(), read(PK, {}));
 const subs = new Set(); export const onSave = f => subs.add(f);
 export function save(silent) { P.updated = Date.now(); try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} if (!silent) subs.forEach(f => f()); }
@@ -30,6 +30,7 @@ export function merge(a, b) {
   for (const k of keys("gen")) o.gen[k] = union(a.gen[k], b.gen[k], 30);
   o.voice = union(a.voice, b.voice, 200);
   o.seen = { ...a.seen, ...b.seen };
+  for (const k of keys("games")) o.games[k] = Math.max(a.games[k] || 0, b.games[k] || 0);
   for (const f of ["done", "lessons"]) for (const k of keys(f)) o[f][k] = Object.assign({}, a[f][k], b[f][k]);
   // time and paid use are kept per device, so two devices add up instead of overwriting each other
   for (const f of ["time", "use", "tips"]) for (const k of keys(f)) { o[f][k] = {}; const x = a[f][k] || {}, y = b[f][k] || {}; for (const d of new Set([...Object.keys(x), ...Object.keys(y)])) o[f][k][d] = Math.max(x[d] || 0, y[d] || 0); }

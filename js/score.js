@@ -112,4 +112,6 @@ export function voiceNotes({ words: ws, wpm }) {
   const e = ws.map(x => ({ ...x, k: norm(x.w)[0] || "" })).filter(x => x.k.length > 3 && ENDS.test(x.k) && !NOT.has(x.k) && x.fin != null);
   return { ends: e.length, weak: [...new Set(e.filter(x => x.fin < 50).map(x => x.k))].slice(0, 5), pace: ws.length < 12 || !wpm ? "" : wpm < 95 ? "slow" : wpm > 175 ? "fast" : "good" };
 }
+// Length of a spoken sentence against the model, in seconds. The limits are this app's.
+export const rhythm = (mine, model) => !mine || !model ? "" : mine > model * 1.25 ? "slow" : mine < model * .75 ? "fast" : "good";
 export const pct = (a, b) => b ? Math.round(a / b * 100) : 0;

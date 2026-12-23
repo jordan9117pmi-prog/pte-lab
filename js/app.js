@@ -7,7 +7,8 @@ import { TYPES, runTask, drill, leave, clock } from "./tasks.js";
 import { wordCount, pct, align, norm } from "./score.js";
 import { react, onReact, party, icon } from "./fun.js";
 import { LAST, TRAINERS, trainerName, enough, trickOf, tip, schedule, TIMES, timeText, timeUsed, voiceTask, MOCK_SHORT } from "./course.js";
-import { courseItems, course, estimate } from "./progress.js";
+import { sprint, medalGrid, medalName, shareLink, record as best } from "./play.js";
+import { courseItems, course, estimate, medals } from "./progress.js";
 import { buddy, buddyCard, low, mood, size } from "./buddy.js";
 import { lab } from "./lab.js";
 import { boost, ranked, lastScore } from "./boost.js";
@@ -121,12 +122,17 @@ function viewHoy() {
     el("div", { class: "stats" }, el("div", { class: "stat" }, el("b", null, min), el("span", null, tr` / ${goal} min`), el("div", { class: "bar" }, el("i", { style: "width:" + Math.min(100, min / goal * 100) + "%" }))), el("div", { class: "stat streak" }, icon("fire"), el("b", null, st), el("span", null, st === 1 ? tr("día seguido") : tr("días seguidos"))), el("div", { class: "stat" }, weekDots())),
     week() > LAST ? el("p", { class: "box" }, tr("Terminaste las 12 semanas. La app sigue escogiendo lo que te falta y lo que más te cuesta, hasta tu examen.")) : null,
     el("h2", null, tr("Sesión de hoy")), el("ol", { class: "plan" }, p.map(b => { const ok = isOk(b); return el("li", { class: (ok ? "ok" : "") + (b === nxt ? " next" : "") }, el("button", { type: "button", onclick: b.go }, el("span", { class: "tick", "aria-hidden": "true" }, ok ? "✓" : ""), el("span", { class: "pt" }, el("b", null, b.t), el("span", { class: "muted small" }, b.s)), el("span", { class: "pm" }, tr`${b.min} min`), ok ? el("span", { class: "sr" }, tr("hecho")) : null)); })),
+    el("h2", null, tr("Juega y suma")), el("div", { class: "grid duo" }, el("a", { class: "tcard g-listen", href: "#contrarreloj" }, el("span", { class: "tic" }, icon("fire")), el("b", null, tr("Contrarreloj")), el("span", { class: "muted small" }, best() ? tr`60 segundos. Tu récord: ${best()}` : tr("60 segundos contra ti mismo"))), el("a", { class: "tcard g-speak", href: "#lab/eco" }, el("span", { class: "tic" }, icon("listen")), el("b", null, tr("Eco")), el("span", { class: "muted small" }, tr("Copia el ritmo y la entonación")))),
     el("div", { class: "grid duo" }, el("a", { class: "tcard g-read", href: "#rapido" }, el("span", { class: "tic" }, icon("rapido")), el("b", null, tr("Mejora rápido")), el("span", { class: "muted small" }, tr("Los puntos más fáciles primero"))), el("a", { class: "tcard g-speak", href: "#lab" }, el("span", { class: "tic" }, icon("lab")), el("b", null, tr("Laboratorio de pronunciación")), el("span", { class: "muted small" }, tr("Oye, graba y repite")))),
     examToggle(), setupNote());
+  // New medals since the last visit on this device. The first visit only takes note.
+  const got = won().filter(m => m.got).map(m => m.id), fresh = got.filter(id => !(S.medals || got).includes(id)); if (!S.medals || got.join() !== S.medals.join()) { S.medals = got; saveSettings(); }
+  if (fresh.length) party(tr`Medalla: ${medalName(fresh[fresh.length - 1])}`);
   if (!nxt && S.party !== todayKey()) { S.party = todayKey(); saveSettings(); party(tr("Terminaste la sesión de hoy.")); }
 }
 // Four short questions from the tasks that matter most now. The written summary is left out: it takes 10 minutes alone.
 const challenge = () => runSet(ranked().filter(x => !["swt", "es", "sst"].includes(x.k)).slice(0, 4).flatMap(x => pick(x.k, 1)), { title: tr("Reto de 10 minutos"), exam: false, back: "#rapido" });
+const won = () => medals(P, prog().kinds, k => secOn(k) / 60);
 const prog = () => course(ITEMS, P);
 const go = h => { location.hash === h ? route() : location.hash = h; };
 const fecha = k => keyDate(k).toLocaleDateString(lang === "en" ? "en-AU" : "es-CO", { weekday: "long", day: "numeric", month: "long" });
@@ -183,12 +189,13 @@ function viewAvance() {
   const off = Object.entries(P.official).map(([k, v]) => ({ k, ...v })).filter(x => !x.gone).sort((a, b) => a.d < b.d ? 1 : -1), last = off[0], N = { l: "Listening", r: "Reading", w: "Writing", s: "Speaking" };
   const f = Object.fromEntries(Object.keys(N).map(k => [k, el("input", { type: "number", min: 10, max: 90, inputmode: "numeric", "aria-label": N[k] })])), d = el("input", { type: "date", value: todayKey(), max: todayKey(), "aria-label": tr("Fecha") }), kind = el("select", { "aria-label": tr("Tipo") }, el("option", { value: "examen" }, tr("Examen PTE")), el("option", { value: "simulacro" }, tr("Simulacro oficial de Pearson")));
   const voz = P.voice.filter(v => v.type !== "drill" && v.acc != null).slice(-10), av = k => Math.round(voz.reduce((a, x) => a + x[k], 0) / voz.length);
-  show(el("h1", null, tr("Avance")), courseCard(), el("h2", null, tr("Hacia dónde vas")), estimateCard(N), el("h2", null, tr("Puntajes oficiales contra los mínimos")),
+  show(el("h1", null, tr("Avance")), courseCard(), P.start ? el("div", { class: "row" }, shareLink({ pct: prog().pct, streak: streak(), week: week() })) : null, el("h2", null, tr("Hacia dónde vas")), estimateCard(N), el("h2", null, tr("Puntajes oficiales contra los mínimos")),
     last ? el("div", { class: "grid four" }, Object.keys(N).map(k => { const g = last[k] - MIN[k]; return el("div", { class: "score " + (g >= 0 ? "goodb" : "badb") }, el("span", null, N[k]), el("b", null, last[k]), el("span", { class: "small" }, tr`mínimo ${MIN[k]}${g >= 0 ? tr(" · cumple") : tr` · faltan ${-g}`}`)); })) : el("p", { class: "box" }, tr("Agrega tu último resultado oficial. Se guarda solo en tus dispositivos y en tu Gist secreto.")),
     last ? el("p", { class: "muted small" }, tr`${tr(last.kind)} del ${fecha(last.d)}. Necesitas los cuatro a la vez.`) : null,
     el("details", { class: "box", open: !last }, el("summary", null, tr("Agregar un resultado oficial")), el("div", { class: "form" }, el("label", null, tr("Fecha"), d), el("label", null, tr("Tipo"), kind), Object.keys(N).map(k => el("label", null, N[k], f[k]))), B(tr("Guardar"), () => { const v = Object.fromEntries(Object.keys(N).map(k => [k, Number(f[k].value)])); if (!d.value || Object.values(v).some(x => !(x >= 10 && x <= 90))) return toast(tr("Escribe los cuatro puntajes, de 10 a 90.")); P.official[d.value + "-" + kind.value] = { d: d.value, kind: kind.value, ...v, at: Date.now() }; save(); viewAvance(); }, "primary"), off.length ? el("ul", { class: "list" }, off.map(o => el("li", null, el("span", null, o.d + " · " + tr(o.kind) + " · L" + o.l + " R" + o.r + " W" + o.w + " S" + o.s), B(tr("Borrar"), () => { P.official[o.k] = { d: o.d, gone: true, at: Date.now() }; save(); viewAvance(); })))) : null),
     el("h2", null, tr("Aciertos en la app")), el("p", { class: "muted small" }, tr("Promedio de los últimos 6 intentos. No equivale a un puntaje PTE.")), el("div", { class: "bars" }, Object.entries(TYPES).filter(([k, t]) => Object.keys(t.w).length || lastAvg(k) != null).map(([k, t]) => { const a = lastAvg(k); return el("div", { class: "brow" }, el("span", null, t.name), el("div", { class: "bar" }, el("i", { style: "width:" + (a || 0) + "%" })), el("b", null, a == null ? "—" : a + "%")); })),
     tipShare() ? [el("h2", null, tr("Tus trucos")), el("p", null, tr`Dices que usaste el truco en ${tipShare().pct}% de ${tipShare().y + tipShare().n} respuestas.`), (w => w ? el("p", { class: "small" }, tr`El que más se te olvida: ${TYPES[w].name}. ${tip(w)}`) : null)(Object.keys(TYPES).map(k => [k, tipShare(k)]).filter(([, x]) => x && x.n > 1 && x.pct < 70).sort((a, b) => a[1].pct - b[1].pct)[0]?.[0])] : null,
+    el("h2", null, tr("Medallas")), medalGrid(won()),
     el("h2", null, tr("Guía de voz de Azure")), voz.length ? el("p", null, tr`Últimas ${voz.length} respuestas: pronunciación ${av("acc")}, fluidez ${av("flu")}, ${av("wpm")} palabras por minuto. Es una guía de 0 a 100, no un puntaje PTE.`, (o => o.length ? " " + tr`Empiezas a hablar a los ${Math.round(o.reduce((a, b) => a + b, 0) / o.length * 10) / 10} segundos en promedio.` : "")(voz.map(v => v.on).filter(x => x != null))) : el("p", { class: "muted" }, tr("Aparece cuando grabes respuestas con la clave de Azure puesta.")),
     el("h2", null, tr("Tiempo")), el("p", null, tr`Últimos 7 días: ${Math.round([0, 1, 2, 3, 4, 5, 6].reduce((a, i) => a + secOn(addDays(todayKey(), -i)), 0) / 60)} de 480 minutos.`));
 }
@@ -235,8 +242,8 @@ const dot = () => { const d = $("#sync"); d.className = "dot " + sync.state; d.t
 function route() {
   if (fresh) return location.reload();
   const [h, a] = (location.hash || "#hoy").slice(1).split("/");
-  const V = { hoy: viewHoy, tareas: viewTareas, repaso: viewRepaso, avance: viewAvance, ajustes: viewAjustes, tarea: () => viewTarea(a), leccion: () => viewLeccion(a), sonido: () => go("#lab/" + a), rapido: () => boost(a, { T: Object.fromEntries(Object.entries(T).map(([k, x]) => [k, upTo(x, Math.max(4, wk()))])), CARDS: CARDS.filter(c => c.w <= Math.max(4, wk())), BOOST, show, challenge, go }), lab: () => lab(a, { DRILLS, LAB, show, drill: (st, d, done) => drill(st, d, () => { see(d.id); done(); }), go }), simulacro: viewSim };
-  (V[h] || viewHoy)(); const tab = { tarea: "tareas", leccion: "tareas", sonido: "lab", simulacro: "hoy" }[h] || h;
+  const V = { hoy: viewHoy, tareas: viewTareas, repaso: viewRepaso, avance: viewAvance, ajustes: viewAjustes, tarea: () => viewTarea(a), leccion: () => viewLeccion(a), sonido: () => go("#lab/" + a), rapido: () => boost(a, { T: Object.fromEntries(Object.entries(T).map(([k, x]) => [k, upTo(x, Math.max(4, wk()))])), CARDS: CARDS.filter(c => c.w <= Math.max(4, wk())), BOOST, show, challenge, go }), lab: () => lab(a, { DRILLS, LAB, RS: upTo(T.rs), show, drill: (st, d, done) => drill(st, d, () => { see(d.id); done(); }), go }), simulacro: viewSim, contrarreloj: () => sprint({ CARDS: CARDS.filter(c => c.w <= wk()), BOOST, show, go }) };
+  (V[h] || viewHoy)(); const tab = { tarea: "tareas", leccion: "tareas", sonido: "lab", simulacro: "hoy", contrarreloj: "hoy" }[h] || h;
   document.querySelectorAll("nav a, .gear").forEach(n => { n.getAttribute("href") === "#" + tab ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"); });
 }
 function chrome() {

@@ -42,7 +42,13 @@ let turn = 0;
 export function stop() { turn++; try { player.pause(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} if (ended) { ended(); ended = null; } }
 function deviceVoice(v) { const vs = speechSynthesis.getVoices(), l = voiceName(v).slice(0, 5); return vs.find(x => x.lang.replace("_", "-") === l) || vs.find(x => /^en/i.test(x.lang)); }
 // Plays one or more segments [{v, t}] in order. Resolves true when it reached the end, false if it was stopped.
-export async function play(segs, { rate = 1, onLength } = {}) {
+// Where the voice really starts and ends inside a saved audio, without the silence around it.
+export async function voiced({ v, t }) {
+  const id = audioId(t, v); if (!have.has(id)) return null;
+  const C = window.OfflineAudioContext || window.webkitOfflineAudioContext, raw = await (await fetch("audio/" + id + ".mp3")).arrayBuffer(), b = await new Promise((ok, no) => { const p = new C(1, 24000, 24000).decodeAudioData(raw, ok, no); p && p.catch && p.catch(no); }), d = b.getChannelData(0);
+  let a = 0, z = d.length - 1; while (a < z && Math.abs(d[a]) < .02) a++; while (z > a && Math.abs(d[z]) < .02) z--; return z > a ? { from: a / b.sampleRate, to: z / b.sampleRate } : null;
+}
+export async function play(segs, { rate = 1, onLength, onStart } = {}) {
   stop(); const me = turn; segs = Array.isArray(segs) ? segs : [segs];
   for (const s of segs) {
     if (me !== turn) return false;
@@ -51,7 +57,7 @@ export async function play(segs, { rate = 1, onLength } = {}) {
     else if (hasAzure()) { try { src = await liveTTS(s.t, s.v); } catch (e) { console.warn(e); } }
     if (me !== turn) return false;
     let ok = false;
-    if (src) ok = await new Promise(res => { ended = () => res(true); player.src = src; player.playbackRate = rate; player.onloadedmetadata = () => onLength && onLength(player.duration); player.onended = () => { ended = null; res(true); }; player.onerror = () => { ended = null; res(false); }; player.play().catch(() => { ended = null; res(false); }); });
+    if (src) ok = await new Promise(res => { ended = () => res(true); player.src = src; player.playbackRate = rate; player.onloadedmetadata = () => onLength && onLength(player.duration); player.onplaying = () => onStart && onStart(); player.onended = () => { ended = null; res(true); }; player.onerror = () => { ended = null; res(false); }; player.play().catch(() => { ended = null; res(false); }); });
     if (me !== turn) return false;
     if (!ok) {
       if (!("speechSynthesis" in window)) throw new Error(tr("no hay audio disponible"));
@@ -80,7 +86,7 @@ function listenFor(stream) {
     floor.push(v); if (floor.length > 80) floor.shift(); const f = floor.slice().sort((a, b) => a - b)[Math.floor(floor.length / 10)], loud = v > Math.max(.01, Math.min(.03, f * 3));
     run = loud && t > .35 ? run + 1 : 0; if (run >= 2) voice(t - .05); // the first moments are the tone itself
   };
-  return { start: () => { t0 = performance.now(); iv = setInterval(tick, 50); }, stop: () => clearInterval(iv), heard: () => { if (!t0) return; if (first == null) first = Math.max(.3, now() - .6); last = now(); }, onset: () => first == null ? null : Math.round(first * 10) / 10, quiet: () => live ? now() - last : 0 };
+  return { start: () => { t0 = performance.now(); iv = setInterval(tick, 50); }, stop: () => clearInterval(iv), heard: () => { if (!t0) return; if (first == null) first = Math.max(.3, now() - .6); last = now(); }, span: () => first == null ? 0 : Math.max(0, last - first), onset: () => first == null ? null : Math.round(first * 10) / 10, quiet: () => live ? now() - last : 0 };
 }
 let current = null;
 export const cancelRecording = () => { if (current) current.abort(); };
@@ -114,7 +120,7 @@ export async function record({ max, ref = "", against = "", onTick, closing = fa
   const iv = setInterval(() => { const s = (performance.now() - t0) / 1000; onTick && onTick(s); if (s >= max) finish(); else if (closing && ear.quiet() >= 3) { closed = true; finish(); } }, 100);
   async function finish(aborted) {
     if (over) return; over = true; clearInterval(iv); current = null;
-    const secs = Math.min(max, (performance.now() - t0) / 1000), onset = ear.onset(); ear.stop();
+    const secs = Math.min(max, (performance.now() - t0) / 1000), onset = ear.onset(), heard = ear.span(); ear.stop();
     if (mr && mr.state !== "inactive") await new Promise(r => { mr.onstop = r; mr.stop(); });
     if (rec) {
       await Promise.race([new Promise(r => rec.stopContinuousRecognitionAsync(r, r)), new Promise(r => setTimeout(r, 6000))]);
@@ -123,7 +129,7 @@ export async function record({ max, ref = "", against = "", onTick, closing = fa
     stream.getTracks().forEach(t => t.stop()); audioMode("playback");
     if (aborted) return resolve(null);
     const url = chunks.length ? URL.createObjectURL(new Blob(chunks, { type: chunks[0].type })) : null;
-    const out = { secs, url, problem, ...read(segs, ref || against), cloud: !!rec && segs.length > 0, onset, closed }; out.cut = closed && max >= 40 && secs < max * .6; out.empty = closed && onset == null && !out.words.length; resolve(out);
+    const out = { secs, url, problem, ...read(segs, ref || against), cloud: !!rec && segs.length > 0, onset, closed }; out.span = out.words.length > 1 ? out.words[out.words.length - 1].end - out.words[0].start : heard; out.cut = closed && max >= 40 && secs < max * .6; out.empty = closed && onset == null && !out.words.length; resolve(out);
   }
   current = { abort: () => finish(true) };
   return { stop: () => finish(false), done };

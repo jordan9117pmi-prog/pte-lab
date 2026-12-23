@@ -3,6 +3,7 @@ import { el, shuffle } from "./util.js";
 import { P, save } from "./store.js";
 import { play, hasAzure } from "./speech.js";
 import { sayCard } from "./tasks.js";
+import { echo } from "./play.js";
 import { react, icon } from "./fun.js";
 import { tr, two } from "./i18n.js";
 
@@ -26,11 +27,12 @@ function ear(DRILLS) {
   next(); return box;
 }
 
-export function lab(id, { DRILLS, LAB, show, drill, go }) {
+export function lab(id, { DRILLS, LAB, RS, show, drill, go }) {
   const back = el("p", null, el("a", { href: "#lab" }, "← " + tr("Laboratorio"))), d = DRILLS.find(x => x.id === id), set = LAB.find(x => x.id === id);
   if (d) { const box = el("div"); show(back, box); return drill(box, d, () => go("#lab")); }
   if (id === "oido") return show(back, el("h1", null, tr("Entrena el oído")), el("p", { class: "muted" }, tr("Oye una palabra y elige cuál fue. Si no oyes la diferencia, es muy difícil decirla.")), ear(DRILLS));
   if (set) return show(back, el("h1", null, two(set.title)), el("p", null, two(set.tip)), set.items.map(x => el("div", { class: "labitem" }, el("p", { class: "guide" }, el("b", { class: "en" }, x.g), x.n ? el("span", { class: "muted" }, " · " + two(x.n)) : null), sayCard(x.t, { id }), x.ex ? el("details", null, el("summary", null, tr("Úsala en una frase")), sayCard(x.ex, { id })) : null)));
+  if (id === "eco") return echo(RS, { show, go });
   if (id === "mia") {
     const ta = el("textarea", { class: "txt", rows: 2, maxlength: 200, placeholder: "Type any sentence in English…", "aria-label": tr("Tu frase") }), out = el("div");
     return show(back, el("h1", null, tr("Tu propia frase")), el("p", { class: "muted" }, tr("Escribe algo que quieras decir bien: una frase del trabajo o una parte de tu respuesta.")), ta, el("div", { class: "row" }, btn(tr("Practicar esta frase"), () => { const t = ta.value.replace(/\s+/g, " ").trim(); if (t) out.replaceChildren(sayCard(t, { id: "mia" })); }, "primary")), out);
@@ -39,7 +41,7 @@ export function lab(id, { DRILLS, LAB, show, drill, go }) {
   const n = lowWords().length;
   show(el("h1", null, tr("Laboratorio de pronunciación")), el("p", null, tr("En las respuestas habladas, pronunciación y fluidez valen hasta 10 puntos de 16. Oye, graba y repite solo las palabras en rojo.")),
     hasAzure() ? null : el("p", { class: "box warn" }, tr("Sin la clave de voz de Azure puedes oír y grabarte, pero no verás la calificación. "), el("a", { href: "#ajustes" }, tr("Ir a Ajustes"))),
-    el("div", { class: "grid" }, tile("#lab/oido", "listen", tr("Entrena el oído"), tr("10 preguntas rápidas")), tile("#lab/flojas", "rapido", tr("Mis palabras flojas"), n ? tr`${n} para repetir` : tr("Se llena con tus grabaciones")), tile("#lab/mia", "speak", tr("Tu propia frase"), tr("Escribe lo que quieras decir"))),
+    el("div", { class: "grid" }, tile("#lab/oido", "listen", tr("Entrena el oído"), tr("10 preguntas rápidas")), tile("#lab/flojas", "rapido", tr("Mis palabras flojas"), n ? tr`${n} para repetir` : tr("Se llena con tus grabaciones")), tile("#lab/eco", "listen", tr("Eco"), tr("Copia el ritmo y la entonación")), tile("#lab/mia", "speak", tr("Tu propia frase"), tr("Escribe lo que quieras decir"))),
     el("h2", null, tr("Para el examen")), el("div", { class: "grid" }, LAB.map(s => tile("#lab/" + s.id, "speak", two(s.title), two(s.sub), setAvg(s.id)))),
     el("h2", null, tr("Sonidos difíciles para quien habla español")), el("div", { class: "grid" }, DRILLS.map(x => tile("#lab/" + x.id, "speak", x.title, x.pairs.slice(0, 2).map(q => q.join(" / ")).join(" · "), setAvg(x.id)))),
     el("p", { class: "muted small" }, tr("El porcentaje es la guía de Azure de tus últimas 10 grabaciones. No es un puntaje PTE.")));
